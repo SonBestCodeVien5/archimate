@@ -1,0 +1,13 @@
+# Local configuration, credentials, and tool output
+/.agents/
+/.aws/
+/.codex/
+/.playwright-mcp/
+.env
+__pycache__/
+
+# Course reference files and the editable source document link
+/Chapter 9. Archimate Case Study.pdf
+/De_BTL_Kien_truc_HTTT_2026.pdf
+/Nhom16_final.pdf
+/docs.txt

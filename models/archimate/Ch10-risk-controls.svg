@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="822" height="1028" viewBox="0 0 822 1028" role="img" aria-labelledby="title description" lang="vi">
+  <title id="title">Ma trận rủi ro và đối sách đề xuất</title>
+  <desc id="description">Tóm tắt tám rủi ro kiến trúc, ảnh hưởng và đối sách trong Bảng 12, Chương 10 của tab bản chính thức.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #203546; }
+    .title { font-size: 31px; font-weight: 700; fill: #142d3d; }
+    .subtitle { font-size: 19px; fill: #3a5261; }
+    .column { font-size: 19px; font-weight: 700; fill: #142d3d; }
+    .risk, .objective { font-size: 18px; font-weight: 700; }
+    .objective { fill: #155c45; }
+    .body { font-size: 17.25px; }
+    .code { font-size: 15px; font-weight: 700; text-anchor: middle; fill: #164b62; }
+    .badge { fill: #deedf2; }
+    .row, .alternate { stroke: #c6d7dd; stroke-width: 1; }
+    .row { fill: #f6f9fa; }
+    .alternate { fill: #fff; }
+    .separator { fill: none; stroke: #c6d7dd; stroke-width: 1; }
+  </style>
+  <rect width="822" height="1028" fill="#fff"/>
+  <text x="21" y="43" class="title">Ma trận rủi ro và đối sách đề xuất</text>
+  <text x="22" y="74" class="subtitle">Bảng 12 · Chương 10 · Bản chính thức</text>
+  <rect x="21" y="93" width="780" height="37" rx="7" fill="#e4edf1"/>
+  <text x="34" y="118" class="column">Rủi ro và ảnh hưởng</text>
+  <text x="391" y="118" class="column">Đối sách</text>
+  <g id="R-01">
+    <rect x="21" y="138" width="780" height="104" rx="7" class="row"/>
+    <rect x="34" y="150" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="169.6" class="code">R-01</text>
+    <text x="105" y="169" class="risk">Rò rỉ chéo tenant</text>
+    <text x="105" y="194" class="body">Lộ dữ liệu canh tác,</text>
+    <text x="105" y="214" class="body">sản lượng hoặc giao dịch.</text>
+    <path d="M372 153v74" class="separator"/>
+    <text x="391" y="169" class="objective">Tenant từ phiên máy chủ</text>
+    <text x="391" y="193" class="body">Mặc định từ chối, dùng RLS khi phù hợp</text>
+    <text x="391" y="213" class="body">và kiểm thử chéo tenant.</text>
+  </g>
+  <g id="R-02">
+    <rect x="21" y="248" width="780" height="104" rx="7" class="alternate"/>
+    <rect x="34" y="260" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="279.6" class="code">R-02</text>
+    <text x="105" y="279" class="risk">Grant cấp quá rộng</text>
+    <text x="105" y="304" class="body">Đối tác đọc hoặc sửa</text>
+    <text x="105" y="324" class="body">quá quyền.</text>
+    <path d="M372 263v74" class="separator"/>
+    <text x="391" y="279" class="objective">Giới hạn cấp quyền</text>
+    <text x="391" y="303" class="body">Bắt buộc phạm vi, mục đích và thời hạn.</text>
+    <text x="391" y="323" class="body">Chia sẻ tiếp cần quyền riêng.</text>
+    <text x="391" y="343" class="body">Rà soát grant định kỳ.</text>
+  </g>
+  <g id="R-03">
+    <rect x="21" y="358" width="780" height="104" rx="7" class="row"/>
+    <rect x="34" y="370" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="389.6" class="code">R-03</text>
+    <text x="105" y="389" class="risk">Tài khoản bị chiếm</text>
+    <text x="105" y="414" class="body">Thao tác bằng danh tính</text>
+    <text x="105" y="434" class="body">hợp lệ của người khác.</text>
+    <path d="M372 373v74" class="separator"/>
+    <text x="391" y="389" class="objective">Bảo vệ tài khoản và phiên</text>
+    <text x="391" y="413" class="body">Token ngắn hạn, thu hồi phiên, kiểm tra</text>
+    <text x="391" y="433" class="body">Membership và dùng MFA khi vận hành thật.</text>
+  </g>
+  <g id="R-04">
+    <rect x="21" y="468" width="780" height="104" rx="7" class="alternate"/>
+    <rect x="34" y="480" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="499.6" class="code">R-04</text>
+    <text x="105" y="499" class="risk">Dữ liệu nguồn sai,</text>
+    <text x="105" y="520" class="risk">trễ hoặc trùng</text>
+    <text x="105" y="545" class="body">Đánh giá sai chất lượng,</text>
+    <text x="105" y="565" class="body">thiếu sự kiện.</text>
+    <path d="M372 483v74" class="separator"/>
+    <text x="391" y="499" class="objective">Kiểm tra nguồn và đối soát</text>
+    <text x="391" y="523" class="body">Giữ hai mốc thời gian, gắn quality_status</text>
+    <text x="391" y="543" class="body">và dùng khóa chống trùng.</text>
+  </g>
+  <g id="R-05">
+    <rect x="21" y="578" width="780" height="104" rx="7" class="row"/>
+    <rect x="34" y="590" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="609.6" class="code">R-05</text>
+    <text x="105" y="609" class="risk">Sự kiện bị sửa</text>
+    <text x="105" y="630" class="risk">ở tầng lưu trữ</text>
+    <text x="105" y="655" class="body">Mất bằng chứng về</text>
+    <text x="105" y="675" class="body">lịch sử lô.</text>
+    <path d="M372 593v74" class="separator"/>
+    <text x="391" y="609" class="objective">Bảo vệ tính toàn vẹn</text>
+    <text x="391" y="633" class="body">Append-only, hash-chain, điểm neo hash,</text>
+    <text x="391" y="653" class="body">sao lưu tách quyền và kiểm tra định kỳ.</text>
+  </g>
+  <g id="R-06">
+    <rect x="21" y="688" width="780" height="104" rx="7" class="alternate"/>
+    <rect x="34" y="700" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="719.6" class="code">R-06</text>
+    <text x="105" y="719" class="risk">Lạm dụng quyền quản trị</text>
+    <text x="105" y="744" class="body">Truy cập dữ liệu tenant</text>
+    <text x="105" y="764" class="body">ngoài mục đích.</text>
+    <path d="M372 703v74" class="separator"/>
+    <text x="391" y="719" class="objective">Tách nhiệm vụ</text>
+    <text x="391" y="743" class="body">Phê duyệt quyền đặc biệt theo thời hạn</text>
+    <text x="391" y="763" class="body">và ghi audit.</text>
+  </g>
+  <g id="R-07">
+    <rect x="21" y="798" width="780" height="104" rx="7" class="row"/>
+    <rect x="34" y="810" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="829.6" class="code">R-07</text>
+    <text x="105" y="829" class="risk">Lộ dữ liệu nội bộ qua QR</text>
+    <text x="105" y="854" class="body">Ảnh hưởng riêng tư</text>
+    <text x="105" y="874" class="body">và dữ liệu thương mại.</text>
+    <path d="M372 813v74" class="separator"/>
+    <text x="391" y="829" class="objective">Giới hạn trường công khai</text>
+    <text x="391" y="853" class="body">PublicTraceProfile có danh sách trường</text>
+    <text x="391" y="873" class="body">cho phép, rate limit và kiểm thử phản hồi.</text>
+  </g>
+  <g id="R-08">
+    <rect x="21" y="908" width="780" height="104" rx="7" class="alternate"/>
+    <rect x="34" y="920" width="59" height="28" rx="5" class="badge"/>
+    <text x="63.5" y="939.6" class="code">R-08</text>
+    <text x="105" y="939" class="risk">Thu hồi quyền chậm</text>
+    <text x="105" y="964" class="body">Yêu cầu mới có thể dùng</text>
+    <text x="105" y="984" class="body">quyết định ALLOW đã lưu.</text>
+    <path d="M372 923v74" class="separator"/>
+    <text x="391" y="939" class="objective">Cập nhật hiệu lực của quyền</text>
+    <text x="391" y="963" class="body">Vô hiệu cache hoặc giới hạn TTL, lưu</text>
+    <text x="391" y="983" class="body">thời điểm hiệu lực và kiểm thử sau thu hồi.</text>
+  </g>
+</svg>

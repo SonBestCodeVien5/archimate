@@ -1,0 +1,863 @@
+{
+  "id": "traceability-variant-c",
+  "name": "Traceability_MultiEnterprise_VariantC",
+  "documentation": "Bản khởi tạo IT4350. Nguồn nghiệp vụ: docs.txt, Tab 1 mục 2 và Tab 2 mục D1.",
+  "elements": [
+    {"id": "stakeholder-farm", "type": "Stakeholder", "name": "Farm organization"},
+    {"id": "driver-cross-org", "type": "Driver", "name": "Cross-organization data exchange"},
+    {"id": "goal-controlled-sharing", "type": "Goal", "name": "Controlled sharing"},
+    {"id": "principle-least-privilege", "type": "Principle", "name": "Least privilege"},
+    {"id": "FR-04", "type": "Requirement", "name": "FR-04 — Sharing grant"},
+    {
+      "id": "plateau-baseline",
+      "type": "Plateau",
+      "name": "P0 · Baseline\nQuản lý rời rạc (giả định)",
+      "documentation": "[CẦN XÁC NHẬN] Baseline giả định theo Bảng 9. Trao đổi file và phân quyền thủ công. Hồ sơ lô, chứng chỉ và sự kiện lưu rời rạc."
+    },
+    {
+      "id": "plateau-transition-1",
+      "type": "Plateau",
+      "name": "P1 · Nền tảng\nđịnh danh và lô",
+      "documentation": "Hoàn tất WP-01 và WP-02. Thống nhất vai trò, Membership, ngữ cảnh tenant, mô hình lô và Event Timeline."
+    },
+    {
+      "id": "M1",
+      "type": "ImplementationEvent",
+      "name": "Thống nhất vai trò\nvà mô hình lô",
+      "documentation": "Điều kiện Bảng 10. Kiểm tra truy cập chéo tổ chức và gửi lặp không tạo sự kiện trùng."
+    },
+    {
+      "id": "plateau-transition-2",
+      "type": "Plateau",
+      "name": "P2 · Chia sẻ\ncó kiểm soát",
+      "documentation": "Hoàn tất WP-03. Sharing Registry và policy thực thi phạm vi, thời hạn và thu hồi (FR-04, FR-06)."
+    },
+    {
+      "id": "M2",
+      "type": "ImplementationEvent",
+      "name": "Kiểm thử phạm vi,\nhết hạn và thu hồi",
+      "documentation": "Điều kiện Bảng 10. Kiểm thử chia sẻ đúng phạm vi, grant hết hạn và grant đã thu hồi."
+    },
+    {
+      "id": "plateau-trace-integrity",
+      "type": "Plateau",
+      "name": "P3 · Truy xuất\ncó kiểm chứng",
+      "documentation": "Hoàn tất WP-04. Kho toàn vẹn, audit, CorrectionEvent và IoT mock (FR-07, FR-08, FR-09, FR-11)."
+    },
+    {
+      "id": "M3",
+      "type": "ImplementationEvent",
+      "name": "Xác minh hash,\nđính chính và IoT",
+      "documentation": "Điều kiện Bảng 10. Xác minh hash, đính chính và phân loại mẫu đo."
+    },
+    {
+      "id": "plateau-target",
+      "type": "Plateau",
+      "name": "P4 · Target\nQR và vận hành",
+      "documentation": "Hoàn tất WP-05 và WP-06. QR công bố trường được duyệt, rà soát grant, diễn tập sao lưu và chạy demo."
+    },
+    {
+      "id": "M4",
+      "type": "ImplementationEvent",
+      "name": "Đối chiếu QR,\ndiễn tập và demo",
+      "documentation": "Điều kiện Bảng 10. Đối chiếu các trường QR, rà soát grant, diễn tập sao lưu và chạy demo."
+    },
+    {
+      "id": "G-01",
+      "type": "Gap",
+      "name": "G-01 · Định danh phân tán",
+      "documentation": "Thiếu vai trò thống nhất, Membership và ngữ cảnh tenant."
+    },
+    {
+      "id": "WP-01",
+      "type": "WorkPackage",
+      "name": "P1 · WP-01\nNền tảng định danh",
+      "documentation": "Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất danh mục vai trò và kiểm tra truy cập chéo tổ chức."
+    },
+    {
+      "id": "deliverable-01",
+      "type": "Deliverable",
+      "name": "Định danh, Membership\nvà ngữ cảnh tenant",
+      "documentation": "Danh mục vai trò thống nhất và kết quả kiểm tra truy cập chéo tổ chức."
+    },
+    {
+      "id": "G-02",
+      "type": "Gap",
+      "name": "G-02 · Chia sẻ thủ công, khó thu hồi",
+      "documentation": "Trao đổi qua file hoặc email, thiếu căn cứ cấp quyền và thu hồi theo phạm vi."
+    },
+    {
+      "id": "WP-02",
+      "type": "WorkPackage",
+      "name": "P1 · WP-02\nChuẩn hóa lô và dòng sự kiện",
+      "documentation": "Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất mô hình dữ liệu, kiểm tra gửi lặp không sinh sự kiện trùng."
+    },
+    {
+      "id": "deliverable-02",
+      "type": "Deliverable",
+      "name": "Batch API và Event Timeline",
+      "documentation": "Mô hình lô và sự kiện thống nhất, có bằng chứng gửi lặp không tạo sự kiện trùng."
+    },
+    {
+      "id": "G-03",
+      "type": "Gap",
+      "name": "G-03\nLịch sử sửa đè",
+      "documentation": "Lịch sử có thể bị ghi đè, thiếu bằng chứng kiểm toán và kiểm tra toàn vẹn."
+    },
+    {
+      "id": "WP-03",
+      "type": "WorkPackage",
+      "name": "P2 · WP-03\nCấp quyền và kiểm tra policy",
+      "documentation": "Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-01, WP-02. Điều kiện hoàn thành. Thử quyền đúng phạm vi, hết hạn và thu hồi."
+    },
+    {
+      "id": "deliverable-03",
+      "type": "Deliverable",
+      "name": "Sharing Registry và policy",
+      "documentation": "Policy kiểm tra SharingGrant theo phạm vi, thời hạn và thu hồi (FR-04, FR-06)."
+    },
+    {
+      "id": "G-04",
+      "type": "Gap",
+      "name": "G-04\nIoT rời rạc",
+      "documentation": "Thiếu kiểm tra nguồn, metadata và phân loại chất lượng mẫu đo."
+    },
+    {
+      "id": "WP-04",
+      "type": "WorkPackage",
+      "name": "P3 · WP-04\nKiểm chứng và ghi vết",
+      "documentation": "Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-03. Điều kiện hoàn thành. Xác minh hash, đính chính và phân loại mẫu đo."
+    },
+    {
+      "id": "deliverable-04",
+      "type": "Deliverable",
+      "name": "Kho toàn vẹn, audit và IoT mock",
+      "documentation": "Lịch sử append-only, xác minh hash, audit ALLOW/DENY, CorrectionEvent tham chiếu sự kiện gốc và phân loại mẫu đo (FR-07, FR-08, FR-09, FR-11)."
+    },
+    {
+      "id": "G-05",
+      "type": "Gap",
+      "name": "G-05 · QR chưa tách dữ liệu riêng",
+      "documentation": "Thiếu bộ trường công bố được phê duyệt và tách khỏi dữ liệu nội bộ."
+    },
+    {
+      "id": "WP-05",
+      "type": "WorkPackage",
+      "name": "P4 · WP-05\nCông bố truy xuất",
+      "documentation": "Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-04. Điều kiện hoàn thành. Đối chiếu phản hồi QR với tập trường đã duyệt."
+    },
+    {
+      "id": "deliverable-05",
+      "type": "Deliverable",
+      "name": "PublicTraceProfile và QR",
+      "documentation": "Trường phản hồi QR được đối chiếu với danh sách duyệt (FR-10, NFR-04)."
+    },
+    {
+      "id": "G-06",
+      "type": "Gap",
+      "name": "G-06 · Chưa sẵn sàng vận hành",
+      "documentation": "Thiếu rà soát grant, bằng chứng diễn tập sao lưu và chạy kịch bản minh họa."
+    },
+    {
+      "id": "WP-06",
+      "type": "WorkPackage",
+      "name": "P4 · WP-06\nSẵn sàng vận hành và minh họa",
+      "documentation": "Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-03, WP-04, WP-05. Điều kiện hoàn thành. Rà soát grant, diễn tập sao lưu và chạy demo."
+    },
+    {
+      "id": "deliverable-06",
+      "type": "Deliverable",
+      "name": "Rà soát grant, sao lưu và demo",
+      "documentation": "Biên bản rà soát grant, kết quả diễn tập sao lưu và bằng chứng chạy demo."
+    },
+    {
+      "id": "G-07",
+      "type": "Gap",
+      "name": "G-07 · Thiếu mã lô và timeline chung",
+      "documentation": "Bảng 9, miền dữ liệu. Thiếu mã lô chung, metadata, nguồn tạo và vòng đời dữ liệu."
+    }
+  ],
+  "relationships": [
+    {"id": "farm-and-cross-org", "type": "Association", "source": "stakeholder-farm", "target": "driver-cross-org"},
+    {"id": "cross-org-influences-sharing", "type": "Influence", "source": "driver-cross-org", "target": "goal-controlled-sharing"},
+    {"id": "least-privilege-influences-FR-04", "type": "Influence", "source": "principle-least-privilege", "target": "FR-04"},
+    {
+      "id": "roadmap-to-transition-1",
+      "type": "Triggering",
+      "source": "plateau-baseline",
+      "target": "plateau-transition-1"
+    },
+    {
+      "id": "M1-enables-transition-1",
+      "type": "Triggering",
+      "source": "M1",
+      "target": "plateau-transition-1"
+    },
+    {
+      "id": "roadmap-to-transition-2",
+      "type": "Triggering",
+      "source": "plateau-transition-1",
+      "target": "plateau-transition-2"
+    },
+    {
+      "id": "M2-enables-transition-2",
+      "type": "Triggering",
+      "source": "M2",
+      "target": "plateau-transition-2"
+    },
+    {
+      "id": "roadmap-to-trace-integrity",
+      "type": "Triggering",
+      "source": "plateau-transition-2",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "M3-enables-trace-integrity",
+      "type": "Triggering",
+      "source": "M3",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "roadmap-to-target",
+      "type": "Triggering",
+      "source": "plateau-trace-integrity",
+      "target": "plateau-target"
+    },
+    {
+      "id": "M4-enables-target",
+      "type": "Triggering",
+      "source": "M4",
+      "target": "plateau-target"
+    },
+    {
+      "id": "gap-01-work-package",
+      "type": "Association",
+      "source": "G-01",
+      "target": "WP-01"
+    },
+    {
+      "id": "work-package-01-realizes-output",
+      "type": "Realization",
+      "source": "WP-01",
+      "target": "deliverable-01"
+    },
+    {
+      "id": "gap-01-plateau-baseline",
+      "type": "Association",
+      "source": "G-01",
+      "target": "plateau-baseline"
+    },
+    {
+      "id": "gap-01-plateau-transition-1",
+      "type": "Association",
+      "source": "G-01",
+      "target": "plateau-transition-1"
+    },
+    {
+      "id": "output-01-realizes-transition-1",
+      "type": "Realization",
+      "source": "deliverable-01",
+      "target": "plateau-transition-1"
+    },
+    {
+      "id": "gap-02-work-package",
+      "type": "Association",
+      "source": "G-02",
+      "target": "WP-03"
+    },
+    {
+      "id": "work-package-02-realizes-output",
+      "type": "Realization",
+      "source": "WP-02",
+      "target": "deliverable-02"
+    },
+    {
+      "id": "gap-02-plateau-transition-1",
+      "type": "Association",
+      "source": "G-02",
+      "target": "plateau-transition-1"
+    },
+    {
+      "id": "gap-02-plateau-transition-2",
+      "type": "Association",
+      "source": "G-02",
+      "target": "plateau-transition-2"
+    },
+    {
+      "id": "output-02-realizes-transition-2",
+      "type": "Realization",
+      "source": "deliverable-02",
+      "target": "plateau-transition-1"
+    },
+    {
+      "id": "gap-03-work-package",
+      "type": "Association",
+      "source": "G-03",
+      "target": "WP-04"
+    },
+    {
+      "id": "work-package-03-realizes-output",
+      "type": "Realization",
+      "source": "WP-03",
+      "target": "deliverable-03"
+    },
+    {
+      "id": "gap-03-plateau-transition-2",
+      "type": "Association",
+      "source": "G-03",
+      "target": "plateau-transition-2"
+    },
+    {
+      "id": "gap-03-plateau-trace-integrity",
+      "type": "Association",
+      "source": "G-03",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "output-03-realizes-trace-integrity",
+      "type": "Realization",
+      "source": "deliverable-03",
+      "target": "plateau-transition-2"
+    },
+    {
+      "id": "gap-04-work-package",
+      "type": "Association",
+      "source": "G-04",
+      "target": "WP-04"
+    },
+    {
+      "id": "work-package-04-realizes-output",
+      "type": "Realization",
+      "source": "WP-04",
+      "target": "deliverable-04"
+    },
+    {
+      "id": "gap-04-plateau-transition-2",
+      "type": "Association",
+      "source": "G-04",
+      "target": "plateau-transition-2"
+    },
+    {
+      "id": "gap-04-plateau-trace-integrity",
+      "type": "Association",
+      "source": "G-04",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "output-04-realizes-trace-integrity",
+      "type": "Realization",
+      "source": "deliverable-04",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "gap-05-work-package",
+      "type": "Association",
+      "source": "G-05",
+      "target": "WP-05"
+    },
+    {
+      "id": "work-package-05-realizes-output",
+      "type": "Realization",
+      "source": "WP-05",
+      "target": "deliverable-05"
+    },
+    {
+      "id": "gap-05-plateau-trace-integrity",
+      "type": "Association",
+      "source": "G-05",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "gap-05-plateau-target",
+      "type": "Association",
+      "source": "G-05",
+      "target": "plateau-target"
+    },
+    {
+      "id": "output-05-realizes-target",
+      "type": "Realization",
+      "source": "deliverable-05",
+      "target": "plateau-target"
+    },
+    {
+      "id": "gap-06-work-package",
+      "type": "Association",
+      "source": "G-06",
+      "target": "WP-06"
+    },
+    {
+      "id": "work-package-06-realizes-output",
+      "type": "Realization",
+      "source": "WP-06",
+      "target": "deliverable-06"
+    },
+    {
+      "id": "gap-06-plateau-trace-integrity",
+      "type": "Association",
+      "source": "G-06",
+      "target": "plateau-trace-integrity"
+    },
+    {
+      "id": "gap-06-plateau-target",
+      "type": "Association",
+      "source": "G-06",
+      "target": "plateau-target"
+    },
+    {
+      "id": "output-06-realizes-target",
+      "type": "Realization",
+      "source": "deliverable-06",
+      "target": "plateau-target"
+    },
+    {
+      "id": "WP-01-precedes-WP-03",
+      "type": "Triggering",
+      "source": "WP-01",
+      "target": "WP-03"
+    },
+    {
+      "id": "WP-02-precedes-WP-03",
+      "type": "Triggering",
+      "source": "WP-02",
+      "target": "WP-03"
+    },
+    {
+      "id": "WP-02-precedes-WP-04",
+      "type": "Triggering",
+      "source": "WP-02",
+      "target": "WP-04"
+    },
+    {
+      "id": "WP-03-precedes-WP-04",
+      "type": "Triggering",
+      "source": "WP-03",
+      "target": "WP-04"
+    },
+    {
+      "id": "WP-02-precedes-WP-05",
+      "type": "Triggering",
+      "source": "WP-02",
+      "target": "WP-05"
+    },
+    {
+      "id": "WP-04-precedes-WP-05",
+      "type": "Triggering",
+      "source": "WP-04",
+      "target": "WP-05"
+    },
+    {
+      "id": "WP-03-precedes-WP-06",
+      "type": "Triggering",
+      "source": "WP-03",
+      "target": "WP-06"
+    },
+    {
+      "id": "WP-04-precedes-WP-06",
+      "type": "Triggering",
+      "source": "WP-04",
+      "target": "WP-06"
+    },
+    {
+      "id": "WP-05-precedes-WP-06",
+      "type": "Triggering",
+      "source": "WP-05",
+      "target": "WP-06"
+    },
+    {
+      "id": "gap-07-work-package",
+      "type": "Association",
+      "source": "G-07",
+      "target": "WP-02"
+    },
+    {
+      "id": "gap-07-plateau-baseline",
+      "type": "Association",
+      "source": "G-07",
+      "target": "plateau-baseline"
+    },
+    {
+      "id": "gap-07-plateau-transition-1",
+      "type": "Association",
+      "source": "G-07",
+      "target": "plateau-transition-1"
+    }
+  ],
+  "views": [
+    {
+      "id": "A-01",
+      "name": "A-01 Motivation & Solution Concept — bản khởi tạo",
+      "documentation": "Bản mẫu một phần theo Tab 2 mục D1. Hoàn thiện các stakeholder, mục tiêu, yêu cầu và ràng buộc theo phạm vi báo cáo.",
+      "nodes": [
+        {"id": "a01-farm", "element": "stakeholder-farm", "x": 30, "y": 30, "w": 180, "h": 60},
+        {"id": "a01-driver", "element": "driver-cross-org", "x": 280, "y": 30, "w": 195, "h": 65},
+        {"id": "a01-sharing", "element": "goal-controlled-sharing", "x": 550, "y": 30, "w": 180, "h": 60},
+        {"id": "a01-principle", "element": "principle-least-privilege", "x": 550, "y": 145, "w": 180, "h": 60},
+        {"id": "a01-req", "element": "FR-04", "x": 550, "y": 265, "w": 180, "h": 60}
+      ],
+      "connections": [
+        {"id": "a01-farm-to-driver", "relationship": "farm-and-cross-org", "source": "a01-farm", "target": "a01-driver"},
+        {"id": "a01-driver-to-sharing", "relationship": "cross-org-influences-sharing", "source": "a01-driver", "target": "a01-sharing"},
+        {"id": "a01-principle-to-req", "relationship": "least-privilege-influences-FR-04", "source": "a01-principle", "target": "a01-req"}
+      ]
+    },
+    {
+      "id": "E-01",
+      "name": "E-01 — Lộ trình chuyển đổi Baseline → Target",
+      "documentation": "Nguồn: docs.txt, Tab 1 mục 8.1–8.3 và Phụ lục A, Tab 2 mục D11 và K11. Hệ thống chuyển từ quản lý rời rạc sang truy xuất đa doanh nghiệp qua các trạng thái nào, và từng gói công việc bàn giao gì? Các trạng thái là Plateaus, các chênh lệch G-01–G-06 là Gaps và được ghép với gói xử lý cùng đầu ra. Nhãn M1–M4 biểu thị mốc hoàn thành dự kiến trong báo cáo. Mã WP theo bảng Gap / Work Package / Deliverable mục 8.2. [CẦN XÁC NHẬN] Nhóm cần thống nhất cách đánh số WP giữa mục 8.2 và 8.6. Baseline là giả định thiết kế [CẦN XÁC NHẬN].",
+      "nodes": [
+        {
+          "id": "e01-plateau-baseline",
+          "element": "plateau-baseline",
+          "x": 21,
+          "y": 64,
+          "w": 142,
+          "h": 69
+        },
+        {
+          "id": "e01-plateau-transition-1",
+          "element": "plateau-transition-1",
+          "x": 185,
+          "y": 64,
+          "w": 142,
+          "h": 69
+        },
+        {
+          "id": "e01-M1",
+          "element": "M1",
+          "x": 185,
+          "y": 153,
+          "w": 142,
+          "h": 58
+        },
+        {
+          "id": "e01-plateau-transition-2",
+          "element": "plateau-transition-2",
+          "x": 349,
+          "y": 64,
+          "w": 142,
+          "h": 69
+        },
+        {
+          "id": "e01-M2",
+          "element": "M2",
+          "x": 349,
+          "y": 153,
+          "w": 142,
+          "h": 58
+        },
+        {
+          "id": "e01-plateau-trace-integrity",
+          "element": "plateau-trace-integrity",
+          "x": 513,
+          "y": 64,
+          "w": 142,
+          "h": 69
+        },
+        {
+          "id": "e01-M3",
+          "element": "M3",
+          "x": 513,
+          "y": 153,
+          "w": 142,
+          "h": 58
+        },
+        {
+          "id": "e01-plateau-target",
+          "element": "plateau-target",
+          "x": 677,
+          "y": 64,
+          "w": 142,
+          "h": 69
+        },
+        {
+          "id": "e01-M4",
+          "element": "M4",
+          "x": 677,
+          "y": 153,
+          "w": 142,
+          "h": 58
+        },
+        {
+          "id": "e01-G-01",
+          "element": "G-01",
+          "x": 21,
+          "y": 411,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-WP-01",
+          "element": "WP-01",
+          "x": 21,
+          "y": 333,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-deliverable-01",
+          "element": "deliverable-01",
+          "x": 21,
+          "y": 255,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-G-02",
+          "element": "G-02",
+          "x": 575,
+          "y": 411,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-WP-02",
+          "element": "WP-02",
+          "x": 298,
+          "y": 333,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-deliverable-02",
+          "element": "deliverable-02",
+          "x": 298,
+          "y": 255,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-G-03",
+          "element": "G-03",
+          "x": 21,
+          "y": 644,
+          "w": 116,
+          "h": 58
+        },
+        {
+          "id": "e01-WP-03",
+          "element": "WP-03",
+          "x": 575,
+          "y": 333,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-deliverable-03",
+          "element": "deliverable-03",
+          "x": 575,
+          "y": 255,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-G-04",
+          "element": "G-04",
+          "x": 149,
+          "y": 644,
+          "w": 116,
+          "h": 58
+        },
+        {
+          "id": "e01-WP-04",
+          "element": "WP-04",
+          "x": 21,
+          "y": 566,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-deliverable-04",
+          "element": "deliverable-04",
+          "x": 21,
+          "y": 488,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-G-05",
+          "element": "G-05",
+          "x": 298,
+          "y": 644,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-WP-05",
+          "element": "WP-05",
+          "x": 298,
+          "y": 566,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-deliverable-05",
+          "element": "deliverable-05",
+          "x": 298,
+          "y": 488,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-G-06",
+          "element": "G-06",
+          "x": 575,
+          "y": 644,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-WP-06",
+          "element": "WP-06",
+          "x": 575,
+          "y": 566,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-deliverable-06",
+          "element": "deliverable-06",
+          "x": 575,
+          "y": 488,
+          "w": 244,
+          "h": 58
+        },
+        {
+          "id": "e01-G-07",
+          "element": "G-07",
+          "x": 298,
+          "y": 411,
+          "w": 244,
+          "h": 58
+        }
+      ],
+      "connections": [
+        {
+          "id": "e01-roadmap-to-transition-1",
+          "relationship": "roadmap-to-transition-1",
+          "source": "e01-plateau-baseline",
+          "target": "e01-plateau-transition-1"
+        },
+        {
+          "id": "e01-M1-enables-transition-1",
+          "relationship": "M1-enables-transition-1",
+          "source": "e01-M1",
+          "target": "e01-plateau-transition-1"
+        },
+        {
+          "id": "e01-roadmap-to-transition-2",
+          "relationship": "roadmap-to-transition-2",
+          "source": "e01-plateau-transition-1",
+          "target": "e01-plateau-transition-2"
+        },
+        {
+          "id": "e01-M2-enables-transition-2",
+          "relationship": "M2-enables-transition-2",
+          "source": "e01-M2",
+          "target": "e01-plateau-transition-2"
+        },
+        {
+          "id": "e01-roadmap-to-trace-integrity",
+          "relationship": "roadmap-to-trace-integrity",
+          "source": "e01-plateau-transition-2",
+          "target": "e01-plateau-trace-integrity"
+        },
+        {
+          "id": "e01-M3-enables-trace-integrity",
+          "relationship": "M3-enables-trace-integrity",
+          "source": "e01-M3",
+          "target": "e01-plateau-trace-integrity"
+        },
+        {
+          "id": "e01-roadmap-to-target",
+          "relationship": "roadmap-to-target",
+          "source": "e01-plateau-trace-integrity",
+          "target": "e01-plateau-target"
+        },
+        {
+          "id": "e01-M4-enables-target",
+          "relationship": "M4-enables-target",
+          "source": "e01-M4",
+          "target": "e01-plateau-target"
+        },
+        {
+          "id": "e01-gap-01-work-package",
+          "relationship": "gap-01-work-package",
+          "source": "e01-G-01",
+          "target": "e01-WP-01"
+        },
+        {
+          "id": "e01-work-package-01-realizes-output",
+          "relationship": "work-package-01-realizes-output",
+          "source": "e01-WP-01",
+          "target": "e01-deliverable-01"
+        },
+        {
+          "id": "e01-gap-02-work-package",
+          "relationship": "gap-02-work-package",
+          "source": "e01-G-02",
+          "target": "e01-WP-03"
+        },
+        {
+          "id": "e01-work-package-02-realizes-output",
+          "relationship": "work-package-02-realizes-output",
+          "source": "e01-WP-02",
+          "target": "e01-deliverable-02"
+        },
+        {
+          "id": "e01-gap-03-work-package",
+          "relationship": "gap-03-work-package",
+          "source": "e01-G-03",
+          "target": "e01-WP-04"
+        },
+        {
+          "id": "e01-work-package-03-realizes-output",
+          "relationship": "work-package-03-realizes-output",
+          "source": "e01-WP-03",
+          "target": "e01-deliverable-03"
+        },
+        {
+          "id": "e01-gap-04-work-package",
+          "relationship": "gap-04-work-package",
+          "source": "e01-G-04",
+          "target": "e01-WP-04"
+        },
+        {
+          "id": "e01-work-package-04-realizes-output",
+          "relationship": "work-package-04-realizes-output",
+          "source": "e01-WP-04",
+          "target": "e01-deliverable-04"
+        },
+        {
+          "id": "e01-gap-05-work-package",
+          "relationship": "gap-05-work-package",
+          "source": "e01-G-05",
+          "target": "e01-WP-05"
+        },
+        {
+          "id": "e01-work-package-05-realizes-output",
+          "relationship": "work-package-05-realizes-output",
+          "source": "e01-WP-05",
+          "target": "e01-deliverable-05"
+        },
+        {
+          "id": "e01-gap-06-work-package",
+          "relationship": "gap-06-work-package",
+          "source": "e01-G-06",
+          "target": "e01-WP-06"
+        },
+        {
+          "id": "e01-work-package-06-realizes-output",
+          "relationship": "work-package-06-realizes-output",
+          "source": "e01-WP-06",
+          "target": "e01-deliverable-06"
+        },
+        {
+          "id": "e01-gap-07-work-package",
+          "relationship": "gap-07-work-package",
+          "source": "e01-G-07",
+          "target": "e01-WP-02"
+        }
+      ]
+    }
+  ]
+}

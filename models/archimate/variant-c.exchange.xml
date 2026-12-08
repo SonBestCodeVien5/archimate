@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="traceability-variant-c">
+  <name>Traceability_MultiEnterprise_VariantC</name>
+  <documentation>Bản khởi tạo IT4350. Nguồn nghiệp vụ: docs.txt, Tab 1 mục 2 và Tab 2 mục D1.</documentation>
+  <elements>
+    <element identifier="stakeholder-farm" xsi:type="Stakeholder">
+      <name>Farm organization</name>
+    </element>
+    <element identifier="driver-cross-org" xsi:type="Driver">
+      <name>Cross-organization data exchange</name>
+    </element>
+    <element identifier="goal-controlled-sharing" xsi:type="Goal">
+      <name>Controlled sharing</name>
+    </element>
+    <element identifier="principle-least-privilege" xsi:type="Principle">
+      <name>Least privilege</name>
+    </element>
+    <element identifier="FR-04" xsi:type="Requirement">
+      <name>FR-04 — Sharing grant</name>
+    </element>
+    <element identifier="plateau-baseline" xsi:type="Plateau">
+      <name>P0 · Baseline
+Quản lý rời rạc (giả định)</name>
+      <documentation>[CẦN XÁC NHẬN] Baseline giả định theo Bảng 9. Trao đổi file và phân quyền thủ công. Hồ sơ lô, chứng chỉ và sự kiện lưu rời rạc.</documentation>
+    </element>
+    <element identifier="plateau-transition-1" xsi:type="Plateau">
+      <name>P1 · Nền tảng
+định danh và lô</name>
+      <documentation>Hoàn tất WP-01 và WP-02. Thống nhất vai trò, Membership, ngữ cảnh tenant, mô hình lô và Event Timeline.</documentation>
+    </element>
+    <element identifier="M1" xsi:type="ImplementationEvent">
+      <name>Thống nhất vai trò
+và mô hình lô</name>
+      <documentation>Điều kiện Bảng 10. Kiểm tra truy cập chéo tổ chức và gửi lặp không tạo sự kiện trùng.</documentation>
+    </element>
+    <element identifier="plateau-transition-2" xsi:type="Plateau">
+      <name>P2 · Chia sẻ
+có kiểm soát</name>
+      <documentation>Hoàn tất WP-03. Sharing Registry và policy thực thi phạm vi, thời hạn và thu hồi (FR-04, FR-06).</documentation>
+    </element>
+    <element identifier="M2" xsi:type="ImplementationEvent">
+      <name>Kiểm thử phạm vi,
+hết hạn và thu hồi</name>
+      <documentation>Điều kiện Bảng 10. Kiểm thử chia sẻ đúng phạm vi, grant hết hạn và grant đã thu hồi.</documentation>
+    </element>
+    <element identifier="plateau-trace-integrity" xsi:type="Plateau">
+      <name>P3 · Truy xuất
+có kiểm chứng</name>
+      <documentation>Hoàn tất WP-04. Kho toàn vẹn, audit, CorrectionEvent và IoT mock (FR-07, FR-08, FR-09, FR-11).</documentation>
+    </element>
+    <element identifier="M3" xsi:type="ImplementationEvent">
+      <name>Xác minh hash,
+đính chính và IoT</name>
+      <documentation>Điều kiện Bảng 10. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
+    </element>
+    <element identifier="plateau-target" xsi:type="Plateau">
+      <name>P4 · Target
+QR và vận hành</name>
+      <documentation>Hoàn tất WP-05 và WP-06. QR công bố trường được duyệt, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    </element>
+    <element identifier="M4" xsi:type="ImplementationEvent">
+      <name>Đối chiếu QR,
+diễn tập và demo</name>
+      <documentation>Điều kiện Bảng 10. Đối chiếu các trường QR, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    </element>
+    <element identifier="G-01" xsi:type="Gap">
+      <name>G-01 · Định danh phân tán</name>
+      <documentation>Thiếu vai trò thống nhất, Membership và ngữ cảnh tenant.</documentation>
+    </element>
+    <element identifier="WP-01" xsi:type="WorkPackage">
+      <name>P1 · WP-01
+Nền tảng định danh</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất danh mục vai trò và kiểm tra truy cập chéo tổ chức.</documentation>
+    </element>
+    <element identifier="deliverable-01" xsi:type="Deliverable">
+      <name>Định danh, Membership
+và ngữ cảnh tenant</name>
+      <documentation>Danh mục vai trò thống nhất và kết quả kiểm tra truy cập chéo tổ chức.</documentation>
+    </element>
+    <element identifier="G-02" xsi:type="Gap">
+      <name>G-02 · Chia sẻ thủ công, khó thu hồi</name>
+      <documentation>Trao đổi qua file hoặc email, thiếu căn cứ cấp quyền và thu hồi theo phạm vi.</documentation>
+    </element>
+    <element identifier="WP-02" xsi:type="WorkPackage">
+      <name>P1 · WP-02
+Chuẩn hóa lô và dòng sự kiện</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất mô hình dữ liệu, kiểm tra gửi lặp không sinh sự kiện trùng.</documentation>
+    </element>
+    <element identifier="deliverable-02" xsi:type="Deliverable">
+      <name>Batch API và Event Timeline</name>
+      <documentation>Mô hình lô và sự kiện thống nhất, có bằng chứng gửi lặp không tạo sự kiện trùng.</documentation>
+    </element>
+    <element identifier="G-03" xsi:type="Gap">
+      <name>G-03
+Lịch sử sửa đè</name>
+      <documentation>Lịch sử có thể bị ghi đè, thiếu bằng chứng kiểm toán và kiểm tra toàn vẹn.</documentation>
+    </element>
+    <element identifier="WP-03" xsi:type="WorkPackage">
+      <name>P2 · WP-03
+Cấp quyền và kiểm tra policy</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-01, WP-02. Điều kiện hoàn thành. Thử quyền đúng phạm vi, hết hạn và thu hồi.</documentation>
+    </element>
+    <element identifier="deliverable-03" xsi:type="Deliverable">
+      <name>Sharing Registry và policy</name>
+      <documentation>Policy kiểm tra SharingGrant theo phạm vi, thời hạn và thu hồi (FR-04, FR-06).</documentation>
+    </element>
+    <element identifier="G-04" xsi:type="Gap">
+      <name>G-04
+IoT rời rạc</name>
+      <documentation>Thiếu kiểm tra nguồn, metadata và phân loại chất lượng mẫu đo.</documentation>
+    </element>
+    <element identifier="WP-04" xsi:type="WorkPackage">
+      <name>P3 · WP-04
+Kiểm chứng và ghi vết</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-03. Điều kiện hoàn thành. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
+    </element>
+    <element identifier="deliverable-04" xsi:type="Deliverable">
+      <name>Kho toàn vẹn, audit và IoT mock</name>
+      <documentation>Lịch sử append-only, xác minh hash, audit ALLOW/DENY, CorrectionEvent tham chiếu sự kiện gốc và phân loại mẫu đo (FR-07, FR-08, FR-09, FR-11).</documentation>
+    </element>
+    <element identifier="G-05" xsi:type="Gap">
+      <name>G-05 · QR chưa tách dữ liệu riêng</name>
+      <documentation>Thiếu bộ trường công bố được phê duyệt và tách khỏi dữ liệu nội bộ.</documentation>
+    </element>
+    <element identifier="WP-05" xsi:type="WorkPackage">
+      <name>P4 · WP-05
+Công bố truy xuất</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-04. Điều kiện hoàn thành. Đối chiếu phản hồi QR với tập trường đã duyệt.</documentation>
+    </element>
+    <element identifier="deliverable-05" xsi:type="Deliverable">
+      <name>PublicTraceProfile và QR</name>
+      <documentation>Trường phản hồi QR được đối chiếu với danh sách duyệt (FR-10, NFR-04).</documentation>
+    </element>
+    <element identifier="G-06" xsi:type="Gap">
+      <name>G-06 · Chưa sẵn sàng vận hành</name>
+      <documentation>Thiếu rà soát grant, bằng chứng diễn tập sao lưu và chạy kịch bản minh họa.</documentation>
+    </element>
+    <element identifier="WP-06" xsi:type="WorkPackage">
+      <name>P4 · WP-06
+Sẵn sàng vận hành và minh họa</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-03, WP-04, WP-05. Điều kiện hoàn thành. Rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    </element>
+    <element identifier="deliverable-06" xsi:type="Deliverable">
+      <name>Rà soát grant, sao lưu và demo</name>
+      <documentation>Biên bản rà soát grant, kết quả diễn tập sao lưu và bằng chứng chạy demo.</documentation>
+    </element>
+    <element identifier="G-07" xsi:type="Gap">
+      <name>G-07 · Thiếu mã lô và timeline chung</name>
+      <documentation>Bảng 9, miền dữ liệu. Thiếu mã lô chung, metadata, nguồn tạo và vòng đời dữ liệu.</documentation>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="farm-and-cross-org" source="stakeholder-farm" target="driver-cross-org" xsi:type="Association" />
+    <relationship identifier="cross-org-influences-sharing" source="driver-cross-org" target="goal-controlled-sharing" xsi:type="Influence" />
+    <relationship identifier="least-privilege-influences-FR-04" source="principle-least-privilege" target="FR-04" xsi:type="Influence" />
+    <relationship identifier="roadmap-to-transition-1" source="plateau-baseline" target="plateau-transition-1" xsi:type="Triggering" />
+    <relationship identifier="M1-enables-transition-1" source="M1" target="plateau-transition-1" xsi:type="Triggering" />
+    <relationship identifier="roadmap-to-transition-2" source="plateau-transition-1" target="plateau-transition-2" xsi:type="Triggering" />
+    <relationship identifier="M2-enables-transition-2" source="M2" target="plateau-transition-2" xsi:type="Triggering" />
+    <relationship identifier="roadmap-to-trace-integrity" source="plateau-transition-2" target="plateau-trace-integrity" xsi:type="Triggering" />
+    <relationship identifier="M3-enables-trace-integrity" source="M3" target="plateau-trace-integrity" xsi:type="Triggering" />
+    <relationship identifier="roadmap-to-target" source="plateau-trace-integrity" target="plateau-target" xsi:type="Triggering" />
+    <relationship identifier="M4-enables-target" source="M4" target="plateau-target" xsi:type="Triggering" />
+    <relationship identifier="gap-01-work-package" source="G-01" target="WP-01" xsi:type="Association" />
+    <relationship identifier="work-package-01-realizes-output" source="WP-01" target="deliverable-01" xsi:type="Realization" />
+    <relationship identifier="gap-01-plateau-baseline" source="G-01" target="plateau-baseline" xsi:type="Association" />
+    <relationship identifier="gap-01-plateau-transition-1" source="G-01" target="plateau-transition-1" xsi:type="Association" />
+    <relationship identifier="output-01-realizes-transition-1" source="deliverable-01" target="plateau-transition-1" xsi:type="Realization" />
+    <relationship identifier="gap-02-work-package" source="G-02" target="WP-03" xsi:type="Association" />
+    <relationship identifier="work-package-02-realizes-output" source="WP-02" target="deliverable-02" xsi:type="Realization" />
+    <relationship identifier="gap-02-plateau-transition-1" source="G-02" target="plateau-transition-1" xsi:type="Association" />
+    <relationship identifier="gap-02-plateau-transition-2" source="G-02" target="plateau-transition-2" xsi:type="Association" />
+    <relationship identifier="output-02-realizes-transition-2" source="deliverable-02" target="plateau-transition-1" xsi:type="Realization" />
+    <relationship identifier="gap-03-work-package" source="G-03" target="WP-04" xsi:type="Association" />
+    <relationship identifier="work-package-03-realizes-output" source="WP-03" target="deliverable-03" xsi:type="Realization" />
+    <relationship identifier="gap-03-plateau-transition-2" source="G-03" target="plateau-transition-2" xsi:type="Association" />
+    <relationship identifier="gap-03-plateau-trace-integrity" source="G-03" target="plateau-trace-integrity" xsi:type="Association" />
+    <relationship identifier="output-03-realizes-trace-integrity" source="deliverable-03" target="plateau-transition-2" xsi:type="Realization" />
+    <relationship identifier="gap-04-work-package" source="G-04" target="WP-04" xsi:type="Association" />
+    <relationship identifier="work-package-04-realizes-output" source="WP-04" target="deliverable-04" xsi:type="Realization" />
+    <relationship identifier="gap-04-plateau-transition-2" source="G-04" target="plateau-transition-2" xsi:type="Association" />
+    <relationship identifier="gap-04-plateau-trace-integrity" source="G-04" target="plateau-trace-integrity" xsi:type="Association" />
+    <relationship identifier="output-04-realizes-trace-integrity" source="deliverable-04" target="plateau-trace-integrity" xsi:type="Realization" />
+    <relationship identifier="gap-05-work-package" source="G-05" target="WP-05" xsi:type="Association" />
+    <relationship identifier="work-package-05-realizes-output" source="WP-05" target="deliverable-05" xsi:type="Realization" />
+    <relationship identifier="gap-05-plateau-trace-integrity" source="G-05" target="plateau-trace-integrity" xsi:type="Association" />
+    <relationship identifier="gap-05-plateau-target" source="G-05" target="plateau-target" xsi:type="Association" />
+    <relationship identifier="output-05-realizes-target" source="deliverable-05" target="plateau-target" xsi:type="Realization" />
+    <relationship identifier="gap-06-work-package" source="G-06" target="WP-06" xsi:type="Association" />
+    <relationship identifier="work-package-06-realizes-output" source="WP-06" target="deliverable-06" xsi:type="Realization" />
+    <relationship identifier="gap-06-plateau-trace-integrity" source="G-06" target="plateau-trace-integrity" xsi:type="Association" />
+    <relationship identifier="gap-06-plateau-target" source="G-06" target="plateau-target" xsi:type="Association" />
+    <relationship identifier="output-06-realizes-target" source="deliverable-06" target="plateau-target" xsi:type="Realization" />
+    <relationship identifier="WP-01-precedes-WP-03" source="WP-01" target="WP-03" xsi:type="Triggering" />
+    <relationship identifier="WP-02-precedes-WP-03" source="WP-02" target="WP-03" xsi:type="Triggering" />
+    <relationship identifier="WP-02-precedes-WP-04" source="WP-02" target="WP-04" xsi:type="Triggering" />
+    <relationship identifier="WP-03-precedes-WP-04" source="WP-03" target="WP-04" xsi:type="Triggering" />
+    <relationship identifier="WP-02-precedes-WP-05" source="WP-02" target="WP-05" xsi:type="Triggering" />
+    <relationship identifier="WP-04-precedes-WP-05" source="WP-04" target="WP-05" xsi:type="Triggering" />
+    <relationship identifier="WP-03-precedes-WP-06" source="WP-03" target="WP-06" xsi:type="Triggering" />
+    <relationship identifier="WP-04-precedes-WP-06" source="WP-04" target="WP-06" xsi:type="Triggering" />
+    <relationship identifier="WP-05-precedes-WP-06" source="WP-05" target="WP-06" xsi:type="Triggering" />
+    <relationship identifier="gap-07-work-package" source="G-07" target="WP-02" xsi:type="Association" />
+    <relationship identifier="gap-07-plateau-baseline" source="G-07" target="plateau-baseline" xsi:type="Association" />
+    <relationship identifier="gap-07-plateau-transition-1" source="G-07" target="plateau-transition-1" xsi:type="Association" />
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="A-01" xsi:type="Diagram">
+        <name>A-01 Motivation &amp; Solution Concept — bản khởi tạo</name>
+        <documentation>Bản mẫu một phần theo Tab 2 mục D1. Hoàn thiện các stakeholder, mục tiêu, yêu cầu và ràng buộc theo phạm vi báo cáo.</documentation>
+        <node identifier="a01-farm" elementRef="stakeholder-farm" x="30" y="30" w="180" h="60" xsi:type="Element" />
+        <node identifier="a01-driver" elementRef="driver-cross-org" x="280" y="30" w="195" h="65" xsi:type="Element" />
+        <node identifier="a01-sharing" elementRef="goal-controlled-sharing" x="550" y="30" w="180" h="60" xsi:type="Element" />
+        <node identifier="a01-principle" elementRef="principle-least-privilege" x="550" y="145" w="180" h="60" xsi:type="Element" />
+        <node identifier="a01-req" elementRef="FR-04" x="550" y="265" w="180" h="60" xsi:type="Element" />
+        <connection identifier="a01-farm-to-driver" source="a01-farm" target="a01-driver" relationshipRef="farm-and-cross-org" xsi:type="Relationship" />
+        <connection identifier="a01-driver-to-sharing" source="a01-driver" target="a01-sharing" relationshipRef="cross-org-influences-sharing" xsi:type="Relationship" />
+        <connection identifier="a01-principle-to-req" source="a01-principle" target="a01-req" relationshipRef="least-privilege-influences-FR-04" xsi:type="Relationship" />
+      </view>
+      <view identifier="E-01" xsi:type="Diagram">
+        <name>E-01 — Lộ trình chuyển đổi Baseline → Target</name>
+        <documentation>Nguồn: docs.txt, Tab 1 mục 8.1–8.3 và Phụ lục A, Tab 2 mục D11 và K11. Hệ thống chuyển từ quản lý rời rạc sang truy xuất đa doanh nghiệp qua các trạng thái nào, và từng gói công việc bàn giao gì? Các trạng thái là Plateaus, các chênh lệch G-01–G-06 là Gaps và được ghép với gói xử lý cùng đầu ra. Nhãn M1–M4 biểu thị mốc hoàn thành dự kiến trong báo cáo. Mã WP theo bảng Gap / Work Package / Deliverable mục 8.2. [CẦN XÁC NHẬN] Nhóm cần thống nhất cách đánh số WP giữa mục 8.2 và 8.6. Baseline là giả định thiết kế [CẦN XÁC NHẬN].</documentation>
+        <node identifier="e01-plateau-baseline" elementRef="plateau-baseline" x="21" y="64" w="142" h="69" xsi:type="Element" />
+        <node identifier="e01-plateau-transition-1" elementRef="plateau-transition-1" x="185" y="64" w="142" h="69" xsi:type="Element" />
+        <node identifier="e01-M1" elementRef="M1" x="185" y="153" w="142" h="58" xsi:type="Element" />
+        <node identifier="e01-plateau-transition-2" elementRef="plateau-transition-2" x="349" y="64" w="142" h="69" xsi:type="Element" />
+        <node identifier="e01-M2" elementRef="M2" x="349" y="153" w="142" h="58" xsi:type="Element" />
+        <node identifier="e01-plateau-trace-integrity" elementRef="plateau-trace-integrity" x="513" y="64" w="142" h="69" xsi:type="Element" />
+        <node identifier="e01-M3" elementRef="M3" x="513" y="153" w="142" h="58" xsi:type="Element" />
+        <node identifier="e01-plateau-target" elementRef="plateau-target" x="677" y="64" w="142" h="69" xsi:type="Element" />
+        <node identifier="e01-M4" elementRef="M4" x="677" y="153" w="142" h="58" xsi:type="Element" />
+        <node identifier="e01-G-01" elementRef="G-01" x="21" y="411" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-WP-01" elementRef="WP-01" x="21" y="333" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-deliverable-01" elementRef="deliverable-01" x="21" y="255" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-G-02" elementRef="G-02" x="575" y="411" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-WP-02" elementRef="WP-02" x="298" y="333" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-deliverable-02" elementRef="deliverable-02" x="298" y="255" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-G-03" elementRef="G-03" x="21" y="644" w="116" h="58" xsi:type="Element" />
+        <node identifier="e01-WP-03" elementRef="WP-03" x="575" y="333" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-deliverable-03" elementRef="deliverable-03" x="575" y="255" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-G-04" elementRef="G-04" x="149" y="644" w="116" h="58" xsi:type="Element" />
+        <node identifier="e01-WP-04" elementRef="WP-04" x="21" y="566" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-deliverable-04" elementRef="deliverable-04" x="21" y="488" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-G-05" elementRef="G-05" x="298" y="644" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-WP-05" elementRef="WP-05" x="298" y="566" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-deliverable-05" elementRef="deliverable-05" x="298" y="488" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-G-06" elementRef="G-06" x="575" y="644" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-WP-06" elementRef="WP-06" x="575" y="566" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-deliverable-06" elementRef="deliverable-06" x="575" y="488" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-G-07" elementRef="G-07" x="298" y="411" w="244" h="58" xsi:type="Element" />
+        <connection identifier="e01-roadmap-to-transition-1" source="e01-plateau-baseline" target="e01-plateau-transition-1" relationshipRef="roadmap-to-transition-1" xsi:type="Relationship" />
+        <connection identifier="e01-M1-enables-transition-1" source="e01-M1" target="e01-plateau-transition-1" relationshipRef="M1-enables-transition-1" xsi:type="Relationship" />
+        <connection identifier="e01-roadmap-to-transition-2" source="e01-plateau-transition-1" target="e01-plateau-transition-2" relationshipRef="roadmap-to-transition-2" xsi:type="Relationship" />
+        <connection identifier="e01-M2-enables-transition-2" source="e01-M2" target="e01-plateau-transition-2" relationshipRef="M2-enables-transition-2" xsi:type="Relationship" />
+        <connection identifier="e01-roadmap-to-trace-integrity" source="e01-plateau-transition-2" target="e01-plateau-trace-integrity" relationshipRef="roadmap-to-trace-integrity" xsi:type="Relationship" />
+        <connection identifier="e01-M3-enables-trace-integrity" source="e01-M3" target="e01-plateau-trace-integrity" relationshipRef="M3-enables-trace-integrity" xsi:type="Relationship" />
+        <connection identifier="e01-roadmap-to-target" source="e01-plateau-trace-integrity" target="e01-plateau-target" relationshipRef="roadmap-to-target" xsi:type="Relationship" />
+        <connection identifier="e01-M4-enables-target" source="e01-M4" target="e01-plateau-target" relationshipRef="M4-enables-target" xsi:type="Relationship" />
+        <connection identifier="e01-gap-01-work-package" source="e01-G-01" target="e01-WP-01" relationshipRef="gap-01-work-package" xsi:type="Relationship" />
+        <connection identifier="e01-work-package-01-realizes-output" source="e01-WP-01" target="e01-deliverable-01" relationshipRef="work-package-01-realizes-output" xsi:type="Relationship" />
+        <connection identifier="e01-gap-02-work-package" source="e01-G-02" target="e01-WP-03" relationshipRef="gap-02-work-package" xsi:type="Relationship" />
+        <connection identifier="e01-work-package-02-realizes-output" source="e01-WP-02" target="e01-deliverable-02" relationshipRef="work-package-02-realizes-output" xsi:type="Relationship" />
+        <connection identifier="e01-gap-03-work-package" source="e01-G-03" target="e01-WP-04" relationshipRef="gap-03-work-package" xsi:type="Relationship" />
+        <connection identifier="e01-work-package-03-realizes-output" source="e01-WP-03" target="e01-deliverable-03" relationshipRef="work-package-03-realizes-output" xsi:type="Relationship" />
+        <connection identifier="e01-gap-04-work-package" source="e01-G-04" target="e01-WP-04" relationshipRef="gap-04-work-package" xsi:type="Relationship" />
+        <connection identifier="e01-work-package-04-realizes-output" source="e01-WP-04" target="e01-deliverable-04" relationshipRef="work-package-04-realizes-output" xsi:type="Relationship" />
+        <connection identifier="e01-gap-05-work-package" source="e01-G-05" target="e01-WP-05" relationshipRef="gap-05-work-package" xsi:type="Relationship" />
+        <connection identifier="e01-work-package-05-realizes-output" source="e01-WP-05" target="e01-deliverable-05" relationshipRef="work-package-05-realizes-output" xsi:type="Relationship" />
+        <connection identifier="e01-gap-06-work-package" source="e01-G-06" target="e01-WP-06" relationshipRef="gap-06-work-package" xsi:type="Relationship" />
+        <connection identifier="e01-work-package-06-realizes-output" source="e01-WP-06" target="e01-deliverable-06" relationshipRef="work-package-06-realizes-output" xsi:type="Relationship" />
+        <connection identifier="e01-gap-07-work-package" source="e01-G-07" target="e01-WP-02" relationshipRef="gap-07-work-package" xsi:type="Relationship" />
+      </view>
+    </diagrams>
+  </views>
+</model>

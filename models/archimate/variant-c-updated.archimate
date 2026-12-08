@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Traceability_MultiEnterprise_VariantC" id="traceability-variant-c" version="5.0.0">
+  <folder name="Strategy" id="id-b99f31cc42664363b53dd7aa214af78c" type="strategy"/>
+  <folder name="Business" id="id-00ec41ffaa4d4827b5594a773583c448" type="business"/>
+  <folder name="Application" id="id-39cfe166c9604a7298f0bfe69c63e938" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-2b1d38f6f3794c45ae23d8d63077b13c" type="technology"/>
+  <folder name="Motivation" id="id-ff9ba3f7668641fa81c4ef9cdcfd2b6f" type="motivation">
+    <element xsi:type="archimate:Stakeholder" name="Farm organization" id="stakeholder-farm"/>
+    <element xsi:type="archimate:Driver" name="Cross-organization data exchange" id="driver-cross-org"/>
+    <element xsi:type="archimate:Goal" name="Controlled sharing" id="goal-controlled-sharing"/>
+    <element xsi:type="archimate:Principle" name="Least privilege" id="principle-least-privilege"/>
+    <element xsi:type="archimate:Requirement" name="FR-04 — Sharing grant" id="FR-04"/>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-cfd3e8a94cf74b2ba0a549e030303242" type="implementation_migration">
+    <element xsi:type="archimate:Plateau" name="P0 · Baseline Quản lý rời rạc (giả định)" id="plateau-baseline">
+      <documentation>[CẦN XÁC NHẬN] Baseline giả định theo Bảng 9. Trao đổi file và phân quyền thủ công. Hồ sơ lô, chứng chỉ và sự kiện lưu rời rạc.</documentation>
+    </element>
+    <element xsi:type="archimate:Plateau" name="P1 · Nền tảng định danh và lô" id="plateau-transition-1">
+      <documentation>Hoàn tất WP-01 và WP-02. Thống nhất vai trò, Membership, ngữ cảnh tenant, mô hình lô và Event Timeline.</documentation>
+    </element>
+    <element xsi:type="archimate:ImplementationEvent" name="Thống nhất vai trò và mô hình lô" id="M1">
+      <documentation>Điều kiện Bảng 10. Kiểm tra truy cập chéo tổ chức và gửi lặp không tạo sự kiện trùng.</documentation>
+    </element>
+    <element xsi:type="archimate:Plateau" name="P2 · Chia sẻ có kiểm soát" id="plateau-transition-2">
+      <documentation>Hoàn tất WP-03. Sharing Registry và policy thực thi phạm vi, thời hạn và thu hồi (FR-04, FR-06).</documentation>
+    </element>
+    <element xsi:type="archimate:ImplementationEvent" name="Kiểm thử phạm vi, hết hạn và thu hồi" id="M2">
+      <documentation>Điều kiện Bảng 10. Kiểm thử chia sẻ đúng phạm vi, grant hết hạn và grant đã thu hồi.</documentation>
+    </element>
+    <element xsi:type="archimate:Plateau" name="P3 · Truy xuất có kiểm chứng" id="plateau-trace-integrity">
+      <documentation>Hoàn tất WP-04. Kho toàn vẹn, audit, CorrectionEvent và IoT mock (FR-07, FR-08, FR-09, FR-11).</documentation>
+    </element>
+    <element xsi:type="archimate:ImplementationEvent" name="Xác minh hash, đính chính và IoT" id="M3">
+      <documentation>Điều kiện Bảng 10. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
+    </element>
+    <element xsi:type="archimate:Plateau" name="P4 · Target QR và vận hành" id="plateau-target">
+      <documentation>Hoàn tất WP-05 và WP-06. QR công bố trường được duyệt, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    </element>
+    <element xsi:type="archimate:ImplementationEvent" name="Đối chiếu QR, diễn tập và demo" id="M4">
+      <documentation>Điều kiện Bảng 10. Đối chiếu các trường QR, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-01 · Định danh phân tán" id="G-01">
+      <documentation>Thiếu vai trò thống nhất, Membership và ngữ cảnh tenant.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="P1 · WP-01 Nền tảng định danh" id="WP-01">
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất danh mục vai trò và kiểm tra truy cập chéo tổ chức.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="Định danh, Membership và ngữ cảnh tenant" id="deliverable-01">
+      <documentation>Danh mục vai trò thống nhất và kết quả kiểm tra truy cập chéo tổ chức.</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-02 · Chia sẻ thủ công, khó thu hồi" id="G-02">
+      <documentation>Trao đổi qua file hoặc email, thiếu căn cứ cấp quyền và thu hồi theo phạm vi.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="P1 · WP-02 Chuẩn hóa lô và dòng sự kiện" id="WP-02">
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất mô hình dữ liệu, kiểm tra gửi lặp không sinh sự kiện trùng.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="Batch API và Event Timeline" id="deliverable-02">
+      <documentation>Mô hình lô và sự kiện thống nhất, có bằng chứng gửi lặp không tạo sự kiện trùng.</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-03 Lịch sử sửa đè" id="G-03">
+      <documentation>Lịch sử có thể bị ghi đè, thiếu bằng chứng kiểm toán và kiểm tra toàn vẹn.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="P2 · WP-03 Cấp quyền và kiểm tra policy" id="WP-03">
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-01, WP-02. Điều kiện hoàn thành. Thử quyền đúng phạm vi, hết hạn và thu hồi.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="Sharing Registry và policy" id="deliverable-03">
+      <documentation>Policy kiểm tra SharingGrant theo phạm vi, thời hạn và thu hồi (FR-04, FR-06).</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-04 IoT rời rạc" id="G-04">
+      <documentation>Thiếu kiểm tra nguồn, metadata và phân loại chất lượng mẫu đo.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="P3 · WP-04 Kiểm chứng và ghi vết" id="WP-04">
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-03. Điều kiện hoàn thành. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="Kho toàn vẹn, audit và IoT mock" id="deliverable-04">
+      <documentation>Lịch sử append-only, xác minh hash, audit ALLOW/DENY, CorrectionEvent tham chiếu sự kiện gốc và phân loại mẫu đo (FR-07, FR-08, FR-09, FR-11).</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-05 · QR chưa tách dữ liệu riêng" id="G-05">
+      <documentation>Thiếu bộ trường công bố được phê duyệt và tách khỏi dữ liệu nội bộ.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="P4 · WP-05 Công bố truy xuất" id="WP-05">
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-04. Điều kiện hoàn thành. Đối chiếu phản hồi QR với tập trường đã duyệt.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="PublicTraceProfile và QR" id="deliverable-05">
+      <documentation>Trường phản hồi QR được đối chiếu với danh sách duyệt (FR-10, NFR-04).</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-06 · Chưa sẵn sàng vận hành" id="G-06">
+      <documentation>Thiếu rà soát grant, bằng chứng diễn tập sao lưu và chạy kịch bản minh họa.</documentation>
+    </element>
+    <element xsi:type="archimate:WorkPackage" name="P4 · WP-06 Sẵn sàng vận hành và minh họa" id="WP-06">
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-03, WP-04, WP-05. Điều kiện hoàn thành. Rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    </element>
+    <element xsi:type="archimate:Deliverable" name="Rà soát grant, sao lưu và demo" id="deliverable-06">
+      <documentation>Biên bản rà soát grant, kết quả diễn tập sao lưu và bằng chứng chạy demo.</documentation>
+    </element>
+    <element xsi:type="archimate:Gap" name="G-07 · Thiếu mã lô và timeline chung" id="G-07">
+      <documentation>Bảng 9, miền dữ liệu. Thiếu mã lô chung, metadata, nguồn tạo và vòng đời dữ liệu.</documentation>
+    </element>
+  </folder>
+  <folder name="Other" id="id-b01a31050b6e40bb88e8a8e408878419" type="other"/>
+  <folder name="Relations" id="id-f63a838c904f4d2e929f06d2fd545dce" type="relations">
+    <element xsi:type="archimate:AssociationRelationship" id="farm-and-cross-org" source="stakeholder-farm" target="driver-cross-org"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="cross-org-influences-sharing" source="driver-cross-org" target="goal-controlled-sharing"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="least-privilege-influences-FR-04" source="principle-least-privilege" target="FR-04"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="roadmap-to-transition-1" source="plateau-baseline" target="plateau-transition-1"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="M1-enables-transition-1" source="M1" target="plateau-transition-1"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="roadmap-to-transition-2" source="plateau-transition-1" target="plateau-transition-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="M2-enables-transition-2" source="M2" target="plateau-transition-2"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="roadmap-to-trace-integrity" source="plateau-transition-2" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="M3-enables-trace-integrity" source="M3" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="roadmap-to-target" source="plateau-trace-integrity" target="plateau-target"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="M4-enables-target" source="M4" target="plateau-target"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-01-work-package" source="G-01" target="WP-01"/>
+    <element xsi:type="archimate:RealizationRelationship" id="work-package-01-realizes-output" source="WP-01" target="deliverable-01"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-01-plateau-baseline" source="G-01" target="plateau-baseline"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-01-plateau-transition-1" source="G-01" target="plateau-transition-1"/>
+    <element xsi:type="archimate:RealizationRelationship" id="output-01-realizes-transition-1" source="deliverable-01" target="plateau-transition-1"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-02-work-package" source="G-02" target="WP-03"/>
+    <element xsi:type="archimate:RealizationRelationship" id="work-package-02-realizes-output" source="WP-02" target="deliverable-02"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-02-plateau-transition-1" source="G-02" target="plateau-transition-1"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-02-plateau-transition-2" source="G-02" target="plateau-transition-2"/>
+    <element xsi:type="archimate:RealizationRelationship" id="output-02-realizes-transition-2" source="deliverable-02" target="plateau-transition-1"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-03-work-package" source="G-03" target="WP-04"/>
+    <element xsi:type="archimate:RealizationRelationship" id="work-package-03-realizes-output" source="WP-03" target="deliverable-03"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-03-plateau-transition-2" source="G-03" target="plateau-transition-2"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-03-plateau-trace-integrity" source="G-03" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:RealizationRelationship" id="output-03-realizes-trace-integrity" source="deliverable-03" target="plateau-transition-2"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-04-work-package" source="G-04" target="WP-04"/>
+    <element xsi:type="archimate:RealizationRelationship" id="work-package-04-realizes-output" source="WP-04" target="deliverable-04"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-04-plateau-transition-2" source="G-04" target="plateau-transition-2"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-04-plateau-trace-integrity" source="G-04" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:RealizationRelationship" id="output-04-realizes-trace-integrity" source="deliverable-04" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-05-work-package" source="G-05" target="WP-05"/>
+    <element xsi:type="archimate:RealizationRelationship" id="work-package-05-realizes-output" source="WP-05" target="deliverable-05"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-05-plateau-trace-integrity" source="G-05" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-05-plateau-target" source="G-05" target="plateau-target"/>
+    <element xsi:type="archimate:RealizationRelationship" id="output-05-realizes-target" source="deliverable-05" target="plateau-target"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-06-work-package" source="G-06" target="WP-06"/>
+    <element xsi:type="archimate:RealizationRelationship" id="work-package-06-realizes-output" source="WP-06" target="deliverable-06"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-06-plateau-trace-integrity" source="G-06" target="plateau-trace-integrity"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-06-plateau-target" source="G-06" target="plateau-target"/>
+    <element xsi:type="archimate:RealizationRelationship" id="output-06-realizes-target" source="deliverable-06" target="plateau-target"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-01-precedes-WP-03" source="WP-01" target="WP-03"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-02-precedes-WP-03" source="WP-02" target="WP-03"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-02-precedes-WP-04" source="WP-02" target="WP-04"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-03-precedes-WP-04" source="WP-03" target="WP-04"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-02-precedes-WP-05" source="WP-02" target="WP-05"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-04-precedes-WP-05" source="WP-04" target="WP-05"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-03-precedes-WP-06" source="WP-03" target="WP-06"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-04-precedes-WP-06" source="WP-04" target="WP-06"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="WP-05-precedes-WP-06" source="WP-05" target="WP-06"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-07-work-package" source="G-07" target="WP-02"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-07-plateau-baseline" source="G-07" target="plateau-baseline"/>
+    <element xsi:type="archimate:AssociationRelationship" id="gap-07-plateau-transition-1" source="G-07" target="plateau-transition-1"/>
+  </folder>
+  <folder name="Views" id="id-f4a834791c6c4b728098cbdb3822aeed" type="diagrams">
+    <folder name="Motivation" id="view-folder-motivation">
+      <element xsi:type="archimate:ArchimateDiagramModel" name="A-01 Motivation &amp; Solution Concept — bản khởi tạo" id="A-01">
+        <child xsi:type="archimate:DiagramObject" id="a01-farm" archimateElement="stakeholder-farm">
+          <bounds x="30" y="30" width="180" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="a01-farm-to-driver" source="a01-farm" target="a01-driver" archimateRelationship="farm-and-cross-org"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="a01-driver" targetConnections="a01-farm-to-driver" archimateElement="driver-cross-org">
+          <bounds x="280" y="30" width="195" height="65"/>
+          <sourceConnection xsi:type="archimate:Connection" id="a01-driver-to-sharing" source="a01-driver" target="a01-sharing" archimateRelationship="cross-org-influences-sharing"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="a01-sharing" targetConnections="a01-driver-to-sharing" archimateElement="goal-controlled-sharing">
+          <bounds x="550" y="30" width="180" height="60"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="a01-principle" archimateElement="principle-least-privilege">
+          <bounds x="550" y="145" width="180" height="60"/>
+          <sourceConnection xsi:type="archimate:Connection" id="a01-principle-to-req" source="a01-principle" target="a01-req" archimateRelationship="least-privilege-influences-FR-04"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="a01-req" targetConnections="a01-principle-to-req" archimateElement="FR-04">
+          <bounds x="550" y="265" width="180" height="60"/>
+        </child>
+        <documentation>Bản mẫu một phần theo Tab 2 mục D1. Hoàn thiện các stakeholder, mục tiêu, yêu cầu và ràng buộc theo phạm vi báo cáo.</documentation>
+      </element>
+    </folder>
+    <folder name="Migration" id="view-folder-migration">
+      <element xsi:type="archimate:ArchimateDiagramModel" name="E-01 — Lộ trình chuyển đổi Baseline → Target" id="E-01">
+        <child xsi:type="archimate:Note" id="e01-project-heading" font="1|DejaVu Sans|11|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
+          <bounds x="21" y="217" width="798" height="29"/>
+          <content>Gói công việc theo trạng thái đích</content>
+        </child>
+        <child xsi:type="archimate:Note" id="e01-roadmap-heading" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
+          <bounds x="21" y="32" width="798" height="28"/>
+          <content>Trạng thái kiến trúc và mốc hoàn thành</content>
+        </child>
+        <child xsi:type="archimate:Note" id="e01-out-label" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#DBF2EF" textPosition="1" borderType="2">
+          <bounds x="21" y="720" width="244" height="26"/>
+          <content>Kết quả bàn giao (Deliverable)</content>
+        </child>
+        <child xsi:type="archimate:Note" id="e01-wp-label" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#F6E2E6" textPosition="1" borderType="2">
+          <bounds x="298" y="720" width="244" height="26"/>
+          <content>Gói công việc (Work Package)</content>
+        </child>
+        <child xsi:type="archimate:Note" id="e01-gap-label" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#F8ECDB" textPosition="1" borderType="2">
+          <bounds x="575" y="720" width="244" height="26"/>
+          <content>Khoảng cách (Gap)</content>
+        </child>
+        <child xsi:type="archimate:Note" id="e01-title" font="1|DejaVu Sans|14|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
+          <bounds x="21" width="798" height="30"/>
+          <content>E-01 — Lộ trình chuyển đổi Baseline → Target</content>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-plateau-baseline" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-baseline">
+          <bounds x="21" y="64" width="142" height="69"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-transition-1" source="e01-plateau-baseline" target="e01-plateau-transition-1" archimateRelationship="roadmap-to-transition-1"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-plateau-transition-1" targetConnections="e01-roadmap-to-transition-1 e01-M1-enables-transition-1" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-transition-1">
+          <bounds x="185" y="64" width="142" height="69"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-transition-2" source="e01-plateau-transition-1" target="e01-plateau-transition-2" archimateRelationship="roadmap-to-transition-2"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-M1" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M1">
+          <bounds x="185" y="153" width="142" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-M1-enables-transition-1" source="e01-M1" target="e01-plateau-transition-1" archimateRelationship="M1-enables-transition-1"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-plateau-transition-2" targetConnections="e01-roadmap-to-transition-2 e01-M2-enables-transition-2" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-transition-2">
+          <bounds x="349" y="64" width="142" height="69"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-trace-integrity" source="e01-plateau-transition-2" target="e01-plateau-trace-integrity" archimateRelationship="roadmap-to-trace-integrity"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-M2" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M2">
+          <bounds x="349" y="153" width="142" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-M2-enables-transition-2" source="e01-M2" target="e01-plateau-transition-2" archimateRelationship="M2-enables-transition-2"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-plateau-trace-integrity" targetConnections="e01-roadmap-to-trace-integrity e01-M3-enables-trace-integrity" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-trace-integrity">
+          <bounds x="513" y="64" width="142" height="69"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-target" source="e01-plateau-trace-integrity" target="e01-plateau-target" archimateRelationship="roadmap-to-target"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-M3" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M3">
+          <bounds x="513" y="153" width="142" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-M3-enables-trace-integrity" source="e01-M3" target="e01-plateau-trace-integrity" archimateRelationship="M3-enables-trace-integrity"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-plateau-target" targetConnections="e01-roadmap-to-target e01-M4-enables-target" lineColor="#386748" fillColor="#CEEACF" textPosition="1" archimateElement="plateau-target">
+          <bounds x="677" y="64" width="142" height="69"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-M4" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M4">
+          <bounds x="677" y="153" width="142" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-M4-enables-target" source="e01-M4" target="e01-plateau-target" archimateRelationship="M4-enables-target"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-01" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-01">
+          <bounds x="21" y="411" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-01-work-package" source="e01-G-01" target="e01-WP-01" archimateRelationship="gap-01-work-package"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-WP-01" targetConnections="e01-gap-01-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-01">
+          <bounds x="21" y="333" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-01-realizes-output" source="e01-WP-01" target="e01-deliverable-01" archimateRelationship="work-package-01-realizes-output"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-01" targetConnections="e01-work-package-01-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-01">
+          <bounds x="21" y="255" width="244" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-02" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-02">
+          <bounds x="575" y="411" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-02-work-package" source="e01-G-02" target="e01-WP-03" archimateRelationship="gap-02-work-package"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-WP-02" targetConnections="e01-gap-07-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-02">
+          <bounds x="298" y="333" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-02-realizes-output" source="e01-WP-02" target="e01-deliverable-02" archimateRelationship="work-package-02-realizes-output"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-02" targetConnections="e01-work-package-02-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-02">
+          <bounds x="298" y="255" width="244" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-03" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-03">
+          <bounds x="21" y="644" width="116" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-03-work-package" source="e01-G-03" target="e01-WP-04" archimateRelationship="gap-03-work-package"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-WP-03" targetConnections="e01-gap-02-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-03">
+          <bounds x="575" y="333" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-03-realizes-output" source="e01-WP-03" target="e01-deliverable-03" archimateRelationship="work-package-03-realizes-output"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-03" targetConnections="e01-work-package-03-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-03">
+          <bounds x="575" y="255" width="244" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-04" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-04">
+          <bounds x="149" y="644" width="116" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-04-work-package" source="e01-G-04" target="e01-WP-04" archimateRelationship="gap-04-work-package"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-WP-04" targetConnections="e01-gap-03-work-package e01-gap-04-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-04">
+          <bounds x="21" y="566" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-04-realizes-output" source="e01-WP-04" target="e01-deliverable-04" archimateRelationship="work-package-04-realizes-output"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-04" targetConnections="e01-work-package-04-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-04">
+          <bounds x="21" y="488" width="244" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-05" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-05">
+          <bounds x="298" y="644" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-05-work-package" source="e01-G-05" target="e01-WP-05" archimateRelationship="gap-05-work-package"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-WP-05" targetConnections="e01-gap-05-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-05">
+          <bounds x="298" y="566" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-05-realizes-output" source="e01-WP-05" target="e01-deliverable-05" archimateRelationship="work-package-05-realizes-output"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-05" targetConnections="e01-work-package-05-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-05">
+          <bounds x="298" y="488" width="244" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-06" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-06">
+          <bounds x="575" y="644" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-06-work-package" source="e01-G-06" target="e01-WP-06" archimateRelationship="gap-06-work-package"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-WP-06" targetConnections="e01-gap-06-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-06">
+          <bounds x="575" y="566" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-06-realizes-output" source="e01-WP-06" target="e01-deliverable-06" archimateRelationship="work-package-06-realizes-output"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-06" targetConnections="e01-work-package-06-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-06">
+          <bounds x="575" y="488" width="244" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="e01-G-07" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-07">
+          <bounds x="298" y="411" width="244" height="58"/>
+          <sourceConnection xsi:type="archimate:Connection" id="e01-gap-07-work-package" source="e01-G-07" target="e01-WP-02" archimateRelationship="gap-07-work-package"/>
+        </child>
+        <documentation>Nguồn: docs.txt, Tab 1 mục 8.1–8.3 và Phụ lục A, Tab 2 mục D11 và K11. Hệ thống chuyển từ quản lý rời rạc sang truy xuất đa doanh nghiệp qua các trạng thái nào, và từng gói công việc bàn giao gì? Các trạng thái là Plateaus, các chênh lệch G-01–G-06 là Gaps và được ghép với gói xử lý cùng đầu ra. Nhãn M1–M4 biểu thị mốc hoàn thành dự kiến trong báo cáo. Mã WP theo bảng Gap / Work Package / Deliverable mục 8.2. [CẦN XÁC NHẬN] Nhóm cần thống nhất cách đánh số WP giữa mục 8.2 và 8.6. Baseline là giả định thiết kế [CẦN XÁC NHẬN].</documentation>
+      </element>
+    </folder>
+  </folder>
+  <purpose>Bản khởi tạo IT4350. Nguồn nghiệp vụ: docs.txt, Tab 1 mục 2 và Tab 2 mục D1.</purpose>
+</archimate:model>

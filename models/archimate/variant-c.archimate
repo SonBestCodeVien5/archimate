@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Traceability_MultiEnterprise_VariantC" id="traceability-variant-c" version="5.0.0">
+  <folder name="Strategy" id="id-b99f31cc42664363b53dd7aa214af78c" type="strategy"/>
+  <folder name="Business" id="id-00ec41ffaa4d4827b5594a773583c448" type="business"/>
+  <folder name="Application" id="id-39cfe166c9604a7298f0bfe69c63e938" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-2b1d38f6f3794c45ae23d8d63077b13c" type="technology"/>
+  <folder name="Motivation" id="id-ff9ba3f7668641fa81c4ef9cdcfd2b6f" type="motivation">
+    <element xsi:type="archimate:Stakeholder" name="Farm organization" id="stakeholder-farm"/>
+    <element xsi:type="archimate:Driver" name="Cross-organization data exchange" id="driver-cross-org"/>
+    <element xsi:type="archimate:Goal" name="Controlled sharing" id="goal-controlled-sharing"/>
+    <element xsi:type="archimate:Principle" name="Least privilege" id="principle-least-privilege"/>
+    <element xsi:type="archimate:Requirement" name="FR-04 — Sharing grant" id="FR-04"/>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-cfd3e8a94cf74b2ba0a549e030303242" type="implementation_migration"/>
+  <folder name="Other" id="id-b01a31050b6e40bb88e8a8e408878419" type="other"/>
+  <folder name="Relations" id="id-f63a838c904f4d2e929f06d2fd545dce" type="relations">
+    <element xsi:type="archimate:AssociationRelationship" id="farm-and-cross-org" source="stakeholder-farm" target="driver-cross-org"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="cross-org-influences-sharing" source="driver-cross-org" target="goal-controlled-sharing"/>
+    <element xsi:type="archimate:InfluenceRelationship" id="least-privilege-influences-FR-04" source="principle-least-privilege" target="FR-04"/>
+  </folder>
+  <folder name="Views" id="id-f4a834791c6c4b728098cbdb3822aeed" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="A-01 Motivation &amp; Solution Concept — bản khởi tạo" id="A-01">
+      <child xsi:type="archimate:DiagramObject" id="a01-farm" archimateElement="stakeholder-farm">
+        <bounds x="30" y="30" width="180" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="a01-farm-to-driver" source="a01-farm" target="a01-driver" archimateRelationship="farm-and-cross-org"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="a01-driver" targetConnections="a01-farm-to-driver" archimateElement="driver-cross-org">
+        <bounds x="280" y="30" width="195" height="65"/>
+        <sourceConnection xsi:type="archimate:Connection" id="a01-driver-to-sharing" source="a01-driver" target="a01-sharing" archimateRelationship="cross-org-influences-sharing"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="a01-sharing" targetConnections="a01-driver-to-sharing" archimateElement="goal-controlled-sharing">
+        <bounds x="550" y="30" width="180" height="60"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="a01-principle" archimateElement="principle-least-privilege">
+        <bounds x="550" y="145" width="180" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="a01-principle-to-req" source="a01-principle" target="a01-req" archimateRelationship="least-privilege-influences-FR-04"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="a01-req" targetConnections="a01-principle-to-req" archimateElement="FR-04">
+        <bounds x="550" y="265" width="180" height="60"/>
+      </child>
+      <documentation>Bản mẫu một phần theo Tab 2 mục D1. Hoàn thiện các stakeholder, mục tiêu, yêu cầu và ràng buộc theo phạm vi báo cáo.</documentation>
+    </element>
+  </folder>
+  <purpose>Bản khởi tạo IT4350. Nguồn nghiệp vụ: docs.txt, Tab 1 mục 2 và Tab 2 mục D1.</purpose>
+</archimate:model>

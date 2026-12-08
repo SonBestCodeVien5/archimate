@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="922" viewBox="0 0 846 922" role="img" aria-labelledby="title description">
+  <title id="title">Kịch bản kiểm chứng prototype của lô LOT-2026-001</title>
+  <desc id="description">Chương 9, mục 9.7 đến 9.9. Kết quả kỳ vọng trên mock UI, chưa chạy kiểm thử. FARM-A cấp quyền cho PROCESSOR-B và LOGISTICS-C theo lô. PROCESSOR-B thêm PROCESSING_COMPLETED, LOGISTICS-C thêm SHIPMENT_DISPATCHED và INSPECTOR-D thêm INSPECTION_PASSED. Quyền ghi RETAIL_RECEIVED của RETAIL-E cần xác nhận. CONSUMER chỉ xem PublicTraceProfile qua QR và bị từ chối READ_AUDIT_LOG hoặc READ_SHARING_GRANT. Yêu cầu UPDATE_HARVEST đối với HARVEST-EVENT-001 bị từ chối với mã 403 và ghi kiểm toán. FARM-A thêm CorrectionEvent tham chiếu bản gốc. Ảnh bằng chứng cần ghi nhận cả ALLOW và DENY.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #213644; }
+    .title { font-size: 32px; font-weight: 700; fill: #142d3d; }
+    .subtitle { font-size: 20px; fill: #3a5261; }
+    .heading { font-size: 23px; font-weight: 700; fill: #142d3d; }
+    .actor { font-size: 20px; font-weight: 700; fill: #142d3d; }
+    .body { font-size: 19px; }
+    .detail { font-size: 17px; }
+    .code { font-family: 'DejaVu Sans Mono', Consolas, monospace; }
+    .test { font-size: 16px; font-weight: 700; fill: #155c45; text-anchor: end; }
+    .denied { fill: #972f24; }
+    .confirm { font-weight: 700; fill: #754715; }
+    .flow { fill: none; stroke: #567787; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .panel { fill: #f5f8fa; stroke: #b2c6ce; stroke-width: 1.4; }
+    .grant { fill: #e8f4ef; stroke: #86ad9a; stroke-width: 1.4; }
+    .exception { fill: #fcf0ed; stroke: #ca9a90; stroke-width: 1.4; }
+    .review { fill: #fdf5e8; stroke: #ccb48a; stroke-width: 1.4; }
+  </style>
+  <rect width="846" height="922" fill="#fff"/>
+  <text x="25" y="48" class="title">Kịch bản kiểm chứng prototype</text>
+  <text x="26" y="78" class="subtitle">Chương 9, mục 9.7–9.9 · Kết quả kỳ vọng</text>
+
+  <g>
+    <rect x="26" y="107" width="794" height="85" rx="10" class="grant"/>
+    <text x="44" y="141" class="heading">FARM-A tạo lô LOT-2026-001</text>
+    <text x="44" y="173" class="body">Cấp SharingGrant theo lô, hành động, mục đích và thời hạn.</text>
+  </g>
+
+  <g class="flow" aria-hidden="true">
+    <path d="M423 192V205H218V218m-4 -4 4 4 4 -4 M423 205H628V218m-4 -4 4 4 4 -4"/>
+    <path d="M218 376V390m-4 -4 4 4 4 -4 M218 512V526m-4 -4 4 4 4 -4 M218 612V626m-4 -4 4 4 4 -4 M218 736V750m-4 -4 4 4 4 -4"/>
+    <path d="M628 432V448m-4 -4 4 4 4 -4"/>
+  </g>
+
+  <g>
+    <text x="26" y="243" class="heading">Luồng thành công</text>
+    <rect x="26" y="255" width="385" height="121" rx="9" class="panel"/>
+    <text x="44" y="285" class="actor">PROCESSOR-B</text>
+    <text x="393" y="285" class="test">T-03 · ALLOW</text>
+    <text x="44" y="314" class="detail code">READ_ORIGIN</text>
+    <text x="44" y="337" class="detail code">CREATE_PROCESSING_EVENT</text>
+    <text x="44" y="361" class="detail">Append <tspan class="code">PROCESSING_COMPLETED</tspan></text>
+
+    <rect x="26" y="391" width="385" height="121" rx="9" class="panel"/>
+    <text x="44" y="421" class="actor">LOGISTICS-C</text>
+    <text x="393" y="421" class="test">T-05 · ALLOW</text>
+    <text x="44" y="450" class="detail code">READ_ORIGIN</text>
+    <text x="44" y="473" class="detail code">CREATE_SHIPMENT_EVENT</text>
+    <text x="44" y="497" class="detail">Append <tspan class="code">SHIPMENT_DISPATCHED</tspan></text>
+
+    <rect x="26" y="527" width="385" height="85" rx="9" class="panel"/>
+    <text x="44" y="557" class="actor">INSPECTOR-D</text>
+    <text x="44" y="589" class="detail">Append <tspan class="code">INSPECTION_PASSED</tspan></text>
+
+    <rect x="26" y="627" width="385" height="109" rx="9" class="review"/>
+    <text x="44" y="657" class="actor">RETAIL-E</text>
+    <text x="44" y="683" class="detail">Kịch bản ghi <tspan class="code">RETAIL_RECEIVED</tspan>.</text>
+    <text x="44" y="714" class="detail confirm">[CẦN XÁC NHẬN] Quyền ghi sự kiện.</text>
+
+    <rect x="26" y="751" width="385" height="113" rx="9" class="panel"/>
+    <text x="44" y="781" class="actor">CONSUMER</text>
+    <text x="44" y="812" class="detail">QR chỉ trả về PublicTraceProfile.</text>
+    <text x="44" y="841" class="detail">T-09 · DENY truy cập dữ liệu nội bộ.</text>
+  </g>
+
+  <g>
+    <text x="435" y="243" class="heading">Ngoại lệ và đính chính</text>
+    <rect x="435" y="255" width="385" height="177" rx="9" class="exception"/>
+    <text x="453" y="285" class="actor">PROCESSOR-B</text>
+    <text x="802" y="285" class="test denied">T-04 · DENY</text>
+    <text x="453" y="318" class="detail code">UPDATE_HARVEST</text>
+    <text x="453" y="346" class="detail code">HARVEST-EVENT-001</text>
+    <text x="453" y="377" class="body">Grant thiếu quyền · 403 / DENY</text>
+    <text x="453" y="406" class="detail">Ghi AuditRecord, giữ dữ liệu gốc.</text>
+
+    <rect x="435" y="449" width="385" height="174" rx="9" class="panel"/>
+    <text x="453" y="479" class="actor">FARM-A</text>
+    <text x="802" y="479" class="test">T-12 · ALLOW</text>
+    <text x="453" y="512" class="body">Append CorrectionEvent</text>
+    <text x="453" y="542" class="detail">Tham chiếu <tspan class="code">HARVEST-EVENT-001</tspan>.</text>
+    <text x="453" y="568" class="detail">Có <tspan class="code">reason</tspan> và <tspan class="code">corrected_fields</tspan>.</text>
+    <text x="453" y="601" class="detail">Timeline hiển thị cả hai sự kiện.</text>
+
+    <rect x="435" y="640" width="385" height="224" rx="9" class="panel"/>
+    <text x="453" y="673" class="actor">Bằng chứng cần thu thập</text>
+    <text x="453" y="707" class="detail">Authorization · Quyết định ALLOW/DENY</text>
+    <text x="453" y="737" class="detail">Audit Log · AuditRecord tương ứng</text>
+    <text x="453" y="767" class="detail">Event Timeline · Bản gốc và đính chính</text>
+    <text x="453" y="797" class="detail">QR Public Page · Dữ liệu công khai</text>
+    <text x="453" y="833" class="detail">Ghi kết quả, Pass/Fail và ngày chạy.</text>
+  </g>
+
+  <text x="26" y="901" class="subtitle">Kiểm thử chưa chạy · Môi trường dự kiến: mock UI trên trình duyệt</text>
+</svg>
