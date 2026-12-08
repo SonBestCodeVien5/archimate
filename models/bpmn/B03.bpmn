@@ -16,7 +16,7 @@
     <group id="Group_0by7tm2" categoryValueRef="CategoryValue_1ok7sjs" />
     <group id="Group_0ahlm6h" categoryValueRef="CategoryValue_0i606id" />
     <textAnnotation id="TextAnnotation_1g8wat3">
-      <text>Logistics B attempts to perform UPDATE_HARVEST on a Harvest Event owned by Farm A. The request is denied because the granted permissions do not include this action.</text>
+      <text>Processor B attempts to perform UPDATE_HARVEST on a Harvest Event owned by Farm A. The request is denied because the granted permissions do not include this action.</text>
     </textAnnotation>
     <association id="Association_1mc32yl" associationDirection="None" sourceRef="Activity_17c02wd" targetRef="TextAnnotation_1g8wat3" />
     <textAnnotation id="TextAnnotation_0rf90iw">
@@ -467,20 +467,20 @@
         <omgdc:Bounds x="200" y="295" width="1198" height="875" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_046ugd2_di" bpmnElement="Lane_046ugd2" isHorizontal="true">
-        <omgdc:Bounds x="230" y="415" width="1168" height="120" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_1fb1iki_di" bpmnElement="Lane_1fb1iki" isHorizontal="true">
-        <omgdc:Bounds x="230" y="535" width="1168" height="230" />
+      <bpmndi:BPMNShape id="Lane_1g2dumd_di" bpmnElement="Lane_1g2dumd" isHorizontal="true">
+        <omgdc:Bounds x="230" y="295" width="1168" height="120" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0hdhz6k_di" bpmnElement="Lane_0hdhz6k" isHorizontal="true">
         <omgdc:Bounds x="230" y="765" width="1168" height="405" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_1g2dumd_di" bpmnElement="Lane_1g2dumd" isHorizontal="true">
-        <omgdc:Bounds x="230" y="295" width="1168" height="120" />
+      <bpmndi:BPMNShape id="Lane_1fb1iki_di" bpmnElement="Lane_1fb1iki" isHorizontal="true">
+        <omgdc:Bounds x="230" y="535" width="1168" height="230" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_046ugd2_di" bpmnElement="Lane_046ugd2" isHorizontal="true">
+        <omgdc:Bounds x="230" y="415" width="1168" height="120" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_196ovdi_di" bpmnElement="Activity_196ovdi">
@@ -702,16 +702,16 @@
         <omgdc:Bounds x="200" y="1675" width="1590" height="560" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_07zikz2_di" bpmnElement="Lane_07zikz2" isHorizontal="true">
-        <omgdc:Bounds x="230" y="1965" width="1560" height="270" />
+      <bpmndi:BPMNShape id="Lane_0x3kl4s_di" bpmnElement="Lane_0x3kl4s" isHorizontal="true">
+        <omgdc:Bounds x="230" y="1675" width="1560" height="150" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0oiamb2_di" bpmnElement="Lane_0oiamb2" isHorizontal="true">
         <omgdc:Bounds x="230" y="1825" width="1560" height="140" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_0x3kl4s_di" bpmnElement="Lane_0x3kl4s" isHorizontal="true">
-        <omgdc:Bounds x="230" y="1675" width="1560" height="150" />
+      <bpmndi:BPMNShape id="Lane_07zikz2_di" bpmnElement="Lane_07zikz2" isHorizontal="true">
+        <omgdc:Bounds x="230" y="1965" width="1560" height="270" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0zqpx08_di" bpmnElement="Event_1y6f93t">
@@ -840,21 +840,42 @@
         <omgdi:waypoint x="1550" y="2035" />
         <omgdi:waypoint x="1612" y="2035" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_1mc32yl_di" bpmnElement="Association_1mc32yl">
-        <omgdi:waypoint x="634" y="435" />
-        <omgdi:waypoint x="657" y="397" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_1w5h048_di" bpmnElement="Association_1w5h048">
-        <omgdi:waypoint x="569" y="1795" />
-        <omgdi:waypoint x="526" y="1850" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_0nh6l05_di" bpmnElement="Association_0nh6l05">
-        <omgdi:waypoint x="850" y="1935" />
-        <omgdi:waypoint x="815" y="1980" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Association_0w1op81_di" bpmnElement="Association_0w1op81">
-        <omgdi:waypoint x="1050" y="1935" />
-        <omgdi:waypoint x="1050" y="1980" />
+      <bpmndi:BPMNShape id="Group_0by7tm2_di" bpmnElement="Group_0by7tm2">
+        <omgdc:Bounds x="159" y="80" width="1280" height="1310" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="760" y="87" width="79" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Group_0ahlm6h_di" bpmnElement="Group_0ahlm6h">
+        <omgdc:Bounds x="160" y="1435" width="1680" height="830" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="979" y="1442" width="141" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_1g8wat3_di" bpmnElement="TextAnnotation_1g8wat3">
+        <omgdc:Bounds x="629" y="340" width="347.7589677019817" height="57" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0rf90iw_di" bpmnElement="TextAnnotation_0rf90iw">
+        <omgdc:Bounds x="460" y="1850" width="201" height="57" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0q2yt9o_di" bpmnElement="TextAnnotation_0q2yt9o">
+        <omgdc:Bounds x="750" y="1980" width="219" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_18zyjmi_di" bpmnElement="TextAnnotation_18zyjmi">
+        <omgdc:Bounds x="1000" y="1980" width="161" height="43" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1qlu0qo_di" bpmnElement="Flow_1qlu0qo">
+        <omgdi:waypoint x="1163" y="1130" />
+        <omgdi:waypoint x="1163" y="1200" />
+        <omgdi:waypoint x="320" y="1200" />
+        <omgdi:waypoint x="320" y="1262" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="709" y="1181" width="66" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1w7512n_di" bpmnElement="Flow_1w7512n">
         <omgdi:waypoint x="454" y="235" />
@@ -863,6 +884,15 @@
         <omgdi:waypoint x="330" y="337" />
         <bpmndi:BPMNLabel>
           <omgdc:Bounds x="352" y="267" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07lwfyb_di" bpmnElement="Flow_07lwfyb">
+        <omgdi:waypoint x="774" y="1595" />
+        <omgdi:waypoint x="774" y="1666" />
+        <omgdi:waypoint x="320" y="1666" />
+        <omgdi:waypoint x="320" y="1737" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="524" y="1631" width="68" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1q1hr4s_di" bpmnElement="Flow_1q1hr4s">
@@ -879,24 +909,6 @@
         <omgdi:waypoint x="590" y="270" />
         <omgdi:waypoint x="590" y="213" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1qlu0qo_di" bpmnElement="Flow_1qlu0qo">
-        <omgdi:waypoint x="1163" y="1130" />
-        <omgdi:waypoint x="1163" y="1200" />
-        <omgdi:waypoint x="320" y="1200" />
-        <omgdi:waypoint x="320" y="1262" />
-        <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="709" y="1181" width="66" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_07lwfyb_di" bpmnElement="Flow_07lwfyb">
-        <omgdi:waypoint x="774" y="1595" />
-        <omgdi:waypoint x="774" y="1666" />
-        <omgdi:waypoint x="320" y="1666" />
-        <omgdi:waypoint x="320" y="1737" />
-        <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="524" y="1631" width="68" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0epw9zs_di" bpmnElement="Flow_0epw9zs">
         <omgdi:waypoint x="1500" y="1995" />
         <omgdi:waypoint x="1500" y="1645" />
@@ -911,34 +923,22 @@
         <omgdi:waypoint x="910" y="1645" />
         <omgdi:waypoint x="910" y="1573" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Group_0by7tm2_di" bpmnElement="Group_0by7tm2">
-        <omgdc:Bounds x="159" y="80" width="1280" height="1310" />
-        <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="760" y="87" width="79" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_1g8wat3_di" bpmnElement="TextAnnotation_1g8wat3">
-        <omgdc:Bounds x="629" y="340" width="340" height="57" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Group_0ahlm6h_di" bpmnElement="Group_0ahlm6h">
-        <omgdc:Bounds x="160" y="1435" width="1680" height="830" />
-        <bpmndi:BPMNLabel>
-          <omgdc:Bounds x="979" y="1442" width="141" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_0rf90iw_di" bpmnElement="TextAnnotation_0rf90iw">
-        <omgdc:Bounds x="460" y="1850" width="201" height="57" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_0q2yt9o_di" bpmnElement="TextAnnotation_0q2yt9o">
-        <omgdc:Bounds x="750" y="1980" width="219" height="43" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="TextAnnotation_18zyjmi_di" bpmnElement="TextAnnotation_18zyjmi">
-        <omgdc:Bounds x="1000" y="1980" width="161" height="43" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1mc32yl_di" bpmnElement="Association_1mc32yl">
+        <omgdi:waypoint x="634" y="435" />
+        <omgdi:waypoint x="657" y="397" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1w5h048_di" bpmnElement="Association_1w5h048">
+        <omgdi:waypoint x="569" y="1795" />
+        <omgdi:waypoint x="526" y="1850" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_0nh6l05_di" bpmnElement="Association_0nh6l05">
+        <omgdi:waypoint x="850" y="1935" />
+        <omgdi:waypoint x="815" y="1980" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_0w1op81_di" bpmnElement="Association_0w1op81">
+        <omgdi:waypoint x="1050" y="1935" />
+        <omgdi:waypoint x="1050" y="1980" />
+      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </definitions>
