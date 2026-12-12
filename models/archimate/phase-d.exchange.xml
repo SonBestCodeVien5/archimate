@@ -240,36 +240,36 @@
       <view identifier="D-01" xsi:type="Diagram">
         <name>D-01 Technology Infrastructure &amp; Deployment</name>
         <documentation>Hạ tầng và triển khai logic (Hình 9). Tab 1 §6.1–6.2; tab “bản chính thức” §6.1; cẩm nang D9, K9. Node chứa System Software và Artifact; Communication Network hiện thực hóa Path; Technology Function hiện thực hóa Technology Service.</documentation>
-        <node identifier="d-01-dev-partner" elementRef="dev-partner" x="30" y="40" w="170" h="60" xsi:type="Element" />
-        <node identifier="d-01-dev-consumer" elementRef="dev-consumer" x="230" y="40" w="170" h="60" xsi:type="Element" />
-        <node identifier="d-01-node-iot" elementRef="node-iot" x="430" y="20" w="230" h="110" xsi:type="Element">
+        <node identifier="d-01-dev-partner" elementRef="dev-partner" x="30" y="85" w="170" h="60" xsi:type="Element" />
+        <node identifier="d-01-dev-consumer" elementRef="dev-consumer" x="230" y="85" w="170" h="60" xsi:type="Element" />
+        <node identifier="d-01-node-iot" elementRef="node-iot" x="430" y="65" w="230" h="110" xsi:type="Element">
           <node identifier="d-01-art-sensor" elementRef="art-sensor" x="20" y="45" w="190" h="50" xsi:type="Element" />
         </node>
-        <node identifier="d-01-net-internet" elementRef="net-internet" x="30" y="190" w="630" h="50" xsi:type="Element" />
-        <node identifier="d-01-node-gateway" elementRef="node-gateway" x="30" y="300" w="310" h="180" xsi:type="Element">
+        <node identifier="d-01-net-internet" elementRef="net-internet" x="30" y="235" w="630" h="50" xsi:type="Element" />
+        <node identifier="d-01-node-gateway" elementRef="node-gateway" x="30" y="345" w="310" h="180" xsi:type="Element">
           <node identifier="d-01-sw-gateway" elementRef="sw-gateway" x="15" y="40" w="280" h="50" xsi:type="Element" />
           <node identifier="d-01-tf-edge" elementRef="tf-edge" x="15" y="105" w="280" h="60" xsi:type="Element" />
         </node>
-        <node identifier="d-01-ti-https" elementRef="ti-https" x="390" y="310" w="180" h="50" xsi:type="Element" />
-        <node identifier="d-01-ts-api" elementRef="ts-api" x="390" y="405" w="180" h="60" xsi:type="Element" />
-        <node identifier="d-01-node-app" elementRef="node-app" x="620" y="300" w="300" h="180" xsi:type="Element">
+        <node identifier="d-01-ti-https" elementRef="ti-https" x="390" y="355" w="180" h="50" xsi:type="Element" />
+        <node identifier="d-01-ts-api" elementRef="ts-api" x="390" y="450" w="180" h="60" xsi:type="Element" />
+        <node identifier="d-01-node-app" elementRef="node-app" x="620" y="345" w="300" h="180" xsi:type="Element">
           <node identifier="d-01-sw-container" elementRef="sw-container" x="15" y="40" w="270" h="125" xsi:type="Element">
             <node identifier="d-01-art-services" elementRef="art-services" x="15" y="45" w="240" h="60" xsi:type="Element" />
           </node>
         </node>
-        <node identifier="d-01-node-db" elementRef="node-db" x="960" y="300" w="400" h="180" xsi:type="Element">
+        <node identifier="d-01-node-db" elementRef="node-db" x="960" y="345" w="400" h="180" xsi:type="Element">
           <node identifier="d-01-sw-postgres" elementRef="sw-postgres" x="15" y="40" w="370" h="125" xsi:type="Element">
             <node identifier="d-01-art-schema" elementRef="art-schema" x="15" y="45" w="165" h="65" xsi:type="Element" />
             <node identifier="d-01-art-eventstore" elementRef="art-eventstore" x="190" y="45" w="165" h="65" xsi:type="Element" />
           </node>
         </node>
-        <node identifier="d-01-net-private" elementRef="net-private" x="30" y="540" w="310" h="50" xsi:type="Element" />
-        <node identifier="d-01-path-internal" elementRef="path-internal" x="390" y="540" w="970" h="50" xsi:type="Element" />
-        <node identifier="d-01-node-audit" elementRef="node-audit" x="620" y="650" w="300" h="120" xsi:type="Element">
+        <node identifier="d-01-net-private" elementRef="net-private" x="30" y="585" w="310" h="50" xsi:type="Element" />
+        <node identifier="d-01-path-internal" elementRef="path-internal" x="390" y="585" w="970" h="50" xsi:type="Element" />
+        <node identifier="d-01-node-audit" elementRef="node-audit" x="620" y="695" w="300" h="120" xsi:type="Element">
           <node identifier="d-01-sw-logcollector" elementRef="sw-logcollector" x="15" y="45" w="125" h="60" xsi:type="Element" />
           <node identifier="d-01-art-auditstore" elementRef="art-auditstore" x="155" y="45" w="130" h="60" xsi:type="Element" />
         </node>
-        <node identifier="d-01-node-object" elementRef="node-object" x="960" y="650" w="400" h="120" xsi:type="Element">
+        <node identifier="d-01-node-object" elementRef="node-object" x="960" y="695" w="400" h="120" xsi:type="Element">
           <node identifier="d-01-art-docs" elementRef="art-docs" x="15" y="45" w="250" h="60" xsi:type="Element" />
         </node>
         <connection identifier="d-01-r-asso-dev-partner-net-internet" source="d-01-dev-partner" target="d-01-net-internet" relationshipRef="r-asso-dev-partner-net-internet" xsi:type="Relationship" />
@@ -280,7 +280,7 @@
         <connection identifier="d-01-r-assi-ti-https-ts-api" source="d-01-ti-https" target="d-01-ts-api" relationshipRef="r-assi-ti-https-ts-api" xsi:type="Relationship" />
         <connection identifier="d-01-r-real-net-private-path-internal" source="d-01-net-private" target="d-01-path-internal" relationshipRef="r-real-net-private-path-internal" xsi:type="Relationship" />
         <connection identifier="d-01-r-asso-path-internal-node-gateway" source="d-01-path-internal" target="d-01-node-gateway" relationshipRef="r-asso-path-internal-node-gateway" xsi:type="Relationship">
-          <bendpoint x="300" y="515" />
+          <bendpoint x="300" y="560" />
         </connection>
         <connection identifier="d-01-r-asso-path-internal-node-app" source="d-01-path-internal" target="d-01-node-app" relationshipRef="r-asso-path-internal-node-app" xsi:type="Relationship" />
         <connection identifier="d-01-r-asso-path-internal-node-db" source="d-01-path-internal" target="d-01-node-db" relationshipRef="r-asso-path-internal-node-db" xsi:type="Relationship" />
@@ -290,14 +290,14 @@
       <view identifier="D-02" xsi:type="Diagram">
         <name>D-02 Security &amp; Authorization Zones</name>
         <documentation>Phân vùng bảo mật và kiểm soát ủy quyền (Hình 10). Tab 1 §5.3, §6.2, §6.6–6.7; tab “bản chính thức” §6.2; cẩm nang D10, K10. Luồng: Client → API Gateway → xác thực token → Authorization (RBAC + ABAC, default deny) → chỉ khi ALLOW mới tới Core Services → Data Zone. Audit nhận cả ALLOW và DENY. Quản trị hạ tầng tách khỏi quyền đọc dữ liệu tenant; break-glass cần phê duyệt, mục đích, thời hạn và audit.</documentation>
-        <node identifier="d-02-zone-public" elementRef="zone-public" x="20" y="20" w="230" h="560" xsi:type="Element">
+        <node identifier="d-02-zone-public" elementRef="zone-public" x="20" y="65" w="230" h="560" xsi:type="Element">
           <node identifier="d-02-ac-webui" elementRef="ac-webui" x="25" y="210" w="180" h="60" xsi:type="Element" />
           <node identifier="d-02-ac-qr" elementRef="ac-qr" x="25" y="460" w="180" h="60" xsi:type="Element" />
         </node>
-        <node identifier="d-02-zone-edge" elementRef="zone-edge" x="270" y="20" w="230" h="560" xsi:type="Element">
+        <node identifier="d-02-zone-edge" elementRef="zone-edge" x="270" y="65" w="230" h="560" xsi:type="Element">
           <node identifier="d-02-ac-gateway" elementRef="ac-gateway" x="25" y="205" w="180" h="70" xsi:type="Element" />
         </node>
-        <node identifier="d-02-zone-app" elementRef="zone-app" x="520" y="20" w="760" h="560" xsi:type="Element">
+        <node identifier="d-02-zone-app" elementRef="zone-app" x="520" y="65" w="760" h="560" xsi:type="Element">
           <node identifier="d-02-ac-identity" elementRef="ac-identity" x="20" y="40" w="190" h="60" xsi:type="Element" />
           <node identifier="d-02-ac-authz" elementRef="ac-authz" x="250" y="40" w="190" h="60" xsi:type="Element" />
           <node identifier="d-02-ac-audit" elementRef="ac-audit" x="545" y="40" w="190" h="60" xsi:type="Element" />
@@ -305,7 +305,7 @@
           <node identifier="d-02-ac-sharing" elementRef="ac-sharing" x="20" y="360" w="190" h="60" xsi:type="Element" />
           <node identifier="d-02-ac-integrity" elementRef="ac-integrity" x="545" y="360" w="190" h="60" xsi:type="Element" />
         </node>
-        <node identifier="d-02-zone-data" elementRef="zone-data" x="1300" y="20" w="240" h="560" xsi:type="Element">
+        <node identifier="d-02-zone-data" elementRef="zone-data" x="1300" y="65" w="240" h="560" xsi:type="Element">
           <node identifier="d-02-AuditRecord" elementRef="AuditRecord" x="25" y="40" w="190" h="55" xsi:type="Element" />
           <node identifier="d-02-SharingGrant" elementRef="SharingGrant" x="25" y="140" w="190" h="55" xsi:type="Element" />
           <node identifier="d-02-Batch" elementRef="Batch" x="25" y="220" w="190" h="55" xsi:type="Element" />
@@ -326,8 +326,8 @@
         <connection identifier="d-02-r-acce-ac-audit-AuditRecord" source="d-02-ac-audit" target="d-02-AuditRecord" relationshipRef="r-acce-ac-audit-AuditRecord" xsi:type="Relationship" />
         <connection identifier="d-02-r-acce-ac-qr-PublicTraceProfile" source="d-02-ac-qr" target="d-02-PublicTraceProfile" relationshipRef="r-acce-ac-qr-PublicTraceProfile" xsi:type="Relationship" />
         <connection identifier="d-02-r-serv-ac-authz-ac-gateway" source="d-02-ac-authz" target="d-02-ac-gateway" relationshipRef="r-serv-ac-authz-ac-gateway" xsi:type="Relationship">
-          <bendpoint x="865" y="180" />
-          <bendpoint x="560" y="180" />
+          <bendpoint x="865" y="225" />
+          <bendpoint x="560" y="225" />
         </connection>
       </view>
     </diagrams>

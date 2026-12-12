@@ -1305,7 +1305,7 @@
           "id": "c-01-bp-cross-org",
           "element": "bp-cross-org",
           "x": 260,
-          "y": 30,
+          "y": 75,
           "w": 1050,
           "h": 55
         },
@@ -1313,7 +1313,7 @@
           "id": "c-01-bo-data-sharing-agreement",
           "element": "bo-data-sharing-agreement",
           "x": 260,
-          "y": 150,
+          "y": 195,
           "w": 170,
           "h": 60
         },
@@ -1321,7 +1321,7 @@
           "id": "c-01-bo-inspection-certificate",
           "element": "bo-inspection-certificate",
           "x": 480,
-          "y": 150,
+          "y": 195,
           "w": 170,
           "h": 60
         },
@@ -1329,7 +1329,7 @@
           "id": "c-01-bo-batch-record",
           "element": "bo-batch-record",
           "x": 700,
-          "y": 150,
+          "y": 195,
           "w": 170,
           "h": 60
         },
@@ -1337,7 +1337,7 @@
           "id": "c-01-bo-supply-chain-event",
           "element": "bo-supply-chain-event",
           "x": 920,
-          "y": 150,
+          "y": 195,
           "w": 170,
           "h": 60
         },
@@ -1345,7 +1345,7 @@
           "id": "c-01-bo-public-traceability-record",
           "element": "bo-public-traceability-record",
           "x": 1140,
-          "y": 150,
+          "y": 195,
           "w": 170,
           "h": 60
         },
@@ -1353,7 +1353,7 @@
           "id": "c-01-AuditRecord",
           "element": "AuditRecord",
           "x": 40,
-          "y": 300,
+          "y": 345,
           "w": 170,
           "h": 60
         },
@@ -1361,7 +1361,7 @@
           "id": "c-01-SharingGrant",
           "element": "SharingGrant",
           "x": 260,
-          "y": 300,
+          "y": 345,
           "w": 170,
           "h": 60
         },
@@ -1369,7 +1369,7 @@
           "id": "c-01-Certificate",
           "element": "Certificate",
           "x": 480,
-          "y": 300,
+          "y": 345,
           "w": 170,
           "h": 60
         },
@@ -1377,7 +1377,7 @@
           "id": "c-01-Batch",
           "element": "Batch",
           "x": 700,
-          "y": 300,
+          "y": 345,
           "w": 170,
           "h": 60
         },
@@ -1385,7 +1385,7 @@
           "id": "c-01-TraceEvent",
           "element": "TraceEvent",
           "x": 920,
-          "y": 300,
+          "y": 345,
           "w": 170,
           "h": 60
         },
@@ -1393,7 +1393,7 @@
           "id": "c-01-Membership",
           "element": "Membership",
           "x": 40,
-          "y": 470,
+          "y": 515,
           "w": 170,
           "h": 60
         },
@@ -1401,7 +1401,7 @@
           "id": "c-01-Organization",
           "element": "Organization",
           "x": 260,
-          "y": 470,
+          "y": 515,
           "w": 170,
           "h": 60
         },
@@ -1409,7 +1409,7 @@
           "id": "c-01-SupplyChainParticipation",
           "element": "SupplyChainParticipation",
           "x": 480,
-          "y": 470,
+          "y": 515,
           "w": 190,
           "h": 60
         },
@@ -1417,7 +1417,7 @@
           "id": "c-01-IoTReading",
           "element": "IoTReading",
           "x": 700,
-          "y": 470,
+          "y": 515,
           "w": 170,
           "h": 60
         },
@@ -1425,7 +1425,7 @@
           "id": "c-01-CorrectionEvent",
           "element": "CorrectionEvent",
           "x": 920,
-          "y": 470,
+          "y": 515,
           "w": 170,
           "h": 60
         },
@@ -1433,7 +1433,7 @@
           "id": "c-01-PublicTraceProfile",
           "element": "PublicTraceProfile",
           "x": 1140,
-          "y": 470,
+          "y": 515,
           "w": 170,
           "h": 60
         }
@@ -1561,7 +1561,7 @@
           "bendpoints": [
             {
               "x": 300,
-              "y": 420
+              "y": 465
             }
           ]
         },
@@ -1573,7 +1573,7 @@
           "bendpoints": [
             {
               "x": 400,
-              "y": 420
+              "y": 465
             }
           ]
         },
@@ -1585,11 +1585,11 @@
           "bendpoints": [
             {
               "x": 415,
-              "y": 272
+              "y": 317
             },
             {
               "x": 760,
-              "y": 272
+              "y": 317
             }
           ]
         },
@@ -1601,11 +1601,12 @@
           "bendpoints": [
             {
               "x": 1120,
-              "y": 440
+              "y": 485
             }
           ]
         }
-      ]
+      ],
+      "title": "C-01 — Mô hình dữ liệu logic"
     },
     {
       "id": "C-02",
@@ -1616,7 +1617,7 @@
           "id": "c-02-ac-identity",
           "element": "ac-identity",
           "x": 30,
-          "y": 340,
+          "y": 385,
           "w": 150,
           "h": 125
         },
@@ -1633,7 +1634,7 @@
           "id": "c-02-as-org",
           "element": "as-org",
           "x": 30,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1641,7 +1642,7 @@
           "id": "c-02-ac-cert",
           "element": "ac-cert",
           "x": 220,
-          "y": 340,
+          "y": 385,
           "w": 150,
           "h": 125
         },
@@ -1658,7 +1659,7 @@
           "id": "c-02-as-cert",
           "element": "as-cert",
           "x": 220,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1666,7 +1667,7 @@
           "id": "c-02-acol-sharing",
           "element": "acol-sharing",
           "x": 400,
-          "y": 305,
+          "y": 350,
           "w": 1290,
           "h": 175
         },
@@ -1701,7 +1702,7 @@
           "id": "c-02-as-authorize",
           "element": "as-authorize",
           "x": 600,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1727,7 +1728,7 @@
           "id": "c-02-as-grant",
           "element": "as-grant",
           "x": 790,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1753,7 +1754,7 @@
           "id": "c-02-as-audit",
           "element": "as-audit",
           "x": 980,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1779,7 +1780,7 @@
           "id": "c-02-as-correct",
           "element": "as-correct",
           "x": 1170,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1796,7 +1797,7 @@
           "id": "c-02-as-append",
           "element": "as-append",
           "x": 1340,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1813,7 +1814,7 @@
           "id": "c-02-as-create-batch",
           "element": "as-create-batch",
           "x": 1510,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1821,7 +1822,7 @@
           "id": "c-02-ac-integrity",
           "element": "ac-integrity",
           "x": 1700,
-          "y": 340,
+          "y": 385,
           "w": 320,
           "h": 125
         },
@@ -1838,7 +1839,7 @@
           "id": "c-02-as-verify",
           "element": "as-verify",
           "x": 1700,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1846,7 +1847,7 @@
           "id": "c-02-as-hash",
           "element": "as-hash",
           "x": 1870,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1854,7 +1855,7 @@
           "id": "c-02-ac-qr",
           "element": "ac-qr",
           "x": 2060,
-          "y": 340,
+          "y": 385,
           "w": 150,
           "h": 125
         },
@@ -1871,7 +1872,7 @@
           "id": "c-02-as-public",
           "element": "as-public",
           "x": 2060,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1879,7 +1880,7 @@
           "id": "c-02-ac-iot",
           "element": "ac-iot",
           "x": 2250,
-          "y": 340,
+          "y": 385,
           "w": 150,
           "h": 125
         },
@@ -1896,7 +1897,7 @@
           "id": "c-02-as-ingest",
           "element": "as-ingest",
           "x": 2250,
-          "y": 115,
+          "y": 160,
           "w": 150,
           "h": 55
         },
@@ -1904,7 +1905,7 @@
           "id": "c-02-ai-org",
           "element": "ai-org",
           "x": 30,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1912,7 +1913,7 @@
           "id": "c-02-ai-authz",
           "element": "ai-authz",
           "x": 600,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1920,7 +1921,7 @@
           "id": "c-02-ai-sharing",
           "element": "ai-sharing",
           "x": 790,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1928,7 +1929,7 @@
           "id": "c-02-ai-integrity",
           "element": "ai-integrity",
           "x": 1700,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1936,7 +1937,7 @@
           "id": "c-02-ai-batch",
           "element": "ai-batch",
           "x": 1425,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1944,7 +1945,7 @@
           "id": "c-02-ai-correction",
           "element": "ai-correction",
           "x": 1170,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1952,7 +1953,7 @@
           "id": "c-02-ai-public",
           "element": "ai-public",
           "x": 2060,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1960,7 +1961,7 @@
           "id": "c-02-ai-iot",
           "element": "ai-iot",
           "x": 2250,
-          "y": 30,
+          "y": 75,
           "w": 150,
           "h": 45
         },
@@ -1968,7 +1969,7 @@
           "id": "c-02-Organization",
           "element": "Organization",
           "x": 15,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -1976,7 +1977,7 @@
           "id": "c-02-Membership",
           "element": "Membership",
           "x": 180,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -1984,7 +1985,7 @@
           "id": "c-02-Certificate",
           "element": "Certificate",
           "x": 345,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -1992,7 +1993,7 @@
           "id": "c-02-SharingGrant",
           "element": "SharingGrant",
           "x": 730,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -2000,7 +2001,7 @@
           "id": "c-02-SupplyChainParticipation",
           "element": "SupplyChainParticipation",
           "x": 895,
-          "y": 560,
+          "y": 605,
           "w": 160,
           "h": 55
         },
@@ -2008,7 +2009,7 @@
           "id": "c-02-AuditRecord",
           "element": "AuditRecord",
           "x": 1070,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -2016,7 +2017,7 @@
           "id": "c-02-CorrectionEvent",
           "element": "CorrectionEvent",
           "x": 1235,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -2024,7 +2025,7 @@
           "id": "c-02-TraceEvent",
           "element": "TraceEvent",
           "x": 1400,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -2032,7 +2033,7 @@
           "id": "c-02-Batch",
           "element": "Batch",
           "x": 1565,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -2040,7 +2041,7 @@
           "id": "c-02-PublicTraceProfile",
           "element": "PublicTraceProfile",
           "x": 1730,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         },
@@ -2048,7 +2049,7 @@
           "id": "c-02-IoTReading",
           "element": "IoTReading",
           "x": 2250,
-          "y": 560,
+          "y": 605,
           "w": 150,
           "h": 55
         }
@@ -2290,15 +2291,15 @@
           "bendpoints": [
             {
               "x": 140,
-              "y": 195
+              "y": 240
             },
             {
               "x": 820,
-              "y": 195
+              "y": 240
             },
             {
               "x": 820,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2310,15 +2311,15 @@
           "bendpoints": [
             {
               "x": 635,
-              "y": 210
+              "y": 255
             },
             {
               "x": 340,
-              "y": 210
+              "y": 255
             },
             {
               "x": 340,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2330,15 +2331,15 @@
           "bendpoints": [
             {
               "x": 695,
-              "y": 225
+              "y": 270
             },
             {
               "x": 850,
-              "y": 225
+              "y": 270
             },
             {
               "x": 850,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2350,15 +2351,15 @@
           "bendpoints": [
             {
               "x": 725,
-              "y": 240
+              "y": 285
             },
             {
               "x": 1190,
-              "y": 240
+              "y": 285
             },
             {
               "x": 1190,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2370,15 +2371,15 @@
           "bendpoints": [
             {
               "x": 995,
-              "y": 255
+              "y": 300
             },
             {
               "x": 720,
-              "y": 255
+              "y": 300
             },
             {
               "x": 720,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2390,15 +2391,15 @@
           "bendpoints": [
             {
               "x": 1015,
-              "y": 270
+              "y": 315
             },
             {
               "x": 900,
-              "y": 270
+              "y": 315
             },
             {
               "x": 900,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2410,15 +2411,15 @@
           "bendpoints": [
             {
               "x": 1095,
-              "y": 285
+              "y": 330
             },
             {
               "x": 1220,
-              "y": 285
+              "y": 330
             },
             {
               "x": 1220,
-              "y": 328
+              "y": 373
             }
           ]
         },
@@ -2430,19 +2431,20 @@
           "bendpoints": [
             {
               "x": 1915,
-              "y": 300
+              "y": 345
             },
             {
               "x": 1620,
-              "y": 300
+              "y": 345
             },
             {
               "x": 1620,
-              "y": 328
+              "y": 373
             }
           ]
         }
-      ]
+      ],
+      "title": "C-02 — Hợp tác giữa các thành phần ứng dụng"
     },
     {
       "id": "C-03",
@@ -2453,7 +2455,7 @@
           "id": "c-03-bp-cross-org",
           "element": "bp-cross-org",
           "x": 20,
-          "y": 120,
+          "y": 165,
           "w": 1485,
           "h": 115
         },
@@ -2524,7 +2526,7 @@
           "id": "c-03-br-farm-owner",
           "element": "br-farm-owner",
           "x": 120,
-          "y": 25,
+          "y": 70,
           "w": 160,
           "h": 50
         },
@@ -2532,7 +2534,7 @@
           "id": "c-03-br-processor",
           "element": "br-processor",
           "x": 395,
-          "y": 25,
+          "y": 70,
           "w": 120,
           "h": 50
         },
@@ -2540,7 +2542,7 @@
           "id": "c-03-br-logistics",
           "element": "br-logistics",
           "x": 520,
-          "y": 25,
+          "y": 70,
           "w": 120,
           "h": 50
         },
@@ -2548,7 +2550,7 @@
           "id": "c-03-br-retail",
           "element": "br-retail",
           "x": 645,
-          "y": 25,
+          "y": 70,
           "w": 120,
           "h": 50
         },
@@ -2556,7 +2558,7 @@
           "id": "c-03-br-inspector",
           "element": "br-inspector",
           "x": 770,
-          "y": 25,
+          "y": 70,
           "w": 160,
           "h": 50
         },
@@ -2564,7 +2566,7 @@
           "id": "c-03-br-platform-admin",
           "element": "br-platform-admin",
           "x": 955,
-          "y": 25,
+          "y": 70,
           "w": 160,
           "h": 50
         },
@@ -2572,7 +2574,7 @@
           "id": "c-03-br-public-user",
           "element": "br-public-user",
           "x": 1140,
-          "y": 25,
+          "y": 70,
           "w": 160,
           "h": 50
         },
@@ -2580,7 +2582,7 @@
           "id": "c-03-as-create-batch",
           "element": "as-create-batch",
           "x": 30,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2588,7 +2590,7 @@
           "id": "c-03-as-grant",
           "element": "as-grant",
           "x": 215,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2596,7 +2598,7 @@
           "id": "c-03-as-authorize",
           "element": "as-authorize",
           "x": 400,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2604,7 +2606,7 @@
           "id": "c-03-as-append",
           "element": "as-append",
           "x": 585,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2612,7 +2614,7 @@
           "id": "c-03-as-cert",
           "element": "as-cert",
           "x": 770,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2620,7 +2622,7 @@
           "id": "c-03-as-verify",
           "element": "as-verify",
           "x": 955,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2628,7 +2630,7 @@
           "id": "c-03-as-public",
           "element": "as-public",
           "x": 1140,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2636,7 +2638,7 @@
           "id": "c-03-as-correct",
           "element": "as-correct",
           "x": 1325,
-          "y": 290,
+          "y": 335,
           "w": 160,
           "h": 55
         },
@@ -2644,7 +2646,7 @@
           "id": "c-03-ac-sharing",
           "element": "ac-sharing",
           "x": 215,
-          "y": 400,
+          "y": 445,
           "w": 160,
           "h": 115
         },
@@ -2661,7 +2663,7 @@
           "id": "c-03-ac-authz",
           "element": "ac-authz",
           "x": 400,
-          "y": 400,
+          "y": 445,
           "w": 160,
           "h": 115
         },
@@ -2678,7 +2680,7 @@
           "id": "c-03-ac-cert",
           "element": "ac-cert",
           "x": 770,
-          "y": 400,
+          "y": 445,
           "w": 160,
           "h": 115
         },
@@ -2695,7 +2697,7 @@
           "id": "c-03-ac-integrity",
           "element": "ac-integrity",
           "x": 955,
-          "y": 400,
+          "y": 445,
           "w": 160,
           "h": 115
         },
@@ -2712,7 +2714,7 @@
           "id": "c-03-ac-qr",
           "element": "ac-qr",
           "x": 1140,
-          "y": 400,
+          "y": 445,
           "w": 160,
           "h": 115
         },
@@ -2729,7 +2731,7 @@
           "id": "c-03-ac-trace",
           "element": "ac-trace",
           "x": 30,
-          "y": 570,
+          "y": 615,
           "w": 1455,
           "h": 115
         },
@@ -2848,11 +2850,11 @@
           "bendpoints": [
             {
               "x": 260,
-              "y": 12
+              "y": 57
             },
             {
               "x": 1385,
-              "y": 12
+              "y": 57
             }
           ]
         },
@@ -2952,7 +2954,8 @@
           "source": "c-03-af-correct",
           "target": "c-03-as-correct"
         }
-      ]
+      ],
+      "title": "C-03 — Ứng dụng hỗ trợ quy trình nghiệp vụ"
     },
     {
       "id": "C-04",
@@ -2963,7 +2966,7 @@
           "id": "c-04-ac-authz",
           "element": "ac-authz",
           "x": 390,
-          "y": 30,
+          "y": 75,
           "w": 210,
           "h": 120
         },
@@ -2980,7 +2983,7 @@
           "id": "c-04-ac-audit",
           "element": "ac-audit",
           "x": 700,
-          "y": 30,
+          "y": 75,
           "w": 210,
           "h": 120
         },
@@ -2997,7 +3000,7 @@
           "id": "c-04-ac-integrity",
           "element": "ac-integrity",
           "x": 970,
-          "y": 30,
+          "y": 75,
           "w": 210,
           "h": 120
         },
@@ -3014,7 +3017,7 @@
           "id": "c-04-Membership",
           "element": "Membership",
           "x": 200,
-          "y": 62,
+          "y": 107,
           "w": 150,
           "h": 55
         },
@@ -3022,7 +3025,7 @@
           "id": "c-04-SharingGrant",
           "element": "SharingGrant",
           "x": 200,
-          "y": 200,
+          "y": 245,
           "w": 150,
           "h": 55
         },
@@ -3030,7 +3033,7 @@
           "id": "c-04-as-authorize",
           "element": "as-authorize",
           "x": 425,
-          "y": 200,
+          "y": 245,
           "w": 170,
           "h": 55
         },
@@ -3038,7 +3041,7 @@
           "id": "c-04-AuditRecord",
           "element": "AuditRecord",
           "x": 720,
-          "y": 200,
+          "y": 245,
           "w": 170,
           "h": 55
         },
@@ -3046,7 +3049,7 @@
           "id": "c-04-as-hash",
           "element": "as-hash",
           "x": 990,
-          "y": 200,
+          "y": 245,
           "w": 170,
           "h": 55
         },
@@ -3054,7 +3057,7 @@
           "id": "c-04-ae-request",
           "element": "ae-request",
           "x": 20,
-          "y": 335,
+          "y": 380,
           "w": 140,
           "h": 55
         },
@@ -3062,7 +3065,7 @@
           "id": "c-04-ac-gateway",
           "element": "ac-gateway",
           "x": 180,
-          "y": 300,
+          "y": 345,
           "w": 220,
           "h": 130
         },
@@ -3079,7 +3082,7 @@
           "id": "c-04-ac-trace",
           "element": "ac-trace",
           "x": 440,
-          "y": 300,
+          "y": 345,
           "w": 760,
           "h": 130
         },
@@ -3105,7 +3108,7 @@
           "id": "c-04-ae-appended",
           "element": "ae-appended",
           "x": 1250,
-          "y": 350,
+          "y": 395,
           "w": 150,
           "h": 55
         },
@@ -3113,7 +3116,7 @@
           "id": "c-04-Batch",
           "element": "Batch",
           "x": 470,
-          "y": 490,
+          "y": 535,
           "w": 150,
           "h": 55
         },
@@ -3121,7 +3124,7 @@
           "id": "c-04-ae-denied",
           "element": "ae-denied",
           "x": 690,
-          "y": 490,
+          "y": 535,
           "w": 160,
           "h": 55
         },
@@ -3129,7 +3132,7 @@
           "id": "c-04-TraceEvent",
           "element": "TraceEvent",
           "x": 1000,
-          "y": 490,
+          "y": 535,
           "w": 150,
           "h": 55
         }
@@ -3237,7 +3240,8 @@
           "source": "c-04-af-audit",
           "target": "c-04-AuditRecord"
         }
-      ]
+      ],
+      "title": "C-04 — Đánh giá quyền, ghi sự kiện và kiểm toán"
     }
   ]
 }

@@ -64,7 +64,8 @@ class ArchimateMcpTests(unittest.TestCase):
         init, tools, valid, invalid = map(json.loads, process.stdout.splitlines())
         self.assertEqual(init["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual({tool["name"] for tool in tools["result"]["tools"]}, set(mcp.TOOLS))
-        self.assertEqual(json.loads(valid["result"]["content"][0]["text"])["views"], 1)
+        views = len(json.loads((mcp.ROOT / SAMPLE).read_text(encoding="utf-8"))["views"])
+        self.assertEqual(json.loads(valid["result"]["content"][0]["text"])["views"], views)
         self.assertTrue(invalid["result"]["isError"])
 
 

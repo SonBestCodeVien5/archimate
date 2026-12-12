@@ -169,7 +169,7 @@ def run_tool(name, spec_path):
     if not isinstance(spec_path, str) or Path(spec_path).is_absolute():
         raise ValueError("Use a repository-relative JSON path under models/archimate/")
     source = (ROOT / spec_path).resolve()
-    if not source.is_relative_to(ROOT / "models" / "archimate") or source.suffix != ".json":
+    if not source.is_relative_to((ROOT / "models" / "archimate").resolve()) or source.suffix != ".json":
         raise ValueError("Use a repository-relative JSON path under models/archimate/")
     model, summary = build_model(json.loads(source.read_text(encoding="utf-8")))
     if name == "build_exchange":
@@ -184,7 +184,7 @@ def run_tool(name, spec_path):
                 temp_path.replace(destination)
             finally:
                 temp_path.unlink(missing_ok=True)
-        summary["output"] = destination.relative_to(ROOT).as_posix()
+        summary["output"] = destination.relative_to(ROOT.resolve()).as_posix()
     return summary
 
 

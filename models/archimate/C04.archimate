@@ -83,8 +83,12 @@
   <folder name="Views" id="id-8f9ef7dfac025b90910941927aa78298" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="C-04 Authorize, Append Event &amp; Audit" id="id-6a466851ba605427bd6c90be957ae567">
       <documentation>Luồng đánh giá quyền, ghi sự kiện và kiểm toán (Hình 8). Tab 1 §5.3–5.4, §5.7; bản chính thức §5.3. Nhánh DENY kết thúc trước mọi thao tác ghi; AuditRecord ghi cả ALLOW và DENY.</documentation>
+      <child xsi:type="archimate:Note" id="id-618e595161015617a78bf974f31bf81e" font="1|DejaVu Sans|14|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
+        <bounds x="20" y="0" width="1380" height="30"/>
+        <content>C-04 — Đánh giá quyền, ghi sự kiện và kiểm toán</content>
+      </child>
       <child xsi:type="archimate:DiagramObject" id="id-bff91404e3445a82a639e2c0c0d90974" archimateElement="id-5a930e936a5052658faab96488e3b7e5">
-        <bounds x="390" y="30" width="210" height="120"/>
+        <bounds x="390" y="75" width="210" height="120"/>
         <child xsi:type="archimate:DiagramObject" id="id-54fef6cc4df652288f988a5c61b916ac" archimateElement="id-32c32226e45053a7aa40f1234a65c7dc">
           <bounds x="20" y="45" width="170" height="60"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-7c2bc471127d54138493e1f5dd945e61" source="id-54fef6cc4df652288f988a5c61b916ac" target="id-a4037c7877845cbfa8826778b3e63144" archimateRelationship="id-e6e2df392dac5a31af563e9de14ba13f"/>
@@ -94,49 +98,49 @@
         </child>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-7c448db9c0c95ad296d38a4b280d51e6" archimateElement="id-c3531dcdb97e5d18bce7300700d26194">
-        <bounds x="700" y="30" width="210" height="120"/>
+        <bounds x="700" y="75" width="210" height="120"/>
         <child xsi:type="archimate:DiagramObject" id="id-9df5a74fd59d5e7ab9120293296ad55a" targetConnections="id-8b96642e5ff058138ddb1798e4439fd0" archimateElement="id-b0c7e453e6d8537b833ed2a2bf943320">
           <bounds x="20" y="45" width="170" height="60"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-9e64fbbd9e9051e4a77c7ab71cf88f54" source="id-9df5a74fd59d5e7ab9120293296ad55a" target="id-c61824a8a6e8572fb9d33460c0216794" archimateRelationship="id-7d3a471aef965360ace6ced88d798c44"/>
         </child>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-1984ea4594f35dbd9af4945625bbbde3" archimateElement="id-1bfde5881c98589ba78974821a81295c">
-        <bounds x="970" y="30" width="210" height="120"/>
+        <bounds x="970" y="75" width="210" height="120"/>
         <child xsi:type="archimate:DiagramObject" id="id-d88e6f1bf51154b59dd30e9928fe8840" archimateElement="id-2cb9619c06ce5b98a8db44d35d062bc1">
           <bounds x="20" y="45" width="170" height="60"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-b0a7403d817d5a59a14187893281ae96" source="id-d88e6f1bf51154b59dd30e9928fe8840" target="id-6869b1739b79597482c734c0a64054e7" archimateRelationship="id-d8c87082a6b75eb7a0db5e7141e859d7"/>
         </child>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-393eb0751ccd5241b73cbd890a4e4eb1" targetConnections="id-10a05045fd425938990dad7b73f5ddbf" archimateElement="id-27b5c7b13e1058d993b5d7881ce18aec">
-        <bounds x="200" y="62" width="150" height="55"/>
+        <bounds x="200" y="107" width="150" height="55"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-eda321d79ad752158a10e696c7fe8ef8" targetConnections="id-460557d6bbdc593eaa8174488c2ac2b1 id-be4665499ed3528980354538f643494e" archimateElement="id-3ccdb1da24f65c4099b997a7607e2ed6">
-        <bounds x="200" y="200" width="150" height="55"/>
+        <bounds x="200" y="245" width="150" height="55"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-a4037c7877845cbfa8826778b3e63144" targetConnections="id-7c2bc471127d54138493e1f5dd945e61" archimateElement="id-7a7c8f681e4256e292681effa95e3225">
-        <bounds x="425" y="200" width="170" height="55"/>
+        <bounds x="425" y="245" width="170" height="55"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-bd5cb807556154b2afd22e3a72d44759" source="id-a4037c7877845cbfa8826778b3e63144" target="id-a44918e2c435516f9fb4f6a2aa949580" archimateRelationship="id-c3c3631687f7524d94c163e9a1450e6c"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-c61824a8a6e8572fb9d33460c0216794" targetConnections="id-9e64fbbd9e9051e4a77c7ab71cf88f54" archimateElement="id-8fdda2fed09f580fbcd3f3de9c0db2db">
-        <bounds x="720" y="200" width="170" height="55"/>
+        <bounds x="720" y="245" width="170" height="55"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-6869b1739b79597482c734c0a64054e7" targetConnections="id-b0a7403d817d5a59a14187893281ae96" archimateElement="id-786b8066d2565168b030c5d925697e51">
-        <bounds x="990" y="200" width="170" height="55"/>
+        <bounds x="990" y="245" width="170" height="55"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-2c44ed5710bf57b3bd2901aae75a94f1" source="id-6869b1739b79597482c734c0a64054e7" target="id-0af8fb6fbefa5610bdc5b448150d3c31" archimateRelationship="id-9d0c370e872a586fae5c7081d6ae09b8"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-a2d404f74a49531facf35deb8063fbb3" archimateElement="id-e4e47a6f22b157bc9e78c592c2447ef4">
-        <bounds x="20" y="335" width="140" height="55"/>
+        <bounds x="20" y="380" width="140" height="55"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-b7e816c8487c500e8ae73271432d0fff" source="id-a2d404f74a49531facf35deb8063fbb3" target="id-4e807f4f42b656749da2d527fe1e3035" archimateRelationship="id-bfbd9ff455ea51b981107cbbc48df68b"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-2b050f4760af5f4aaee0c1c519ac0e95" archimateElement="id-2c719f9382b35571bd03640160f0906d">
-        <bounds x="180" y="300" width="220" height="130"/>
+        <bounds x="180" y="345" width="220" height="130"/>
         <child xsi:type="archimate:DiagramObject" id="id-4e807f4f42b656749da2d527fe1e3035" targetConnections="id-b7e816c8487c500e8ae73271432d0fff" archimateElement="id-0362a271e7cf5831be7f3a5a75f55430">
           <bounds x="20" y="50" width="180" height="60"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-5797084ea4815370acde813590e49c57" source="id-4e807f4f42b656749da2d527fe1e3035" target="id-a44918e2c435516f9fb4f6a2aa949580" archimateRelationship="id-4e8eb2947140520ea63aa41098760fd8"/>
         </child>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-b1f0820dcd8e52c3961b12dd0c11fe42" archimateElement="id-639235df059c5d6188cf2f268eafae2e">
-        <bounds x="440" y="300" width="760" height="130"/>
+        <bounds x="440" y="345" width="760" height="130"/>
         <child xsi:type="archimate:DiagramObject" id="id-a44918e2c435516f9fb4f6a2aa949580" targetConnections="id-bd5cb807556154b2afd22e3a72d44759 id-5797084ea4815370acde813590e49c57" archimateElement="id-3add99ecae6153f39964cd7487cf013e">
           <bounds x="20" y="50" width="170" height="60"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-080d07ce426e50e9b670c37b8d96b946" source="id-a44918e2c435516f9fb4f6a2aa949580" target="id-0af8fb6fbefa5610bdc5b448150d3c31" archimateRelationship="id-a1bc0ea579625ca1b467c02c53fa0119"/>
@@ -152,16 +156,16 @@
         </child>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-330759a7dfc15e8196733ac826ba736c" targetConnections="id-1b22d520c74f5c1ea8dce20e4ac5a4b6" archimateElement="id-e9f62ba569b452e699e3182ab84d4ed6">
-        <bounds x="1250" y="350" width="150" height="55"/>
+        <bounds x="1250" y="395" width="150" height="55"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-f6f4c86915c7542c880e92665bf036f1" targetConnections="id-f39fc47313055f1689c91e67119b5869" archimateElement="id-918bcf4430a55c2f8a657a87fc4d2c37">
-        <bounds x="470" y="490" width="150" height="55"/>
+        <bounds x="470" y="535" width="150" height="55"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-0658167b072d561d8035816798de4ae0" targetConnections="id-665323366a2b5999a7b8ed9997f0f8d0" archimateElement="id-919eab897bf05fabad80193a6ab532b3">
-        <bounds x="690" y="490" width="160" height="55"/>
+        <bounds x="690" y="535" width="160" height="55"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-62f146d235485c1ebd235ad354395f68" targetConnections="id-85a02605945f5fbe838e77f13fb933c2 id-00adb70181a95c158d4b3387529b40bd" archimateElement="id-2c41db9228f45ff791f53f10c4934f23">
-        <bounds x="1000" y="490" width="150" height="55"/>
+        <bounds x="1000" y="535" width="150" height="55"/>
       </child>
     </element>
   </folder>
