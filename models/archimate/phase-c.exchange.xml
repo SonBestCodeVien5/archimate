@@ -218,6 +218,14 @@
     <element identifier="ai-iot" xsi:type="ApplicationInterface">
       <name>IoT Ingestion API</name>
     </element>
+    <element identifier="acol-sharing" xsi:type="ApplicationCollaboration">
+      <name>Controlled Sharing Collaboration</name>
+      <documentation>Authorization &amp; Policy, Sharing Registry, Audit &amp; Monitoring và Batch &amp; Traceability phối hợp để chỉ cho phép thao tác liên tổ chức có grant hợp lệ (Tab 1 §5.3, §5.6).</documentation>
+    </element>
+    <element identifier="aint-cross-org" xsi:type="ApplicationInteraction">
+      <name>Authorize &amp; Record Cross-Org Event</name>
+      <documentation>Hành vi chung: đánh giá quyền → ghi sự kiện (chỉ khi ALLOW) → ghi AuditRecord cho cả ALLOW và DENY. Chi tiết ở C-04.</documentation>
+    </element>
     <element identifier="br-farm-owner" xsi:type="BusinessRole">
       <name>Farm Data Owner</name>
       <documentation>Business Role dùng lại từ B-01.</documentation>
@@ -418,6 +426,11 @@
       <documentation>Ghi đính chính và thao tác trên sự kiện.</documentation>
     </relationship>
     <relationship identifier="r-serv-as-hash-ac-trace" source="as-hash" target="ac-trace" xsi:type="Serving" />
+    <relationship identifier="r-aggr-acol-sharing-ac-authz" source="acol-sharing" target="ac-authz" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-acol-sharing-ac-sharing" source="acol-sharing" target="ac-sharing" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-acol-sharing-ac-audit" source="acol-sharing" target="ac-audit" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-acol-sharing-ac-trace" source="acol-sharing" target="ac-trace" xsi:type="Aggregation" />
+    <relationship identifier="r-assi-acol-sharing-aint-cross-org" source="acol-sharing" target="aint-cross-org" xsi:type="Assignment" />
     <relationship identifier="r-comp-bp-cross-org-bp-create-batch" source="bp-cross-org" target="bp-create-batch" xsi:type="Composition" />
     <relationship identifier="r-comp-bp-cross-org-bp-grant" source="bp-cross-org" target="bp-grant" xsi:type="Composition" />
     <relationship identifier="r-comp-bp-cross-org-bp-record" source="bp-cross-org" target="bp-record" xsi:type="Composition" />
@@ -519,77 +532,80 @@
       </view>
       <view identifier="C-02" xsi:type="Diagram">
         <name>C-02 Application Cooperation</name>
-        <documentation>Hợp tác giữa các thành phần ứng dụng (Hình 6). Tab 1 §5.1–5.6; tab “bản chính thức” §5, Phụ lục C.3. Component được gán Function; Function hiện thực hóa Service; Interface là điểm truy cập Service; Service phục vụ component khác; Function truy cập Data Object. API Gateway xem ở C-04.</documentation>
+        <documentation>Hợp tác giữa các thành phần ứng dụng (Hình 6). Tab 1 §5.1–5.6; tab “bản chính thức” §5, Phụ lục C.3. Component được gán Function; Function hiện thực hóa Service; Interface là điểm truy cập Service; Service phục vụ component khác; Function truy cập Data Object; Application Collaboration gom các component phối hợp và được gán Application Interaction. API Gateway xem ở C-04.</documentation>
         <node identifier="c-02-ac-identity" elementRef="ac-identity" x="30" y="340" w="150" h="125" xsi:type="Element">
           <node identifier="c-02-af-org" elementRef="af-org" x="10" y="45" w="130" h="65" xsi:type="Element" />
         </node>
         <node identifier="c-02-as-org" elementRef="as-org" x="30" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-authz" elementRef="ac-authz" x="220" y="340" w="150" h="125" xsi:type="Element">
-          <node identifier="c-02-af-evaluate" elementRef="af-evaluate" x="10" y="45" w="130" h="65" xsi:type="Element" />
-        </node>
-        <node identifier="c-02-as-authorize" elementRef="as-authorize" x="220" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-sharing" elementRef="ac-sharing" x="410" y="340" w="150" h="125" xsi:type="Element">
-          <node identifier="c-02-af-grant" elementRef="af-grant" x="10" y="45" w="130" h="65" xsi:type="Element" />
-        </node>
-        <node identifier="c-02-as-grant" elementRef="as-grant" x="410" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-audit" elementRef="ac-audit" x="600" y="340" w="150" h="125" xsi:type="Element">
-          <node identifier="c-02-af-audit" elementRef="af-audit" x="10" y="45" w="130" h="65" xsi:type="Element" />
-        </node>
-        <node identifier="c-02-as-audit" elementRef="as-audit" x="600" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-cert" elementRef="ac-cert" x="790" y="340" w="150" h="125" xsi:type="Element">
+        <node identifier="c-02-ac-cert" elementRef="ac-cert" x="220" y="340" w="150" h="125" xsi:type="Element">
           <node identifier="c-02-af-cert" elementRef="af-cert" x="10" y="45" w="130" h="65" xsi:type="Element" />
         </node>
-        <node identifier="c-02-as-cert" elementRef="as-cert" x="790" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-integrity" elementRef="ac-integrity" x="980" y="340" w="320" h="125" xsi:type="Element">
+        <node identifier="c-02-as-cert" elementRef="as-cert" x="220" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-acol-sharing" elementRef="acol-sharing" x="400" y="305" w="1290" h="175" xsi:type="Element">
+          <node identifier="c-02-aint-cross-org" elementRef="aint-cross-org" x="10" y="80" w="150" h="65" xsi:type="Element" />
+          <node identifier="c-02-ac-authz" elementRef="ac-authz" x="200" y="35" w="150" h="125" xsi:type="Element">
+            <node identifier="c-02-af-evaluate" elementRef="af-evaluate" x="10" y="45" w="130" h="65" xsi:type="Element" />
+          </node>
+          <node identifier="c-02-ac-sharing" elementRef="ac-sharing" x="390" y="35" w="150" h="125" xsi:type="Element">
+            <node identifier="c-02-af-grant" elementRef="af-grant" x="10" y="45" w="130" h="65" xsi:type="Element" />
+          </node>
+          <node identifier="c-02-ac-audit" elementRef="ac-audit" x="580" y="35" w="150" h="125" xsi:type="Element">
+            <node identifier="c-02-af-audit" elementRef="af-audit" x="10" y="45" w="130" h="65" xsi:type="Element" />
+          </node>
+          <node identifier="c-02-ac-trace" elementRef="ac-trace" x="770" y="35" w="490" h="125" xsi:type="Element">
+            <node identifier="c-02-af-correct" elementRef="af-correct" x="10" y="45" w="130" h="65" xsi:type="Element" />
+            <node identifier="c-02-af-event" elementRef="af-event" x="180" y="45" w="130" h="65" xsi:type="Element" />
+            <node identifier="c-02-af-batch" elementRef="af-batch" x="350" y="45" w="130" h="65" xsi:type="Element" />
+          </node>
+        </node>
+        <node identifier="c-02-as-authorize" elementRef="as-authorize" x="600" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-grant" elementRef="as-grant" x="790" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-audit" elementRef="as-audit" x="980" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-correct" elementRef="as-correct" x="1170" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-append" elementRef="as-append" x="1340" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-create-batch" elementRef="as-create-batch" x="1510" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-ac-integrity" elementRef="ac-integrity" x="1700" y="340" w="320" h="125" xsi:type="Element">
           <node identifier="c-02-af-hash" elementRef="af-hash" x="10" y="45" w="300" h="65" xsi:type="Element" />
         </node>
-        <node identifier="c-02-as-verify" elementRef="as-verify" x="980" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-as-hash" elementRef="as-hash" x="1150" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-trace" elementRef="ac-trace" x="1340" y="340" w="490" h="125" xsi:type="Element">
-          <node identifier="c-02-af-correct" elementRef="af-correct" x="10" y="45" w="130" h="65" xsi:type="Element" />
-          <node identifier="c-02-af-event" elementRef="af-event" x="180" y="45" w="130" h="65" xsi:type="Element" />
-          <node identifier="c-02-af-batch" elementRef="af-batch" x="350" y="45" w="130" h="65" xsi:type="Element" />
-        </node>
-        <node identifier="c-02-as-correct" elementRef="as-correct" x="1340" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-as-append" elementRef="as-append" x="1510" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-as-create-batch" elementRef="as-create-batch" x="1680" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-qr" elementRef="ac-qr" x="1870" y="340" w="150" h="125" xsi:type="Element">
+        <node identifier="c-02-as-verify" elementRef="as-verify" x="1700" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-hash" elementRef="as-hash" x="1870" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-ac-qr" elementRef="ac-qr" x="2060" y="340" w="150" h="125" xsi:type="Element">
           <node identifier="c-02-af-public" elementRef="af-public" x="10" y="45" w="130" h="65" xsi:type="Element" />
         </node>
-        <node identifier="c-02-as-public" elementRef="as-public" x="1870" y="115" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-ac-iot" elementRef="ac-iot" x="2060" y="340" w="150" h="125" xsi:type="Element">
+        <node identifier="c-02-as-public" elementRef="as-public" x="2060" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-ac-iot" elementRef="ac-iot" x="2250" y="340" w="150" h="125" xsi:type="Element">
           <node identifier="c-02-af-ingest" elementRef="af-ingest" x="10" y="45" w="130" h="65" xsi:type="Element" />
         </node>
-        <node identifier="c-02-as-ingest" elementRef="as-ingest" x="2060" y="115" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-ingest" elementRef="as-ingest" x="2250" y="115" w="150" h="55" xsi:type="Element" />
         <node identifier="c-02-ai-org" elementRef="ai-org" x="30" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-authz" elementRef="ai-authz" x="220" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-sharing" elementRef="ai-sharing" x="410" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-integrity" elementRef="ai-integrity" x="980" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-batch" elementRef="ai-batch" x="1595" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-correction" elementRef="ai-correction" x="1340" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-public" elementRef="ai-public" x="1870" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-ai-iot" elementRef="ai-iot" x="2060" y="30" w="150" h="45" xsi:type="Element" />
-        <node identifier="c-02-Organization" elementRef="Organization" x="30" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-Membership" elementRef="Membership" x="202" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-SharingGrant" elementRef="SharingGrant" x="384" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-SupplyChainParticipation" elementRef="SupplyChainParticipation" x="557" y="560" w="160" h="55" xsi:type="Element" />
-        <node identifier="c-02-AuditRecord" elementRef="AuditRecord" x="739" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-Certificate" elementRef="Certificate" x="930" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-CorrectionEvent" elementRef="CorrectionEvent" x="1276" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-TraceEvent" elementRef="TraceEvent" x="1449" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-Batch" elementRef="Batch" x="1622" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-PublicTraceProfile" elementRef="PublicTraceProfile" x="1822" y="560" w="150" h="55" xsi:type="Element" />
-        <node identifier="c-02-IoTReading" elementRef="IoTReading" x="2068" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-ai-authz" elementRef="ai-authz" x="600" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-sharing" elementRef="ai-sharing" x="790" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-integrity" elementRef="ai-integrity" x="1700" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-batch" elementRef="ai-batch" x="1425" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-correction" elementRef="ai-correction" x="1170" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-public" elementRef="ai-public" x="2060" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-iot" elementRef="ai-iot" x="2250" y="30" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-Organization" elementRef="Organization" x="15" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-Membership" elementRef="Membership" x="180" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-Certificate" elementRef="Certificate" x="345" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-SharingGrant" elementRef="SharingGrant" x="730" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-SupplyChainParticipation" elementRef="SupplyChainParticipation" x="895" y="560" w="160" h="55" xsi:type="Element" />
+        <node identifier="c-02-AuditRecord" elementRef="AuditRecord" x="1070" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-CorrectionEvent" elementRef="CorrectionEvent" x="1235" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-TraceEvent" elementRef="TraceEvent" x="1400" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-Batch" elementRef="Batch" x="1565" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-PublicTraceProfile" elementRef="PublicTraceProfile" x="1730" y="560" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-IoTReading" elementRef="IoTReading" x="2250" y="560" w="150" h="55" xsi:type="Element" />
         <connection identifier="c-02-r-real-af-org-as-org" source="c-02-af-org" target="c-02-as-org" relationshipRef="r-real-af-org-as-org" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-cert-as-cert" source="c-02-af-cert" target="c-02-as-cert" relationshipRef="r-real-af-cert-as-cert" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-evaluate-as-authorize" source="c-02-af-evaluate" target="c-02-as-authorize" relationshipRef="r-real-af-evaluate-as-authorize" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-grant-as-grant" source="c-02-af-grant" target="c-02-as-grant" relationshipRef="r-real-af-grant-as-grant" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-audit-as-audit" source="c-02-af-audit" target="c-02-as-audit" relationshipRef="r-real-af-audit-as-audit" xsi:type="Relationship" />
-        <connection identifier="c-02-r-real-af-cert-as-cert" source="c-02-af-cert" target="c-02-as-cert" relationshipRef="r-real-af-cert-as-cert" xsi:type="Relationship" />
-        <connection identifier="c-02-r-real-af-hash-as-verify" source="c-02-af-hash" target="c-02-as-verify" relationshipRef="r-real-af-hash-as-verify" xsi:type="Relationship" />
-        <connection identifier="c-02-r-real-af-hash-as-hash" source="c-02-af-hash" target="c-02-as-hash" relationshipRef="r-real-af-hash-as-hash" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-correct-as-correct" source="c-02-af-correct" target="c-02-as-correct" relationshipRef="r-real-af-correct-as-correct" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-event-as-append" source="c-02-af-event" target="c-02-as-append" relationshipRef="r-real-af-event-as-append" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-batch-as-create-batch" source="c-02-af-batch" target="c-02-as-create-batch" relationshipRef="r-real-af-batch-as-create-batch" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-hash-as-verify" source="c-02-af-hash" target="c-02-as-verify" relationshipRef="r-real-af-hash-as-verify" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-hash-as-hash" source="c-02-af-hash" target="c-02-as-hash" relationshipRef="r-real-af-hash-as-hash" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-public-as-public" source="c-02-af-public" target="c-02-as-public" relationshipRef="r-real-af-public-as-public" xsi:type="Relationship" />
         <connection identifier="c-02-r-real-af-ingest-as-ingest" source="c-02-af-ingest" target="c-02-as-ingest" relationshipRef="r-real-af-ingest-as-ingest" xsi:type="Relationship" />
         <connection identifier="c-02-r-assi-ai-org-as-org" source="c-02-ai-org" target="c-02-as-org" relationshipRef="r-assi-ai-org-as-org" xsi:type="Relationship" />
@@ -620,43 +636,43 @@
         <connection identifier="c-02-r-acce-af-ingest-IoTReading" source="c-02-af-ingest" target="c-02-IoTReading" relationshipRef="r-acce-af-ingest-IoTReading" xsi:type="Relationship" />
         <connection identifier="c-02-r-serv-as-org-ac-sharing" source="c-02-as-org" target="c-02-ac-sharing" relationshipRef="r-serv-as-org-ac-sharing" xsi:type="Relationship">
           <bendpoint x="140" y="195" />
-          <bendpoint x="440" y="195" />
-          <bendpoint x="440" y="328" />
-        </connection>
-        <connection identifier="c-02-r-serv-as-authorize-ac-sharing" source="c-02-as-authorize" target="c-02-ac-sharing" relationshipRef="r-serv-as-authorize-ac-sharing" xsi:type="Relationship">
-          <bendpoint x="315" y="210" />
-          <bendpoint x="470" y="210" />
-          <bendpoint x="470" y="328" />
+          <bendpoint x="820" y="195" />
+          <bendpoint x="820" y="328" />
         </connection>
         <connection identifier="c-02-r-serv-as-authorize-ac-cert" source="c-02-as-authorize" target="c-02-ac-cert" relationshipRef="r-serv-as-authorize-ac-cert" xsi:type="Relationship">
-          <bendpoint x="335" y="225" />
-          <bendpoint x="830" y="225" />
-          <bendpoint x="830" y="328" />
-        </connection>
-        <connection identifier="c-02-r-serv-as-authorize-ac-trace" source="c-02-as-authorize" target="c-02-ac-trace" relationshipRef="r-serv-as-authorize-ac-trace" xsi:type="Relationship">
-          <bendpoint x="355" y="240" />
-          <bendpoint x="1360" y="240" />
-          <bendpoint x="1360" y="328" />
-        </connection>
-        <connection identifier="c-02-r-serv-as-audit-ac-authz" source="c-02-as-audit" target="c-02-ac-authz" relationshipRef="r-serv-as-audit-ac-authz" xsi:type="Relationship">
-          <bendpoint x="615" y="255" />
-          <bendpoint x="340" y="255" />
+          <bendpoint x="635" y="210" />
+          <bendpoint x="340" y="210" />
           <bendpoint x="340" y="328" />
         </connection>
+        <connection identifier="c-02-r-serv-as-authorize-ac-sharing" source="c-02-as-authorize" target="c-02-ac-sharing" relationshipRef="r-serv-as-authorize-ac-sharing" xsi:type="Relationship">
+          <bendpoint x="695" y="225" />
+          <bendpoint x="850" y="225" />
+          <bendpoint x="850" y="328" />
+        </connection>
+        <connection identifier="c-02-r-serv-as-authorize-ac-trace" source="c-02-as-authorize" target="c-02-ac-trace" relationshipRef="r-serv-as-authorize-ac-trace" xsi:type="Relationship">
+          <bendpoint x="725" y="240" />
+          <bendpoint x="1190" y="240" />
+          <bendpoint x="1190" y="328" />
+        </connection>
+        <connection identifier="c-02-r-serv-as-audit-ac-authz" source="c-02-as-audit" target="c-02-ac-authz" relationshipRef="r-serv-as-audit-ac-authz" xsi:type="Relationship">
+          <bendpoint x="995" y="255" />
+          <bendpoint x="720" y="255" />
+          <bendpoint x="720" y="328" />
+        </connection>
         <connection identifier="c-02-r-serv-as-audit-ac-sharing" source="c-02-as-audit" target="c-02-ac-sharing" relationshipRef="r-serv-as-audit-ac-sharing" xsi:type="Relationship">
-          <bendpoint x="635" y="270" />
-          <bendpoint x="520" y="270" />
-          <bendpoint x="520" y="328" />
+          <bendpoint x="1015" y="270" />
+          <bendpoint x="900" y="270" />
+          <bendpoint x="900" y="328" />
         </connection>
         <connection identifier="c-02-r-serv-as-audit-ac-trace" source="c-02-as-audit" target="c-02-ac-trace" relationshipRef="r-serv-as-audit-ac-trace" xsi:type="Relationship">
-          <bendpoint x="715" y="285" />
-          <bendpoint x="1380" y="285" />
-          <bendpoint x="1380" y="328" />
+          <bendpoint x="1095" y="285" />
+          <bendpoint x="1220" y="285" />
+          <bendpoint x="1220" y="328" />
         </connection>
         <connection identifier="c-02-r-serv-as-hash-ac-trace" source="c-02-as-hash" target="c-02-ac-trace" relationshipRef="r-serv-as-hash-ac-trace" xsi:type="Relationship">
-          <bendpoint x="1255" y="300" />
-          <bendpoint x="1460" y="300" />
-          <bendpoint x="1460" y="328" />
+          <bendpoint x="1915" y="300" />
+          <bendpoint x="1620" y="300" />
+          <bendpoint x="1620" y="328" />
         </connection>
       </view>
       <view identifier="C-03" xsi:type="Diagram">

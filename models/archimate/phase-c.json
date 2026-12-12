@@ -341,6 +341,18 @@
       "name": "IoT Ingestion API"
     },
     {
+      "id": "acol-sharing",
+      "type": "ApplicationCollaboration",
+      "name": "Controlled Sharing Collaboration",
+      "documentation": "Authorization & Policy, Sharing Registry, Audit & Monitoring và Batch & Traceability phối hợp để chỉ cho phép thao tác liên tổ chức có grant hợp lệ (Tab 1 §5.3, §5.6)."
+    },
+    {
+      "id": "aint-cross-org",
+      "type": "ApplicationInteraction",
+      "name": "Authorize & Record Cross-Org Event",
+      "documentation": "Hành vi chung: đánh giá quyền → ghi sự kiện (chỉ khi ALLOW) → ghi AuditRecord cho cả ALLOW và DENY. Chi tiết ở C-04."
+    },
+    {
       "id": "br-farm-owner",
       "type": "BusinessRole",
       "name": "Farm Data Owner",
@@ -1028,6 +1040,36 @@
       "target": "ac-trace"
     },
     {
+      "id": "r-aggr-acol-sharing-ac-authz",
+      "type": "Aggregation",
+      "source": "acol-sharing",
+      "target": "ac-authz"
+    },
+    {
+      "id": "r-aggr-acol-sharing-ac-sharing",
+      "type": "Aggregation",
+      "source": "acol-sharing",
+      "target": "ac-sharing"
+    },
+    {
+      "id": "r-aggr-acol-sharing-ac-audit",
+      "type": "Aggregation",
+      "source": "acol-sharing",
+      "target": "ac-audit"
+    },
+    {
+      "id": "r-aggr-acol-sharing-ac-trace",
+      "type": "Aggregation",
+      "source": "acol-sharing",
+      "target": "ac-trace"
+    },
+    {
+      "id": "r-assi-acol-sharing-aint-cross-org",
+      "type": "Assignment",
+      "source": "acol-sharing",
+      "target": "aint-cross-org"
+    },
+    {
       "id": "r-comp-bp-cross-org-bp-create-batch",
       "type": "Composition",
       "source": "bp-cross-org",
@@ -1568,7 +1610,7 @@
     {
       "id": "C-02",
       "name": "C-02 Application Cooperation",
-      "documentation": "Hợp tác giữa các thành phần ứng dụng (Hình 6). Tab 1 §5.1–5.6; tab “bản chính thức” §5, Phụ lục C.3. Component được gán Function; Function hiện thực hóa Service; Interface là điểm truy cập Service; Service phục vụ component khác; Function truy cập Data Object. API Gateway xem ở C-04.",
+      "documentation": "Hợp tác giữa các thành phần ứng dụng (Hình 6). Tab 1 §5.1–5.6; tab “bản chính thức” §5, Phụ lục C.3. Component được gán Function; Function hiện thực hóa Service; Interface là điểm truy cập Service; Service phục vụ component khác; Function truy cập Data Object; Application Collaboration gom các component phối hợp và được gán Application Interaction. API Gateway xem ở C-04.",
       "nodes": [
         {
           "id": "c-02-ac-identity",
@@ -1596,84 +1638,9 @@
           "h": 55
         },
         {
-          "id": "c-02-ac-authz",
-          "element": "ac-authz",
-          "x": 220,
-          "y": 340,
-          "w": 150,
-          "h": 125
-        },
-        {
-          "id": "c-02-af-evaluate",
-          "element": "af-evaluate",
-          "x": 10,
-          "y": 45,
-          "w": 130,
-          "h": 65,
-          "parent": "c-02-ac-authz"
-        },
-        {
-          "id": "c-02-as-authorize",
-          "element": "as-authorize",
-          "x": 220,
-          "y": 115,
-          "w": 150,
-          "h": 55
-        },
-        {
-          "id": "c-02-ac-sharing",
-          "element": "ac-sharing",
-          "x": 410,
-          "y": 340,
-          "w": 150,
-          "h": 125
-        },
-        {
-          "id": "c-02-af-grant",
-          "element": "af-grant",
-          "x": 10,
-          "y": 45,
-          "w": 130,
-          "h": 65,
-          "parent": "c-02-ac-sharing"
-        },
-        {
-          "id": "c-02-as-grant",
-          "element": "as-grant",
-          "x": 410,
-          "y": 115,
-          "w": 150,
-          "h": 55
-        },
-        {
-          "id": "c-02-ac-audit",
-          "element": "ac-audit",
-          "x": 600,
-          "y": 340,
-          "w": 150,
-          "h": 125
-        },
-        {
-          "id": "c-02-af-audit",
-          "element": "af-audit",
-          "x": 10,
-          "y": 45,
-          "w": 130,
-          "h": 65,
-          "parent": "c-02-ac-audit"
-        },
-        {
-          "id": "c-02-as-audit",
-          "element": "as-audit",
-          "x": 600,
-          "y": 115,
-          "w": 150,
-          "h": 55
-        },
-        {
           "id": "c-02-ac-cert",
           "element": "ac-cert",
-          "x": 790,
+          "x": 220,
           "y": 340,
           "w": 150,
           "h": 125
@@ -1690,40 +1657,102 @@
         {
           "id": "c-02-as-cert",
           "element": "as-cert",
+          "x": 220,
+          "y": 115,
+          "w": 150,
+          "h": 55
+        },
+        {
+          "id": "c-02-acol-sharing",
+          "element": "acol-sharing",
+          "x": 400,
+          "y": 305,
+          "w": 1290,
+          "h": 175
+        },
+        {
+          "id": "c-02-aint-cross-org",
+          "element": "aint-cross-org",
+          "x": 10,
+          "y": 80,
+          "w": 150,
+          "h": 65,
+          "parent": "c-02-acol-sharing"
+        },
+        {
+          "id": "c-02-ac-authz",
+          "element": "ac-authz",
+          "x": 200,
+          "y": 35,
+          "w": 150,
+          "h": 125,
+          "parent": "c-02-acol-sharing"
+        },
+        {
+          "id": "c-02-af-evaluate",
+          "element": "af-evaluate",
+          "x": 10,
+          "y": 45,
+          "w": 130,
+          "h": 65,
+          "parent": "c-02-ac-authz"
+        },
+        {
+          "id": "c-02-as-authorize",
+          "element": "as-authorize",
+          "x": 600,
+          "y": 115,
+          "w": 150,
+          "h": 55
+        },
+        {
+          "id": "c-02-ac-sharing",
+          "element": "ac-sharing",
+          "x": 390,
+          "y": 35,
+          "w": 150,
+          "h": 125,
+          "parent": "c-02-acol-sharing"
+        },
+        {
+          "id": "c-02-af-grant",
+          "element": "af-grant",
+          "x": 10,
+          "y": 45,
+          "w": 130,
+          "h": 65,
+          "parent": "c-02-ac-sharing"
+        },
+        {
+          "id": "c-02-as-grant",
+          "element": "as-grant",
           "x": 790,
           "y": 115,
           "w": 150,
           "h": 55
         },
         {
-          "id": "c-02-ac-integrity",
-          "element": "ac-integrity",
-          "x": 980,
-          "y": 340,
-          "w": 320,
-          "h": 125
+          "id": "c-02-ac-audit",
+          "element": "ac-audit",
+          "x": 580,
+          "y": 35,
+          "w": 150,
+          "h": 125,
+          "parent": "c-02-acol-sharing"
         },
         {
-          "id": "c-02-af-hash",
-          "element": "af-hash",
+          "id": "c-02-af-audit",
+          "element": "af-audit",
           "x": 10,
           "y": 45,
-          "w": 300,
+          "w": 130,
           "h": 65,
-          "parent": "c-02-ac-integrity"
+          "parent": "c-02-ac-audit"
         },
         {
-          "id": "c-02-as-verify",
-          "element": "as-verify",
+          "id": "c-02-as-audit",
+          "element": "as-audit",
           "x": 980,
-          "y": 115,
-          "w": 150,
-          "h": 55
-        },
-        {
-          "id": "c-02-as-hash",
-          "element": "as-hash",
-          "x": 1150,
           "y": 115,
           "w": 150,
           "h": 55
@@ -1731,10 +1760,11 @@
         {
           "id": "c-02-ac-trace",
           "element": "ac-trace",
-          "x": 1340,
-          "y": 340,
+          "x": 770,
+          "y": 35,
           "w": 490,
-          "h": 125
+          "h": 125,
+          "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-af-correct",
@@ -1748,7 +1778,7 @@
         {
           "id": "c-02-as-correct",
           "element": "as-correct",
-          "x": 1340,
+          "x": 1170,
           "y": 115,
           "w": 150,
           "h": 55
@@ -1765,7 +1795,7 @@
         {
           "id": "c-02-as-append",
           "element": "as-append",
-          "x": 1510,
+          "x": 1340,
           "y": 115,
           "w": 150,
           "h": 55
@@ -1782,7 +1812,40 @@
         {
           "id": "c-02-as-create-batch",
           "element": "as-create-batch",
-          "x": 1680,
+          "x": 1510,
+          "y": 115,
+          "w": 150,
+          "h": 55
+        },
+        {
+          "id": "c-02-ac-integrity",
+          "element": "ac-integrity",
+          "x": 1700,
+          "y": 340,
+          "w": 320,
+          "h": 125
+        },
+        {
+          "id": "c-02-af-hash",
+          "element": "af-hash",
+          "x": 10,
+          "y": 45,
+          "w": 300,
+          "h": 65,
+          "parent": "c-02-ac-integrity"
+        },
+        {
+          "id": "c-02-as-verify",
+          "element": "as-verify",
+          "x": 1700,
+          "y": 115,
+          "w": 150,
+          "h": 55
+        },
+        {
+          "id": "c-02-as-hash",
+          "element": "as-hash",
+          "x": 1870,
           "y": 115,
           "w": 150,
           "h": 55
@@ -1790,7 +1853,7 @@
         {
           "id": "c-02-ac-qr",
           "element": "ac-qr",
-          "x": 1870,
+          "x": 2060,
           "y": 340,
           "w": 150,
           "h": 125
@@ -1807,7 +1870,7 @@
         {
           "id": "c-02-as-public",
           "element": "as-public",
-          "x": 1870,
+          "x": 2060,
           "y": 115,
           "w": 150,
           "h": 55
@@ -1815,7 +1878,7 @@
         {
           "id": "c-02-ac-iot",
           "element": "ac-iot",
-          "x": 2060,
+          "x": 2250,
           "y": 340,
           "w": 150,
           "h": 125
@@ -1832,7 +1895,7 @@
         {
           "id": "c-02-as-ingest",
           "element": "as-ingest",
-          "x": 2060,
+          "x": 2250,
           "y": 115,
           "w": 150,
           "h": 55
@@ -1848,7 +1911,7 @@
         {
           "id": "c-02-ai-authz",
           "element": "ai-authz",
-          "x": 220,
+          "x": 600,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1856,7 +1919,7 @@
         {
           "id": "c-02-ai-sharing",
           "element": "ai-sharing",
-          "x": 410,
+          "x": 790,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1864,7 +1927,7 @@
         {
           "id": "c-02-ai-integrity",
           "element": "ai-integrity",
-          "x": 980,
+          "x": 1700,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1872,7 +1935,7 @@
         {
           "id": "c-02-ai-batch",
           "element": "ai-batch",
-          "x": 1595,
+          "x": 1425,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1880,7 +1943,7 @@
         {
           "id": "c-02-ai-correction",
           "element": "ai-correction",
-          "x": 1340,
+          "x": 1170,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1888,7 +1951,7 @@
         {
           "id": "c-02-ai-public",
           "element": "ai-public",
-          "x": 1870,
+          "x": 2060,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1896,7 +1959,7 @@
         {
           "id": "c-02-ai-iot",
           "element": "ai-iot",
-          "x": 2060,
+          "x": 2250,
           "y": 30,
           "w": 150,
           "h": 45
@@ -1904,7 +1967,7 @@
         {
           "id": "c-02-Organization",
           "element": "Organization",
-          "x": 30,
+          "x": 15,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1912,31 +1975,7 @@
         {
           "id": "c-02-Membership",
           "element": "Membership",
-          "x": 202,
-          "y": 560,
-          "w": 150,
-          "h": 55
-        },
-        {
-          "id": "c-02-SharingGrant",
-          "element": "SharingGrant",
-          "x": 384,
-          "y": 560,
-          "w": 150,
-          "h": 55
-        },
-        {
-          "id": "c-02-SupplyChainParticipation",
-          "element": "SupplyChainParticipation",
-          "x": 557,
-          "y": 560,
-          "w": 160,
-          "h": 55
-        },
-        {
-          "id": "c-02-AuditRecord",
-          "element": "AuditRecord",
-          "x": 739,
+          "x": 180,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1944,7 +1983,31 @@
         {
           "id": "c-02-Certificate",
           "element": "Certificate",
-          "x": 930,
+          "x": 345,
+          "y": 560,
+          "w": 150,
+          "h": 55
+        },
+        {
+          "id": "c-02-SharingGrant",
+          "element": "SharingGrant",
+          "x": 730,
+          "y": 560,
+          "w": 150,
+          "h": 55
+        },
+        {
+          "id": "c-02-SupplyChainParticipation",
+          "element": "SupplyChainParticipation",
+          "x": 895,
+          "y": 560,
+          "w": 160,
+          "h": 55
+        },
+        {
+          "id": "c-02-AuditRecord",
+          "element": "AuditRecord",
+          "x": 1070,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1952,7 +2015,7 @@
         {
           "id": "c-02-CorrectionEvent",
           "element": "CorrectionEvent",
-          "x": 1276,
+          "x": 1235,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1960,7 +2023,7 @@
         {
           "id": "c-02-TraceEvent",
           "element": "TraceEvent",
-          "x": 1449,
+          "x": 1400,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1968,7 +2031,7 @@
         {
           "id": "c-02-Batch",
           "element": "Batch",
-          "x": 1622,
+          "x": 1565,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1976,7 +2039,7 @@
         {
           "id": "c-02-PublicTraceProfile",
           "element": "PublicTraceProfile",
-          "x": 1822,
+          "x": 1730,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1984,7 +2047,7 @@
         {
           "id": "c-02-IoTReading",
           "element": "IoTReading",
-          "x": 2068,
+          "x": 2250,
           "y": 560,
           "w": 150,
           "h": 55
@@ -1996,6 +2059,12 @@
           "relationship": "r-real-af-org-as-org",
           "source": "c-02-af-org",
           "target": "c-02-as-org"
+        },
+        {
+          "id": "c-02-r-real-af-cert-as-cert",
+          "relationship": "r-real-af-cert-as-cert",
+          "source": "c-02-af-cert",
+          "target": "c-02-as-cert"
         },
         {
           "id": "c-02-r-real-af-evaluate-as-authorize",
@@ -2016,24 +2085,6 @@
           "target": "c-02-as-audit"
         },
         {
-          "id": "c-02-r-real-af-cert-as-cert",
-          "relationship": "r-real-af-cert-as-cert",
-          "source": "c-02-af-cert",
-          "target": "c-02-as-cert"
-        },
-        {
-          "id": "c-02-r-real-af-hash-as-verify",
-          "relationship": "r-real-af-hash-as-verify",
-          "source": "c-02-af-hash",
-          "target": "c-02-as-verify"
-        },
-        {
-          "id": "c-02-r-real-af-hash-as-hash",
-          "relationship": "r-real-af-hash-as-hash",
-          "source": "c-02-af-hash",
-          "target": "c-02-as-hash"
-        },
-        {
           "id": "c-02-r-real-af-correct-as-correct",
           "relationship": "r-real-af-correct-as-correct",
           "source": "c-02-af-correct",
@@ -2050,6 +2101,18 @@
           "relationship": "r-real-af-batch-as-create-batch",
           "source": "c-02-af-batch",
           "target": "c-02-as-create-batch"
+        },
+        {
+          "id": "c-02-r-real-af-hash-as-verify",
+          "relationship": "r-real-af-hash-as-verify",
+          "source": "c-02-af-hash",
+          "target": "c-02-as-verify"
+        },
+        {
+          "id": "c-02-r-real-af-hash-as-hash",
+          "relationship": "r-real-af-hash-as-hash",
+          "source": "c-02-af-hash",
+          "target": "c-02-as-hash"
         },
         {
           "id": "c-02-r-real-af-public-as-public",
@@ -2230,31 +2293,11 @@
               "y": 195
             },
             {
-              "x": 440,
+              "x": 820,
               "y": 195
             },
             {
-              "x": 440,
-              "y": 328
-            }
-          ]
-        },
-        {
-          "id": "c-02-r-serv-as-authorize-ac-sharing",
-          "relationship": "r-serv-as-authorize-ac-sharing",
-          "source": "c-02-as-authorize",
-          "target": "c-02-ac-sharing",
-          "bendpoints": [
-            {
-              "x": 315,
-              "y": 210
-            },
-            {
-              "x": 470,
-              "y": 210
-            },
-            {
-              "x": 470,
+              "x": 820,
               "y": 328
             }
           ]
@@ -2266,15 +2309,35 @@
           "target": "c-02-ac-cert",
           "bendpoints": [
             {
-              "x": 335,
+              "x": 635,
+              "y": 210
+            },
+            {
+              "x": 340,
+              "y": 210
+            },
+            {
+              "x": 340,
+              "y": 328
+            }
+          ]
+        },
+        {
+          "id": "c-02-r-serv-as-authorize-ac-sharing",
+          "relationship": "r-serv-as-authorize-ac-sharing",
+          "source": "c-02-as-authorize",
+          "target": "c-02-ac-sharing",
+          "bendpoints": [
+            {
+              "x": 695,
               "y": 225
             },
             {
-              "x": 830,
+              "x": 850,
               "y": 225
             },
             {
-              "x": 830,
+              "x": 850,
               "y": 328
             }
           ]
@@ -2286,15 +2349,15 @@
           "target": "c-02-ac-trace",
           "bendpoints": [
             {
-              "x": 355,
+              "x": 725,
               "y": 240
             },
             {
-              "x": 1360,
+              "x": 1190,
               "y": 240
             },
             {
-              "x": 1360,
+              "x": 1190,
               "y": 328
             }
           ]
@@ -2306,15 +2369,15 @@
           "target": "c-02-ac-authz",
           "bendpoints": [
             {
-              "x": 615,
+              "x": 995,
               "y": 255
             },
             {
-              "x": 340,
+              "x": 720,
               "y": 255
             },
             {
-              "x": 340,
+              "x": 720,
               "y": 328
             }
           ]
@@ -2326,15 +2389,15 @@
           "target": "c-02-ac-sharing",
           "bendpoints": [
             {
-              "x": 635,
+              "x": 1015,
               "y": 270
             },
             {
-              "x": 520,
+              "x": 900,
               "y": 270
             },
             {
-              "x": 520,
+              "x": 900,
               "y": 328
             }
           ]
@@ -2346,15 +2409,15 @@
           "target": "c-02-ac-trace",
           "bendpoints": [
             {
-              "x": 715,
+              "x": 1095,
               "y": 285
             },
             {
-              "x": 1380,
+              "x": 1220,
               "y": 285
             },
             {
-              "x": 1380,
+              "x": 1220,
               "y": 328
             }
           ]
@@ -2366,15 +2429,15 @@
           "target": "c-02-ac-trace",
           "bendpoints": [
             {
-              "x": 1255,
+              "x": 1915,
               "y": 300
             },
             {
-              "x": 1460,
+              "x": 1620,
               "y": 300
             },
             {
-              "x": 1460,
+              "x": 1620,
               "y": 328
             }
           ]
