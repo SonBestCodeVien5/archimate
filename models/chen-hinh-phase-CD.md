@@ -1,15 +1,15 @@
-# Chèn hình Phase C và D vào báo cáo
+# Đối chiếu hình Phase C và D với báo cáo
 
-Áp dụng cho tab “bản chính thức”. Mỗi hình thay một ô “[Chèn hình …]”. Đoạn văn quanh các ô này đã có sẵn trong báo cáo. Câu “Cách đọc” dưới đây là phần bổ sung, đặt ngay sau chú thích hình nếu nhóm muốn.
+Tab “bản chính thức” đã có Hình 5–10. Khi sửa sơ đồ, thay ảnh trong ô ngay trên chú thích tương ứng và đối chiếu phần giải thích ở cùng mục.
 
-| Hình | Mã | Ảnh trong `models/archimate/` | Ô cần thay | Mục |
+| Hình | Mã | Ảnh trong `models/archimate/` | Chú thích | Mục |
 |---|---|---|---|---|
-| 5 | C-01 | `C-01 Logical Data View.png` | [Chèn hình C-01] | 4.1 |
-| 6 | C-02 | `C-02 Application Cooperation.png` | [Chèn hình C-02] | 5.1 |
-| 7 | C-03 | `C-03 Application Usage.png` | [Chèn hình C-03] | 5.2 |
-| 8 | C-04 | `C-04 Authorize, Append Event & Audit.png` | [Chèn hình C-04] | 5.3 |
-| 9 | D-01 | `D-01 Technology Infrastructure & Deployment.png` | [Chèn hình D-01] | 6.1 |
-| 10 | D-02 | `D-02 Security & Authorization Zones.png` | [Chèn hình D-02] | 6.2 |
+| 5 | C-01 | `C-01 Logical Data View.png` | (C-01) | 4.1 |
+| 6 | C-02 | `C-02 Application Cooperation.png` | (C-02) | 5.1 |
+| 7 | C-03 | `C-03 Application Usage.png` | (C-03) | 5.2 |
+| 8 | C-04 | `C-04 Authorize, Append Event & Audit.png` | (C-04) | 5.3 |
+| 9 | D-01 | `D-01 Technology Infrastructure & Deployment.png` | (D-01) | 6.1 |
+| 10 | D-02 | `D-02 Security & Authorization Zones.png` | (D-02) | 6.2 |
 
 Khóa và cardinality chi tiết của C-01 nằm ở [ERD bổ trợ](erd/C-01-ERD.md). Có thể đưa ERD vào phụ lục cạnh Phụ lục C.2.
 
@@ -29,10 +29,8 @@ Cả sáu hình là bản rút gọn: mỗi hình chỉ giữ các phần tử m
 
 **Hình 10 (D-02).** Số trên đường nối là thứ tự xử lý một yêu cầu, từ bước 1 (gửi token) đến bước 4 (chỉ chuyển tiếp khi ALLOW). Authorization tra SharingGrant và gửi cả ALLOW lẫn DENY sang Audit. Bốn vùng là phân vùng logic, kiểm soát thực tế nằm ở API, service và database. QR / Public Portal chỉ đọc PublicTraceProfile.
 
-## Giả định cần nhóm xác nhận
+## Phạm vi và giả định
 
-- C-02: bản rút gọn không vẽ Organization & Identity, Certificate và IoT Ingestion (cẩm nang D6 liệt kê đủ 9 component). Identity có ở D-02.
-- C-02, D-02: tên component theo Tab 1 §5.1. A-01 đang dùng tên khác, ví dụ “Authorization & Policy Decision”.
-- C-01 ERD: ký hiệu FK của `owner_org_id`, `grantor_org_id`, `grantee_org_id`, `created_by_org_id`, `issuer_org_id`.
-- D-01: runtime thực tế của prototype, đang ghi là Container Runtime.
-- D-01: event store đặt cùng PostgreSQL hay tách kho riêng.
+- A-01, C-02 và D-02 dùng chung tên Authorization & Policy Service. C-02 tập trung vào sáu thành phần. D-02 bổ sung Organization & Identity Service. Dữ liệu IoT và chứng chỉ được mô tả trong Phụ lục C.2.
+- D-01 minh họa phương án triển khai đích với container và bảng sự kiện chỉ ghi thêm trong PostgreSQL. Prototype tại mục 9.1 chạy mô phỏng trong trình duyệt.
+- [CẦN XÁC NHẬN] Các khóa ngoại suy ra từ quan hệ nghiệp vụ, kiểu dữ liệu và ràng buộc phiên bản của PublicTraceProfile được ghi ở cuối [ERD bổ trợ](erd/C-01-ERD.md).

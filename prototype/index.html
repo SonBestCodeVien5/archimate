@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traceability Hub – Variant C</title>
+<style>
+:root{--navy:#17365d;--blue:#2463a6;--bg:#f4f7fb;--line:#d9e2ef;--text:#182230;--muted:#667085;--green:#16845b;--red:#b42318;--amber:#b54708}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}
+header p{margin:4px 0 0;color:#dce8f7}
+main{max-width:1180px;margin:20px auto;padding:0 16px}
+.bar,.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:14px}
+.bar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;min-width:180px}
+.field label{font-size:12px;color:var(--muted);font-weight:bold}
+select,input{border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;background:#fff}
+button{border:0;border-radius:8px;padding:9px 13px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button.alt{background:#eaf1f9;color:var(--navy)}
+button.danger{background:#fff0ef;color:var(--red);border:1px solid #f1c4c0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:#e8eef6;color:#344054}
+.tabs button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.span-12{grid-column:span 12}
+.span-8{grid-column:span 8}
+.span-6{grid-column:span 6}
+.span-4{grid-column:span 4}
+.card h2{color:var(--navy);font-size:17px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.stat{font-size:25px;font-weight:bold;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f2f6fb}
+.pill{display:inline-block;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:bold;background:#edf2f7}
+.ok{background:#e7f6ee;color:var(--green)}
+.no{background:#feeceb;color:var(--red)}
+.warn{background:#fff4e5;color:var(--amber)}
+.notice{background:#eef5ff;border:1px solid #d3e4fb;padding:10px;border-radius:8px;margin:10px 0}
+.result{padding:12px;border:1px solid var(--line);border-radius:8px;margin-top:10px;background:#f8fafc}
+.allow{background:#effaf3;border-color:#9bd5b7}
+.deny{background:#fff4f2;border-color:#f0b4ae}
+.hidden{display:none}
+pre{white-space:pre-wrap;background:#f5f7fa;padding:10px;border-radius:8px;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{max-width:1180px;margin:18px auto 30px;padding:0 16px;color:var(--muted);font-size:12px}
+@media(max-width:780px){.span-8,.span-6,.span-4{grid-column:span 12}
+}
+
+
+.card,.field,.grid>*{min-width:0}
+.card{overflow:auto}
+td,th{overflow-wrap:anywhere}
+
+select,input{max-width:100%}
+.bar,.tabs,header{flex-wrap:wrap}
+button{white-space:normal}
+
+[hidden]{display:none!important}
+.result{overflow-wrap:anywhere}
+
+@media(max-width:780px){.bar .field,.field input,.field select{width:100%}
+}
+
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Traceability Hub – Mô phỏng biến thể C</h1>
+<p>Truy xuất nông sản đa doanh nghiệp · Phân quyền theo tổ chức, lô hàng và hành động</p>
+</div>
+<span class="pill warn">Mô phỏng trên trình duyệt</span>
+</header>
+<main>
+<div class="bar">
+<div class="field">
+<label>Tổ chức đang đăng nhập (mô phỏng)</label>
+<select id="org">
+<option value="FARM-A">Farm A – Farm Data Owner</option>
+<option value="PROCESSOR-B">Processor B – Processor Operator</option>
+<option value="LOGISTICS-C">Logistics C – Operator</option>
+<option value="INSPECTOR-D">Inspector D</option>
+<option value="RETAIL-E">Retail E</option>
+<option value="PLATFORM">Platform Admin</option>
+<option value="CONSUMER">Consumer – Public Traceability User</option>
+</select>
+</div>
+<div class="field">
+<label>Lô hàng</label>
+<input value="LOT-2026-001" readonly>
+</div>
+<button class="alt" onclick="resetDemo()">Đặt lại demo</button>
+</div>
+<div class="tabs">
+<button class="active" data-tab="overview">Tổng quan</button>
+<button data-tab="sharing">Quyền chia sẻ</button>
+<button data-tab="authorize">Kiểm tra quyền</button>
+<button data-tab="events">Sự kiện</button>
+<button data-tab="audit">Audit log</button>
+<button data-tab="qr">QR công khai</button>
+</div>
+<section id="overview" class="panel">
+<div class="grid">
+<div class="card span-4">
+<div class="muted small">Tổ chức hiện tại</div>
+<div class="stat" id="currentOrg">Farm A</div>
+<div id="currentRole" class="muted small">Farm Data Owner</div>
+</div>
+<div class="card span-4">
+<div class="muted small">Grant hiệu lực</div>
+<div class="stat" id="grantCount">3</div>
+</div>
+<div class="card span-4">
+<div class="muted small">Sự kiện hiển thị</div>
+<div class="stat" id="eventCount">1</div>
+</div>
+<div class="card span-8">
+<h2 id="lotTitle">Hồ sơ lô LOT-2026-001</h2>
+<table>
+<tr>
+<th>Sản phẩm</th>
+<td>Nông sản X (dữ liệu giả lập)</td>
+</tr>
+<tr>
+<th>Chủ quản</th>
+<td>Farm A</td>
+</tr>
+<tr>
+<th>Đối tác</th>
+<td>Processor B, Logistics C, Inspector D, Retail E</td>
+</tr>
+<tr>
+<th>Trạng thái</th>
+<td>
+<span class="pill ok">Đang theo dõi</span>
+</td>
+</tr>
+</table>
+</div>
+<div class="card span-4">
+<h2>Nguyên tắc demo</h2>
+<ul>
+<li>Mặc định từ chối.</li>
+<li>Xét lô, hành động, mục đích và hạn.</li>
+<li>Đối tác chỉ ghi công đoạn của mình.</li>
+<li>Giữ nguyên sự kiện đã xác nhận.</li>
+<li>QR chỉ đọc PublicTraceProfile.</li>
+</ul>
+</div>
+<div class="card span-12">
+<h2>Chạy thử B-02 và B-03</h2>
+<p>GR-001 đã cấp cho Processor B quyền đọc nguồn gốc và ghi chế biến. Chọn từng bước để thử trên lô hiện tại.</p>
+<div class="actions">
+<button onclick="readOrigin()">1 · Đọc nguồn gốc</button>
+<button onclick="processLot()">2 · Ghi chế biến</button>
+<button onclick="reviewLot()">3 · Retail E duyệt hồ sơ</button>
+<button onclick="publicView()">4 · Xem QR</button>
+<button class="alt" onclick="runDenied()">B-03 · Thử sửa thu hoạch</button>
+</div>
+<ol>
+<li>Farm A có thể thu hồi GR-001 rồi thử lại bước 1.</li>
+<li>Chỉ Farm A được đính chính bằng sự kiện mới. Công bố lại sau khi hồ sơ thay đổi.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="sharing" class="panel hidden">
+<div class="grid">
+<div class="card span-8">
+<h2>Quyền chia sẻ</h2>
+<div class="notice small">Chỉ Farm A có quyền cấp/thu hồi grant trong kịch bản mẫu. Đây là quy tắc demo, không phải xác thực thật.</div>
+<table id="grantTable">
+</table>
+</div>
+<div class="card span-4">
+<h2>Tạo grant</h2>
+<div class="field">
+<label>Bên nhận</label>
+<select id="grantee">
+<option value="PROCESSOR-B">Processor B</option>
+<option value="LOGISTICS-C">Logistics C</option>
+<option value="INSPECTOR-D">Inspector D</option>
+<option value="RETAIL-E">Retail E</option>
+</select>
+</div>
+<div class="field">
+<label>Phạm vi</label>
+<select id="scope">
+<option>ORIGIN</option>
+<option>PROCESSING</option>
+<option>SHIPPING</option>
+<option>INSPECTION</option>
+<option>BATCH_SUMMARY</option>
+</select>
+</div>
+<div class="field">
+<label>Hành động</label>
+<select id="action">
+<option>READ_ORIGIN</option>
+<option>CREATE_PROCESSING_EVENT</option>
+<option>CREATE_SHIPMENT_EVENT</option>
+<option>CREATE_INSPECTION_EVENT</option>
+<option>CREATE_RECEIPT_EVENT</option>
+</select>
+</div>
+<div class="field">
+<label>Mục đích</label>
+<input id="purpose" value="Thực hiện công đoạn được phân công">
+</div>
+<div class="field">
+<label>Hiệu lực</label>
+<select id="expiry">
+<option value="active">Đang hiệu lực</option>
+<option value="expired">Đã hết hạn</option>
+</select>
+</div>
+<div class="actions">
+<button onclick="createGrant()">Cấp quyền</button>
+</div>
+<div id="grantMsg" class="small muted">
+</div>
+</div>
+</div>
+</section>
+<section id="authorize" class="panel hidden">
+<div class="grid">
+<div class="card span-6">
+<h2>Kiểm tra quyết định truy cập</h2>
+<div class="field">
+<label>Hành động</label>
+<select id="requestedAction">
+<option>READ_ORIGIN</option>
+<option>UPDATE_HARVEST</option>
+<option>CREATE_PROCESSING_EVENT</option>
+<option>CREATE_SHIPMENT_EVENT</option>
+<option>CREATE_INSPECTION_EVENT</option>
+<option>CREATE_RECEIPT_EVENT</option>
+<option>READ_PUBLIC_PROFILE</option>
+<option>READ_AUDIT_LOG</option>
+</select>
+</div>
+<div class="field">
+<label>Tài nguyên</label>
+<select id="resource">
+<option>LOT-2026-001</option>
+<option>HARVEST-EVENT-001</option>
+<option>PUBLIC-PROFILE</option>
+<option>AuditRecord</option>
+<option>LOT-2026-002</option>
+</select>
+</div>
+<div class="field">
+<label>Mục đích</label>
+<input id="requestPurpose" value="Thực hiện công đoạn được phân công">
+</div>
+<div class="actions">
+<button onclick="authorize()">Đánh giá policy</button>
+<button class="alt" onclick="runDenied()">Thử Processor sửa Harvest</button>
+</div>
+<div id="authResult">
+</div>
+</div>
+<div class="card span-6">
+<h2>Policy logic rút gọn</h2>
+<pre>ALLOW nếu:
+1. Phiên và Membership giả định hợp lệ
+2. Role cho phép action
+3. Resource thuộc owner HOẶC có grant active
+4. Grant bao phủ resource và action
+5. Purpose, expiry và trạng thái hợp lệ
+Mọi trường hợp khác: DENY</pre>
+<p class="small muted">Chỉ mô phỏng logic; chưa có policy engine thực.</p>
+</div>
+</div>
+</section>
+<section id="events" class="panel hidden">
+<div class="grid">
+<div class="card span-8">
+<h2>Lịch sử lô</h2>
+<p id="handoff" class="notice"></p>
+<button id="review" onclick="publish()">Duyệt và công bố QR</button>
+<div id="reviewMsg" role="status">
+</div>
+<table id="eventTable">
+</table>
+</div>
+<div class="card span-4">
+<h2>Ghi sự kiện</h2>
+<div class="field">
+<label>Loại sự kiện</label>
+<select id="newType">
+<option>PROCESSING_COMPLETED</option>
+<option>SHIPMENT_DISPATCHED</option>
+<option>INSPECTION_PASSED</option>
+<option>RETAIL_RECEIVED</option>
+</select>
+</div>
+<div class="field">
+<label>Mô tả</label>
+<input id="newNote" value="Sự kiện demo do tổ chức hiện tại ghi nhận">
+</div>
+<button onclick="appendEvent()">Thêm sự kiện</button>
+<div id="eventMsg" role="status" class="small muted">
+</div>
+<div id="correctPanel"><hr>
+<h3>Đính chính thu hoạch</h3>
+<div class="field"><label for="quantity">Khối lượng đúng (kg)</label><input id="quantity" type="number" min="1" value="95"></div>
+<div class="field">
+<label>Lý do</label>
+<input id="correctionReason" value="Nhập nhầm số lượng khi ghi nhận">
+</div>
+<button class="alt" onclick="correctEvent()">Đính chính sự kiện gốc</button></div>
+</div>
+</div>
+</section>
+<section id="audit" class="panel hidden">
+<div class="card">
+<h2>Audit log</h2>
+<table id="auditTable">
+</table>
+<p class="small muted">Audit log chỉ lưu trong bộ nhớ trình duyệt; bản triển khai thật cần lưu tập trung và hạn chế sửa/xóa.</p>
+</div>
+</section>
+<section id="qr" class="panel hidden">
+<div class="grid">
+<div class="card span-6">
+<h2>PublicTraceProfile</h2>
+<p class="small muted">Chỉ hiển thị trường được duyệt, không lộ grant/audit/hồ sơ nội bộ.</p>
+<table id="profile" hidden>
+<tr>
+<th>Mã lô</th>
+<td>LOT-2026-001</td>
+</tr>
+<tr>
+<th>Sản phẩm</th>
+<td>Nông sản X</td>
+</tr>
+<tr>
+<th>Chủ lô</th>
+<td>Farm A</td>
+</tr>
+<tr>
+<th>Trạng thái</th>
+<td>
+<span class="pill ok">Đã công bố</span>
+</td>
+</tr>
+<tr>
+<th>Công đoạn</th>
+<td id="publicEvents">HARVEST_RECORDED</td>
+</tr>
+</table>
+</div>
+<div class="card span-6">
+<h2>Kiểm tra quyền QR</h2>
+<p>Consumer chỉ được READ_PUBLIC_PROFILE. Yêu cầu đọc SharingGrant hoặc AuditRecord phải bị từ chối.</p>
+<button onclick="qrCheck()">Đọc hồ sơ</button> <button class="alt" onclick="tryAudit()">Thử đọc audit</button>
+<div id="qrResult" class="result">
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>IT4350 · Chủ đề XII · Biến thể C. Dữ liệu và tổ chức là giả lập; không có backend, database, xác thực thật, chữ ký số hoặc hash-chain thật.</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const lot = 'LOT-2026-001', harvest = 'HARVEST-EVENT-001';
+const purpose = $('purpose').defaultValue;
+const roles = {
+  'FARM-A':'Farm Data Owner', 'PROCESSOR-B':'Processor Operator',
+  'LOGISTICS-C':'Logistics Operator', 'INSPECTOR-D':'Inspector',
+  'RETAIL-E':'Retail Receiver', PLATFORM:'Platform Administrator',
+  CONSUMER:'Public Traceability User'
+};
+// Mỗi đối tác chỉ được tạo loại sự kiện thuộc công đoạn của mình.
+const stages = {
+  'PROCESSOR-B':['PROCESSING_COMPLETED','CREATE_PROCESSING_EVENT','PROCESSING','Chế biến'],
+  'LOGISTICS-C':['SHIPMENT_DISPATCHED','CREATE_SHIPMENT_EVENT','SHIPPING','Vận chuyển'],
+  'INSPECTOR-D':['INSPECTION_PASSED','CREATE_INSPECTION_EVENT','INSPECTION','Kiểm định'],
+  'RETAIL-E':['RETAIL_RECEIVED','CREATE_RECEIPT_EVENT','BATCH_SUMMARY','Tiếp nhận']
+};
+let grants, timeline, audit, profile;
+const actor = () => $('org').value;
+const active = g => g.status === 'ACTIVE';
+function resetDemo(){
+  document.querySelectorAll('select').forEach(el => el.selectedIndex=0);
+  document.querySelectorAll('input').forEach(el => el.value=el.defaultValue);
+  grants = Object.entries(stages).map(([to,[,action,scope]],i) => ({
+    id:'GR-00'+(i+1), to, purpose, resource:lot, scope:['ORIGIN',scope],
+    actions:['READ_ORIGIN',action], status:to==='RETAIL-E'?'EXPIRED':'ACTIVE'
+  }));
+  timeline = [{id:harvest,type:'HARVEST_RECORDED',org:'FARM-A',quantityKg:100,note:'Thu hoạch tại Farm A · 100 kg'}];
+  audit=[];
+  profile=null;
+  switchTo('FARM-A','overview');
+}
+function log(action,res,ok,reason){
+  audit.unshift({time:new Date().toLocaleTimeString('vi-VN'),org:actor(),action,res,
+    decision:ok?'ALLOW':'DENY',reason});
+  render();
+  return ok;
+}
+function decide(action,res,p){
+  const org=actor();
+  if(action==='READ_PUBLIC_PROFILE'){
+    if(res!=='PUBLIC-PROFILE') return 'RESOURCE_MISMATCH';
+    return profile ? null : 'PROFILE_NOT_PUBLISHED';
+  }
+  if(action==='READ_AUDIT_LOG') return org==='PLATFORM'&&res==='AuditRecord'?null:'AUDIT_PRIVATE';
+  if(org==='CONSUMER'||org==='PLATFORM') return 'NO_BUSINESS_ACCESS';
+  if(action==='UPDATE_HARVEST') return org==='FARM-A'?'USE_CORRECTION_EVENT':'ACTION_OUT_OF_SCOPE';
+  if(res!==lot) return 'RESOURCE_MISMATCH';
+  if(org==='FARM-A' && action==='READ_ORIGIN') return null;
+  const stage=stages[org];
+  if(!stage || !['READ_ORIGIN',stage[1]].includes(action)) return 'ROLE_ACTION_NOT_ALLOWED';
+  const scope=action==='READ_ORIGIN'?'ORIGIN':stage[2];
+  const matches=grants.filter(g=>g.to===org && g.resource===res &&
+    g.actions.includes(action) && g.scope.includes(scope));
+  if(!matches.some(active)) return 'NO_ACTIVE_GRANT';
+  return matches.some(g=>active(g)&&g.purpose===p.trim()) ? null : 'PURPOSE_MISMATCH';
+}
+function result(id,reason,detail){
+  $(id).className='result '+(reason?'deny':'allow');
+  $(id).textContent=reason?'403 · DENY · '+reason:'ALLOW · '+detail;
+}
+function authorize(){
+  const action=$('requestedAction').value, res=$('resource').value;
+  const reason=decide(action,res,$('requestPurpose').value);
+  const detail=action==='READ_ORIGIN'?'Nông sản X · Farm A':action;
+  result('authResult',reason,detail);
+  log(action,res,!reason,reason||'POLICY_MATCH');
+}
+function createGrant(){
+  const to=$('grantee').value, action=$('action').value, scope=$('scope').value;
+  const p=$('purpose').value.trim(), [,allowed,required]=stages[to];
+  let reason;
+  if(actor()!=='FARM-A') reason='NOT_GRANTOR';
+  else if(!p) reason='PURPOSE_REQUIRED';
+  else if(action==='READ_ORIGIN'?scope!=='ORIGIN':action!==allowed||scope!==required)
+    reason='ROLE_OR_SCOPE_MISMATCH';
+  if(reason){
+    result('grantMsg',reason);
+    return log('CREATE_GRANT',lot,false,reason);
+  }
+  const id='GR-'+String(grants.length+1).padStart(3,'0');
+  grants.push({id,to,resource:lot,purpose:p,scope:[scope],actions:[action],
+    status:$('expiry').value==='active'?'ACTIVE':'EXPIRED'});
+  result('grantMsg',null,'Đã tạo '+id);
+  log('CREATE_GRANT',id,true,'GRANT_CREATED');
+}
+function revokeGrant(g){
+  if(actor()!=='FARM-A'||!active(g)) return log('REVOKE_GRANT',g.id,false,'NOT_ALLOWED');
+  g.status='REVOKED';
+  result('grantMsg',null,'Đã thu hồi '+g.id);
+  log('REVOKE_GRANT',g.id,true,'REVOKED_BY_OWNER');
+}
+function appendEvent(){
+  const type=$('newType').value;
+  const [,action]=Object.values(stages).find(s=>s[0]===type);
+  const reason=decide(action,lot,purpose);
+  if(reason){
+    result('eventMsg',reason);
+    return log(action,lot,false,reason);
+  }
+  const id='EVT-'+String(timeline.length+1).padStart(3,'0');
+  timeline.push({id,type,org:actor(),note:$('newNote').value});
+  profile=null;
+  result('eventMsg',null,'Đã ghi '+id);
+  log(action,id,true,'EVENT_APPENDED');
+}
+function correctEvent(){
+  const reason=$('correctionReason').value.trim();
+  const quantityKg=$('quantity').valueAsNumber;
+  if(actor()!=='FARM-A'||!reason||!(quantityKg>0)){
+    const error=actor()!=='FARM-A'?'NOT_EVENT_OWNER':!reason?'REASON_REQUIRED':'INVALID_QUANTITY';
+    result('eventMsg',error);
+    return log('CREATE_CORRECTION',harvest,false,error);
+  }
+  const id='CORR-'+String(timeline.length+1).padStart(3,'0');
+  timeline.push({id,type:'CORRECTION_EVENT',org:actor(),reference_event_id:harvest,reason,
+    quantityKg,note:harvest+' · '+quantityKg+' kg · '+reason});
+  profile=null;
+  result('eventMsg',null,'Đã đính chính bằng '+id+'. Giữ nguyên bản gốc.');
+  log('CREATE_CORRECTION',id,true,'ORIGINAL_EVENT_PRESERVED');
+}
+// Retail E duyệt hồ sơ đã bàn giao theo B-02. Quyền đọc hồ sơ nguồn là quyền riêng.
+function publish(){
+  const reason=actor()!=='RETAIL-E'?'NOT_REVIEWER':
+    !timeline.some(e=>e.type==='PROCESSING_COMPLETED')?'MISSING_PROCESSING_EVENT':null;
+  if(!reason){
+    const names=['Thu hoạch'];
+    for(const [type,,,label] of Object.values(stages)){
+      if(timeline.some(e=>e.type===type)) names.push(label);
+    }
+    profile=names.join(' → ');
+  }
+  result('reviewMsg',reason,'Đã duyệt hồ sơ công khai. Chọn Consumer để xem QR.');
+  log('PUBLISH_PROFILE',lot,!reason,reason||'APPROVED');
+}
+function qrCheck(){
+  const reason=decide('READ_PUBLIC_PROFILE','PUBLIC-PROFILE','Public');
+  result('qrResult',reason,'Chỉ trả trường đã duyệt');
+  log('READ_PUBLIC_PROFILE','PUBLIC-PROFILE',!reason,reason||'PUBLIC_FIELDS_ONLY');
+}
+function tryAudit(){
+  const reason=decide('READ_AUDIT_LOG','AuditRecord','Public');
+  result('qrResult',reason,'Xem nhật ký trong thẻ Audit log');
+  log('READ_AUDIT_LOG','AuditRecord',!reason,reason||'PLATFORM_ADMIN');
+}
+function table(id,headers,rows){
+  const el=$(id);
+  el.replaceChildren();
+  for(const [i,values] of [headers,...rows].entries()){
+    const row=el.insertRow();
+    for(const value of values){
+      const cell=document.createElement(i?'td':'th');
+      cell.append(value);
+      row.append(cell);
+    }
+  }
+}
+function render(){
+  const org=actor(), owner=org==='FARM-A', admin=org==='PLATFORM';
+  $('handoff').hidden=org!=='RETAIL-E';
+  const visible=grants.filter(g=>owner||g.to===org);
+  $('eventTable').parentElement.querySelector('h2').textContent=owner?'Lịch sử lô':'Sự kiện do tổ chức ghi';
+  const records=timeline.filter(e=>owner||e.org===org);
+  $('lotTitle').parentElement.hidden=!owner;
+  $('grantCount').textContent=visible.filter(active).length;
+  $('eventCount').textContent=records.length;
+  table('grantTable',['ID','Bên nhận','Phạm vi / quyền','Mục đích','Trạng thái',''],visible.map(g=>{
+    const button=document.createElement('button');
+    button.textContent='Thu hồi';
+    button.className='danger';
+    button.onclick=()=>revokeGrant(g);
+    return [g.id,g.to,g.scope.join(', ')+' · '+g.actions.join(', '),g.purpose,g.status,
+      owner&&active(g)?button:'—'];
+  }));
+  table('eventTable',['ID','Loại','Tổ chức','Mô tả'],records.map(e=>[e.id,e.type,e.org,e.note]));
+  const logs=audit.filter(a=>org!=='CONSUMER'&&(admin||a.org===org));
+  table('auditTable',['Giờ','Tổ chức','Hành động','Tài nguyên','Kết quả','Lý do'],
+    logs.map(a=>[a.time,a.org,a.action,a.res,a.decision,a.reason]));
+  $('profile').hidden=!profile;
+  $('publicEvents').textContent=profile||'';
+}
+const tabs=[...document.querySelectorAll('.tabs button')];
+function showTab(name){
+  if(actor()==='CONSUMER') name='qr';
+  tabs.forEach(b=>{
+    b.hidden=actor()==='CONSUMER'&&b.dataset.tab!=='qr';
+    b.classList.toggle('active',b.dataset.tab===name);
+    $(b.dataset.tab).classList.toggle('hidden',b.dataset.tab!==name);
+  });
+}
+function switchTo(org,tab){
+  $('org').value=org;
+  $('currentOrg').textContent=$('org').selectedOptions[0].text.split(' – ')[0];
+  $('currentRole').textContent=roles[org];
+  $('requestPurpose').value=purpose;
+  $('requestedAction').selectedIndex=0;
+  $('resource').selectedIndex=0;
+  $('newNote').value=$('newNote').defaultValue;
+  $('quantity').value=$('quantity').defaultValue;
+  $('correctionReason').value=$('correctionReason').defaultValue;
+  $('correctPanel').hidden=org!=='FARM-A';
+  $('review').hidden=org!=='RETAIL-E';
+  $('handoff').textContent=timeline.some(e=>e.type==='PROCESSING_COMPLETED')?
+    'Đã nhận hồ sơ chế biến. Quyền duyệt công bố độc lập với quyền đọc nguồn gốc.':
+    'Chưa có sự kiện chế biến. Yêu cầu Processor B bổ sung.';
+  $('sharing').querySelector('.span-4').hidden=org!=='FARM-A';
+  for(const id of ['grantMsg','authResult','eventMsg','qrResult','reviewMsg']){
+    $(id).textContent='';
+    $(id).className='small muted';
+  }
+  if(stages[org]) $('newType').value=stages[org][0];
+  showTab(tab);
+  render();
+}
+function readOrigin(){
+  switchTo('PROCESSOR-B','authorize');
+  $('requestedAction').value='READ_ORIGIN';
+  $('resource').value=lot;
+  $('requestPurpose').value=purpose;
+  authorize();
+}
+function runDenied(){
+  switchTo('PROCESSOR-B','authorize');
+  $('requestedAction').value='UPDATE_HARVEST';
+  $('resource').value=harvest;
+  $('requestPurpose').value=purpose;
+  authorize();
+}
+function processLot(){switchTo('PROCESSOR-B','events');appendEvent()}
+function reviewLot(){switchTo('RETAIL-E','events');publish()}
+function publicView(){switchTo('CONSUMER','qr');qrCheck()}
+tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('org').onchange=()=>switchTo(actor(),actor()==='CONSUMER'?'qr':'overview');
+resetDemo();
+</script>
+</body>
+</html>
