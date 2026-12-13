@@ -5,7 +5,7 @@ Kho GitHub dùng chung của nhóm ba thành viên thực hiện chủ đề XII
 ## Tệp dự án
 
 - [Prototype ngoại tuyến và hướng dẫn demo](prototype/README.md) kèm [nhật ký kiểm thử](prototype/results.txt).
-- [Slide nội bộ](docs/slides.html) và [kịch bản trình bày 10 phút, hỏi đáp 5 phút](docs/trinh-bay.md). Mở slides.html trong bản checkout để dùng ảnh và demo ngoại tuyến.
+- [Slide Canva HUST của Nhóm 08](https://www.canva.com/d/iLSLE5-f69LId1a) gồm 10 trang trình bày và 1 trang hỏi đáp. Xem [kịch bản bảo vệ](docs/trinh-bay.md) để tập trình chiếu và demo.
 
 - [Mô hình tổng A–E](models/archimate/variant-c-updated.archimate) gồm 9 view. Các tệp nguồn theo pha là `phase-abe.json`, `phase-c.json` và `phase-d.json`.
 - [B-02 và B-03](models/bpmn/) gồm nguồn BPMN và ảnh PNG. [ERD bổ trợ C-01](models/erd/C-01-ERD.md) mô tả khóa và bội số quan hệ.
