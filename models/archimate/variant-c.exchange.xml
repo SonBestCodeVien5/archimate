@@ -221,34 +221,34 @@ Sẵn sàng vận hành và minh họa</name>
       <view identifier="E-01" xsi:type="Diagram">
         <name>E-01 — Lộ trình chuyển đổi Baseline → Target</name>
         <documentation>Nguồn: docs.txt, Tab 1 mục 8.1–8.3 và Phụ lục A, Tab 2 mục D11 và K11. Hệ thống chuyển từ quản lý rời rạc sang truy xuất đa doanh nghiệp qua các trạng thái nào, và từng gói công việc bàn giao gì? Các trạng thái là Plateaus, các chênh lệch G-01–G-06 là Gaps và được ghép với gói xử lý cùng đầu ra. Nhãn M1–M4 biểu thị mốc hoàn thành dự kiến trong báo cáo. Mã WP theo bảng Gap / Work Package / Deliverable mục 8.2. [CẦN XÁC NHẬN] Nhóm cần thống nhất cách đánh số WP giữa mục 8.2 và 8.6. Baseline là giả định thiết kế [CẦN XÁC NHẬN].</documentation>
-        <node identifier="e01-plateau-baseline" elementRef="plateau-baseline" x="21" y="64" w="142" h="69" xsi:type="Element" />
-        <node identifier="e01-plateau-transition-1" elementRef="plateau-transition-1" x="185" y="64" w="142" h="69" xsi:type="Element" />
-        <node identifier="e01-M1" elementRef="M1" x="185" y="153" w="142" h="58" xsi:type="Element" />
-        <node identifier="e01-plateau-transition-2" elementRef="plateau-transition-2" x="349" y="64" w="142" h="69" xsi:type="Element" />
-        <node identifier="e01-M2" elementRef="M2" x="349" y="153" w="142" h="58" xsi:type="Element" />
-        <node identifier="e01-plateau-trace-integrity" elementRef="plateau-trace-integrity" x="513" y="64" w="142" h="69" xsi:type="Element" />
-        <node identifier="e01-M3" elementRef="M3" x="513" y="153" w="142" h="58" xsi:type="Element" />
-        <node identifier="e01-plateau-target" elementRef="plateau-target" x="677" y="64" w="142" h="69" xsi:type="Element" />
-        <node identifier="e01-M4" elementRef="M4" x="677" y="153" w="142" h="58" xsi:type="Element" />
-        <node identifier="e01-G-01" elementRef="G-01" x="21" y="411" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-WP-01" elementRef="WP-01" x="21" y="333" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-deliverable-01" elementRef="deliverable-01" x="21" y="255" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-G-02" elementRef="G-02" x="575" y="411" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-WP-02" elementRef="WP-02" x="298" y="333" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-deliverable-02" elementRef="deliverable-02" x="298" y="255" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-G-03" elementRef="G-03" x="21" y="644" w="116" h="58" xsi:type="Element" />
-        <node identifier="e01-WP-03" elementRef="WP-03" x="575" y="333" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-deliverable-03" elementRef="deliverable-03" x="575" y="255" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-G-04" elementRef="G-04" x="149" y="644" w="116" h="58" xsi:type="Element" />
-        <node identifier="e01-WP-04" elementRef="WP-04" x="21" y="566" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-deliverable-04" elementRef="deliverable-04" x="21" y="488" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-G-05" elementRef="G-05" x="298" y="644" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-WP-05" elementRef="WP-05" x="298" y="566" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-deliverable-05" elementRef="deliverable-05" x="298" y="488" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-G-06" elementRef="G-06" x="575" y="644" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-WP-06" elementRef="WP-06" x="575" y="566" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-deliverable-06" elementRef="deliverable-06" x="575" y="488" w="244" h="58" xsi:type="Element" />
-        <node identifier="e01-G-07" elementRef="G-07" x="298" y="411" w="244" h="58" xsi:type="Element" />
+        <node identifier="e01-plateau-baseline" elementRef="plateau-baseline" x="21" y="64" w="142" h="76" xsi:type="Element" />
+        <node identifier="e01-plateau-transition-1" elementRef="plateau-transition-1" x="185" y="64" w="142" h="76" xsi:type="Element" />
+        <node identifier="e01-M1" elementRef="M1" x="185" y="156" w="142" h="82" xsi:type="Element" />
+        <node identifier="e01-plateau-transition-2" elementRef="plateau-transition-2" x="349" y="64" w="142" h="76" xsi:type="Element" />
+        <node identifier="e01-M2" elementRef="M2" x="349" y="156" w="142" h="82" xsi:type="Element" />
+        <node identifier="e01-plateau-trace-integrity" elementRef="plateau-trace-integrity" x="513" y="64" w="142" h="76" xsi:type="Element" />
+        <node identifier="e01-M3" elementRef="M3" x="513" y="156" w="142" h="82" xsi:type="Element" />
+        <node identifier="e01-plateau-target" elementRef="plateau-target" x="677" y="64" w="142" h="76" xsi:type="Element" />
+        <node identifier="e01-M4" elementRef="M4" x="677" y="156" w="142" h="82" xsi:type="Element" />
+        <node identifier="e01-G-01" elementRef="G-01" x="21" y="463" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-WP-01" elementRef="WP-01" x="21" y="373" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-deliverable-01" elementRef="deliverable-01" x="21" y="283" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-G-02" elementRef="G-02" x="575" y="463" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-WP-02" elementRef="WP-02" x="298" y="373" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-deliverable-02" elementRef="deliverable-02" x="298" y="283" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-G-03" elementRef="G-03" x="21" y="733" w="116" h="72" xsi:type="Element" />
+        <node identifier="e01-WP-03" elementRef="WP-03" x="575" y="373" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-deliverable-03" elementRef="deliverable-03" x="575" y="283" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-G-04" elementRef="G-04" x="149" y="733" w="116" h="72" xsi:type="Element" />
+        <node identifier="e01-WP-04" elementRef="WP-04" x="21" y="643" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-deliverable-04" elementRef="deliverable-04" x="21" y="553" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-G-05" elementRef="G-05" x="298" y="733" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-WP-05" elementRef="WP-05" x="298" y="643" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-deliverable-05" elementRef="deliverable-05" x="298" y="553" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-G-06" elementRef="G-06" x="575" y="733" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-WP-06" elementRef="WP-06" x="575" y="643" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-deliverable-06" elementRef="deliverable-06" x="575" y="553" w="244" h="72" xsi:type="Element" />
+        <node identifier="e01-G-07" elementRef="G-07" x="298" y="463" w="244" h="72" xsi:type="Element" />
         <connection identifier="e01-roadmap-to-transition-1" source="e01-plateau-baseline" target="e01-plateau-transition-1" relationshipRef="roadmap-to-transition-1" xsi:type="Relationship" />
         <connection identifier="e01-M1-enables-transition-1" source="e01-M1" target="e01-plateau-transition-1" relationshipRef="M1-enables-transition-1" xsi:type="Relationship" />
         <connection identifier="e01-roadmap-to-transition-2" source="e01-plateau-transition-1" target="e01-plateau-transition-2" relationshipRef="roadmap-to-transition-2" xsi:type="Relationship" />

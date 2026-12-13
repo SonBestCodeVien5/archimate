@@ -179,133 +179,129 @@
     </folder>
     <folder name="Migration" id="view-folder-migration">
       <element xsi:type="archimate:ArchimateDiagramModel" name="E-01 — Lộ trình chuyển đổi Baseline → Target" id="E-01">
-        <child xsi:type="archimate:Note" id="e01-project-heading" font="1|DejaVu Sans|11|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
-          <bounds x="21" y="217" width="798" height="29"/>
+        <child xsi:type="archimate:Note" id="e01-project-heading" font="1|DejaVu Sans|12|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
+          <bounds x="21" y="245" width="798" height="29"/>
           <content>Gói công việc theo trạng thái đích</content>
         </child>
-        <child xsi:type="archimate:Note" id="e01-roadmap-heading" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
+        <child xsi:type="archimate:Note" id="e01-roadmap-heading" font="1|DejaVu Sans|12|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
           <bounds x="21" y="32" width="798" height="28"/>
           <content>Trạng thái kiến trúc và mốc hoàn thành</content>
         </child>
         <child xsi:type="archimate:Note" id="e01-out-label" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#DBF2EF" textPosition="1" borderType="2">
-          <bounds x="21" y="720" width="244" height="26"/>
+          <bounds x="21" y="823" width="244" height="26"/>
           <content>Kết quả bàn giao (Deliverable)</content>
         </child>
         <child xsi:type="archimate:Note" id="e01-wp-label" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#F6E2E6" textPosition="1" borderType="2">
-          <bounds x="298" y="720" width="244" height="26"/>
+          <bounds x="298" y="823" width="244" height="26"/>
           <content>Gói công việc (Work Package)</content>
         </child>
         <child xsi:type="archimate:Note" id="e01-gap-label" font="1|DejaVu Sans|10|1|" textAlignment="1" fillColor="#F8ECDB" textPosition="1" borderType="2">
-          <bounds x="575" y="720" width="244" height="26"/>
+          <bounds x="575" y="823" width="244" height="26"/>
           <content>Khoảng cách (Gap)</content>
         </child>
-        <child xsi:type="archimate:Note" id="e01-title" font="1|DejaVu Sans|14|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
-          <bounds x="21" width="798" height="30"/>
-          <content>E-01 — Lộ trình chuyển đổi Baseline → Target</content>
-        </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-plateau-baseline" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-baseline">
-          <bounds x="21" y="64" width="142" height="69"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-plateau-baseline" lineColor="#446A4F" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-baseline">
+          <bounds x="21" y="64" width="142" height="76"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-transition-1" source="e01-plateau-baseline" target="e01-plateau-transition-1" archimateRelationship="roadmap-to-transition-1"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-plateau-transition-1" targetConnections="e01-roadmap-to-transition-1 e01-M1-enables-transition-1" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-transition-1">
-          <bounds x="185" y="64" width="142" height="69"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-plateau-transition-1" targetConnections="e01-roadmap-to-transition-1 e01-M1-enables-transition-1" lineColor="#446A4F" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-transition-1">
+          <bounds x="185" y="64" width="142" height="76"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-transition-2" source="e01-plateau-transition-1" target="e01-plateau-transition-2" archimateRelationship="roadmap-to-transition-2"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-M1" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M1">
-          <bounds x="185" y="153" width="142" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-M1" lineColor="#567763" fillColor="#EBF6EF" textPosition="1" archimateElement="M1">
+          <bounds x="185" y="156" width="142" height="82"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-M1-enables-transition-1" source="e01-M1" target="e01-plateau-transition-1" archimateRelationship="M1-enables-transition-1"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-plateau-transition-2" targetConnections="e01-roadmap-to-transition-2 e01-M2-enables-transition-2" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-transition-2">
-          <bounds x="349" y="64" width="142" height="69"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-plateau-transition-2" targetConnections="e01-roadmap-to-transition-2 e01-M2-enables-transition-2" lineColor="#446A4F" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-transition-2">
+          <bounds x="349" y="64" width="142" height="76"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-trace-integrity" source="e01-plateau-transition-2" target="e01-plateau-trace-integrity" archimateRelationship="roadmap-to-trace-integrity"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-M2" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M2">
-          <bounds x="349" y="153" width="142" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-M2" lineColor="#567763" fillColor="#EBF6EF" textPosition="1" archimateElement="M2">
+          <bounds x="349" y="156" width="142" height="82"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-M2-enables-transition-2" source="e01-M2" target="e01-plateau-transition-2" archimateRelationship="M2-enables-transition-2"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-plateau-trace-integrity" targetConnections="e01-roadmap-to-trace-integrity e01-M3-enables-trace-integrity" lineColor="#588163" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-trace-integrity">
-          <bounds x="513" y="64" width="142" height="69"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-plateau-trace-integrity" targetConnections="e01-roadmap-to-trace-integrity e01-M3-enables-trace-integrity" lineColor="#446A4F" fillColor="#E1F3E0" textPosition="1" archimateElement="plateau-trace-integrity">
+          <bounds x="513" y="64" width="142" height="76"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-roadmap-to-target" source="e01-plateau-trace-integrity" target="e01-plateau-target" archimateRelationship="roadmap-to-target"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-M3" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M3">
-          <bounds x="513" y="153" width="142" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-M3" lineColor="#567763" fillColor="#EBF6EF" textPosition="1" archimateElement="M3">
+          <bounds x="513" y="156" width="142" height="82"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-M3-enables-trace-integrity" source="e01-M3" target="e01-plateau-trace-integrity" archimateRelationship="M3-enables-trace-integrity"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-plateau-target" targetConnections="e01-roadmap-to-target e01-M4-enables-target" lineColor="#386748" fillColor="#CEEACF" textPosition="1" archimateElement="plateau-target">
-          <bounds x="677" y="64" width="142" height="69"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-plateau-target" targetConnections="e01-roadmap-to-target e01-M4-enables-target" lineColor="#315839" fillColor="#CEEACF" textPosition="1" archimateElement="plateau-target">
+          <bounds x="677" y="64" width="142" height="76"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-M4" lineColor="#719582" fillColor="#EBF6EF" textPosition="1" archimateElement="M4">
-          <bounds x="677" y="153" width="142" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-M4" lineColor="#567763" fillColor="#EBF6EF" textPosition="1" archimateElement="M4">
+          <bounds x="677" y="156" width="142" height="82"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-M4-enables-target" source="e01-M4" target="e01-plateau-target" archimateRelationship="M4-enables-target"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-01" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-01">
-          <bounds x="21" y="411" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-01" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-01">
+          <bounds x="21" y="463" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-01-work-package" source="e01-G-01" target="e01-WP-01" archimateRelationship="gap-01-work-package"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-WP-01" targetConnections="e01-gap-01-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-01">
-          <bounds x="21" y="333" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-WP-01" targetConnections="e01-gap-01-work-package" lineColor="#754F5E" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-01">
+          <bounds x="21" y="373" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-01-realizes-output" source="e01-WP-01" target="e01-deliverable-01" archimateRelationship="work-package-01-realizes-output"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-01" targetConnections="e01-work-package-01-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-01">
-          <bounds x="21" y="255" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-deliverable-01" targetConnections="e01-work-package-01-realizes-output" lineColor="#3C675E" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-01">
+          <bounds x="21" y="283" width="244" height="72"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-02" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-02">
-          <bounds x="575" y="411" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-02" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-02">
+          <bounds x="575" y="463" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-02-work-package" source="e01-G-02" target="e01-WP-03" archimateRelationship="gap-02-work-package"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-WP-02" targetConnections="e01-gap-07-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-02">
-          <bounds x="298" y="333" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-WP-02" targetConnections="e01-gap-07-work-package" lineColor="#754F5E" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-02">
+          <bounds x="298" y="373" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-02-realizes-output" source="e01-WP-02" target="e01-deliverable-02" archimateRelationship="work-package-02-realizes-output"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-02" targetConnections="e01-work-package-02-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-02">
-          <bounds x="298" y="255" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-deliverable-02" targetConnections="e01-work-package-02-realizes-output" lineColor="#3C675E" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-02">
+          <bounds x="298" y="283" width="244" height="72"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-03" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-03">
-          <bounds x="21" y="644" width="116" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-03" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-03">
+          <bounds x="21" y="733" width="116" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-03-work-package" source="e01-G-03" target="e01-WP-04" archimateRelationship="gap-03-work-package"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-WP-03" targetConnections="e01-gap-02-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-03">
-          <bounds x="575" y="333" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-WP-03" targetConnections="e01-gap-02-work-package" lineColor="#754F5E" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-03">
+          <bounds x="575" y="373" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-03-realizes-output" source="e01-WP-03" target="e01-deliverable-03" archimateRelationship="work-package-03-realizes-output"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-03" targetConnections="e01-work-package-03-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-03">
-          <bounds x="575" y="255" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-deliverable-03" targetConnections="e01-work-package-03-realizes-output" lineColor="#3C675E" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-03">
+          <bounds x="575" y="283" width="244" height="72"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-04" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-04">
-          <bounds x="149" y="644" width="116" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-04" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-04">
+          <bounds x="149" y="733" width="116" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-04-work-package" source="e01-G-04" target="e01-WP-04" archimateRelationship="gap-04-work-package"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-WP-04" targetConnections="e01-gap-03-work-package e01-gap-04-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-04">
-          <bounds x="21" y="566" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-WP-04" targetConnections="e01-gap-03-work-package e01-gap-04-work-package" lineColor="#754F5E" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-04">
+          <bounds x="21" y="643" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-04-realizes-output" source="e01-WP-04" target="e01-deliverable-04" archimateRelationship="work-package-04-realizes-output"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-04" targetConnections="e01-work-package-04-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-04">
-          <bounds x="21" y="488" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-deliverable-04" targetConnections="e01-work-package-04-realizes-output" lineColor="#3C675E" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-04">
+          <bounds x="21" y="553" width="244" height="72"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-05" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-05">
-          <bounds x="298" y="644" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-05" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-05">
+          <bounds x="298" y="733" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-05-work-package" source="e01-G-05" target="e01-WP-05" archimateRelationship="gap-05-work-package"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-WP-05" targetConnections="e01-gap-05-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-05">
-          <bounds x="298" y="566" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-WP-05" targetConnections="e01-gap-05-work-package" lineColor="#754F5E" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-05">
+          <bounds x="298" y="643" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-05-realizes-output" source="e01-WP-05" target="e01-deliverable-05" archimateRelationship="work-package-05-realizes-output"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-05" targetConnections="e01-work-package-05-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-05">
-          <bounds x="298" y="488" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-deliverable-05" targetConnections="e01-work-package-05-realizes-output" lineColor="#3C675E" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-05">
+          <bounds x="298" y="553" width="244" height="72"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-06" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-06">
-          <bounds x="575" y="644" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-06" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-06">
+          <bounds x="575" y="733" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-06-work-package" source="e01-G-06" target="e01-WP-06" archimateRelationship="gap-06-work-package"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-WP-06" targetConnections="e01-gap-06-work-package" lineColor="#926978" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-06">
-          <bounds x="575" y="566" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-WP-06" targetConnections="e01-gap-06-work-package" lineColor="#754F5E" fillColor="#F6E2E6" textPosition="1" archimateElement="WP-06">
+          <bounds x="575" y="643" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-work-package-06-realizes-output" source="e01-WP-06" target="e01-deliverable-06" archimateRelationship="work-package-06-realizes-output"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-deliverable-06" targetConnections="e01-work-package-06-realizes-output" lineColor="#4F8076" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-06">
-          <bounds x="575" y="488" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-deliverable-06" targetConnections="e01-work-package-06-realizes-output" lineColor="#3C675E" fillColor="#DBF2EF" textPosition="1" archimateElement="deliverable-06">
+          <bounds x="575" y="553" width="244" height="72"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="e01-G-07" lineColor="#A48352" fillColor="#F8ECDB" textPosition="1" archimateElement="G-07">
-          <bounds x="298" y="411" width="244" height="58"/>
+        <child xsi:type="archimate:DiagramObject" font="1|DejaVu Sans|11|0|" id="e01-G-07" lineColor="#795D34" fillColor="#F8ECDB" textPosition="1" archimateElement="G-07">
+          <bounds x="298" y="463" width="244" height="72"/>
           <sourceConnection xsi:type="archimate:Connection" id="e01-gap-07-work-package" source="e01-G-07" target="e01-WP-02" archimateRelationship="gap-07-work-package"/>
         </child>
         <documentation>Nguồn: docs.txt, Tab 1 mục 8.1–8.3 và Phụ lục A, Tab 2 mục D11 và K11. Hệ thống chuyển từ quản lý rời rạc sang truy xuất đa doanh nghiệp qua các trạng thái nào, và từng gói công việc bàn giao gì? Các trạng thái là Plateaus, các chênh lệch G-01–G-06 là Gaps và được ghép với gói xử lý cùng đầu ra. Nhãn M1–M4 biểu thị mốc hoàn thành dự kiến trong báo cáo. Mã WP theo bảng Gap / Work Package / Deliverable mục 8.2. [CẦN XÁC NHẬN] Nhóm cần thống nhất cách đánh số WP giữa mục 8.2 và 8.6. Baseline là giả định thiết kế [CẦN XÁC NHẬN].</documentation>
