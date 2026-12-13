@@ -1,0 +1,928 @@
+{
+  "id": "traceability-variant-c-phase-d",
+  "name": "Traceability_MultiEnterprise_VariantC",
+  "documentation": "Phase D (Technology Architecture), bản rút gọn D-01, D-02. Nguồn: docs.txt, Tab 1 §6; cẩm nang D9–D10, K9–K10.",
+  "elements": [
+    {
+      "id": "dev-partner",
+      "type": "Device",
+      "name": "Partner Browser",
+      "documentation": "Trình duyệt của tổ chức đối tác: Web UI quản lý lô, grant và sự kiện."
+    },
+    {
+      "id": "dev-consumer",
+      "type": "Device",
+      "name": "Consumer Smartphone",
+      "documentation": "Quét QR, mở QR / Public Portal qua HTTPS."
+    },
+    {
+      "id": "node-iot",
+      "type": "Node",
+      "name": "IoT Simulator / Gateway",
+      "documentation": "Sinh dữ liệu cảm biến giả lập (mock IoT, ràng buộc phạm vi dự án)."
+    },
+    {
+      "id": "art-sensor",
+      "type": "Artifact",
+      "name": "mock-sensor-producer script",
+      "documentation": "Gửi POST /v1/iot/readings với device_id, message_id, observed_at."
+    },
+    {
+      "id": "net-internet",
+      "type": "CommunicationNetwork",
+      "name": "Internet (HTTPS / TLS)"
+    },
+    {
+      "id": "node-gateway",
+      "type": "Node",
+      "name": "Edge / API Gateway Node"
+    },
+    {
+      "id": "sw-gateway",
+      "type": "SystemSoftware",
+      "name": "API Gateway / Reverse Proxy"
+    },
+    {
+      "id": "tf-edge",
+      "type": "TechnologyFunction",
+      "name": "TLS Termination, Token Check, Rate Limit & Routing",
+      "documentation": "Gắn correlation_id; trả 401 khi token không hợp lệ (Tab 1 §5.5)."
+    },
+    {
+      "id": "ti-https",
+      "type": "TechnologyInterface",
+      "name": "HTTPS :443 Endpoint"
+    },
+    {
+      "id": "ts-api",
+      "type": "TechnologyService",
+      "name": "API Routing Service"
+    },
+    {
+      "id": "node-app",
+      "type": "Node",
+      "name": "Application Runtime Node",
+      "documentation": "Thực thi các application service ở C-02."
+    },
+    {
+      "id": "sw-container",
+      "type": "SystemSoftware",
+      "name": "Container Runtime",
+      "documentation": "[CẦN XÁC NHẬN] Công nghệ runtime thực tế của prototype."
+    },
+    {
+      "id": "art-services",
+      "type": "Artifact",
+      "name": "traceability-services image",
+      "documentation": "Gói triển khai các component C-02: Identity, Authorization, Sharing, Batch & Traceability, Integrity, IoT Ingestion, Certificate, Audit, QR Portal."
+    },
+    {
+      "id": "node-db",
+      "type": "Node",
+      "name": "Database Node"
+    },
+    {
+      "id": "sw-postgres",
+      "type": "SystemSoftware",
+      "name": "PostgreSQL (RLS tùy chọn)",
+      "documentation": "Tab 1 §6.1: PostgreSQL hoặc DB quan hệ tương đương. Row-Level Security là lớp phòng vệ bổ sung."
+    },
+    {
+      "id": "art-schema",
+      "type": "Artifact",
+      "name": "relational schema (tenant, grant, batch, metadata)"
+    },
+    {
+      "id": "art-eventstore",
+      "type": "Artifact",
+      "name": "append-only event table + hash chain",
+      "documentation": "Event/Integrity Store. [CẦN XÁC NHẬN] Đặt cùng DBMS hay tách kho riêng."
+    },
+    {
+      "id": "path-internal",
+      "type": "Path",
+      "name": "Internal Service Path"
+    },
+    {
+      "id": "node-audit",
+      "type": "Node",
+      "name": "Audit & Monitoring Node"
+    },
+    {
+      "id": "art-auditstore",
+      "type": "Artifact",
+      "name": "audit store + dashboard",
+      "documentation": "Lưu AuditRecord ALLOW/DENY, cấp/thu hồi grant, đính chính."
+    },
+    {
+      "id": "net-private",
+      "type": "CommunicationNetwork",
+      "name": "Private Platform Network"
+    },
+    {
+      "id": "zone-public",
+      "type": "Grouping",
+      "name": "Public Zone",
+      "documentation": "QR / Public Portal chỉ truy cập PublicTraceProfile. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6)."
+    },
+    {
+      "id": "zone-edge",
+      "type": "Grouping",
+      "name": "Edge Zone",
+      "documentation": "API Gateway, TLS termination, rate limiting, xác thực token. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6)."
+    },
+    {
+      "id": "zone-app",
+      "type": "Grouping",
+      "name": "Application Zone",
+      "documentation": "Organization, Sharing, Authorization, Batch/Event, Integrity, Audit. Mỗi request mang organization context; quyền liên tenant chỉ qua SharingGrant, mặc định từ chối. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6)."
+    },
+    {
+      "id": "zone-data",
+      "type": "Grouping",
+      "name": "Data Zone",
+      "documentation": "Dữ liệu nghiệp vụ, event store, grant registry, audit store với quyền đọc/ghi riêng. Truy vấn nội bộ ràng buộc tenant. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6)."
+    },
+    {
+      "id": "ac-webui",
+      "type": "ApplicationComponent",
+      "name": "Partner Web UI",
+      "documentation": "Giao diện của tổ chức đối tác. Ẩn nút trên UI không phải biện pháp bảo vệ; quyền kiểm tra ở server-side (Tab 1 §4.2)."
+    },
+    {
+      "id": "ac-qr",
+      "type": "ApplicationComponent",
+      "name": "QR / Public Portal",
+      "documentation": "Chỉ đọc PublicTraceProfile (D3); không truy cập bảng nội bộ."
+    },
+    {
+      "id": "ac-gateway",
+      "type": "ApplicationComponent",
+      "name": "API Gateway",
+      "documentation": "Xác thực token, lấy organization context phía server, gắn correlation_id, định tuyến (Tab 1 §5.3, §5.5)."
+    },
+    {
+      "id": "ac-authz",
+      "type": "ApplicationComponent",
+      "name": "Authorization & Policy Service",
+      "documentation": "RBAC + ABAC; quyết định ALLOW/DENY, mặc định từ chối (Tab 1 §5.4)."
+    },
+    {
+      "id": "ac-audit",
+      "type": "ApplicationComponent",
+      "name": "Audit & Monitoring Service",
+      "documentation": "Ghi AuditRecord cho cả ALLOW/DENY và thay đổi grant; cảnh báo truy cập bất thường."
+    },
+    {
+      "id": "ac-trace",
+      "type": "ApplicationComponent",
+      "name": "Batch & Traceability Service",
+      "documentation": "Quản lý lô, vòng đời sự kiện và đính chính."
+    },
+    {
+      "id": "ac-identity",
+      "type": "ApplicationComponent",
+      "name": "Organization & Identity Service",
+      "documentation": "Tổ chức, người dùng, membership, token."
+    },
+    {
+      "id": "AuditRecord",
+      "type": "DataObject",
+      "name": "AuditRecord",
+      "documentation": "PK audit_id; actor_id; organization_id; action; resource_type; resource_id; decision; reason_code; timestamp; correlation_id. Ghi cả ALLOW và DENY; hạn chế sửa/xóa."
+    },
+    {
+      "id": "SharingGrant",
+      "type": "DataObject",
+      "name": "SharingGrant",
+      "documentation": "PK grant_id; grantor_org_id; grantee_org_id; resource_type; resource_id; data_scope; allowed_actions; purpose; valid_from; expires_at; allow_onward_share; status; version. Audit khi tạo, sửa, thu hồi (FR-04)."
+    },
+    {
+      "id": "TraceEvent",
+      "type": "DataObject",
+      "name": "TraceEvent",
+      "documentation": "PK event_id; FK batch_id; created_by_org_id; event_type; occurred_at; recorded_at; payload; previous_hash; event_hash; status; idempotency_key. Append-only sau khi Confirmed."
+    },
+    {
+      "id": "PublicTraceProfile",
+      "type": "DataObject",
+      "name": "PublicTraceProfile",
+      "documentation": "PK profile_id; FK batch_id; version; approved_fields; publication_status; published_at; approved_by. Nguồn duy nhất của QR Portal, dữ liệu D3 (FR-10)."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r-assi-node-iot-art-sensor",
+      "type": "Assignment",
+      "source": "node-iot",
+      "target": "art-sensor"
+    },
+    {
+      "id": "r-asso-dev-partner-net-internet",
+      "type": "Association",
+      "source": "dev-partner",
+      "target": "net-internet"
+    },
+    {
+      "id": "r-asso-dev-consumer-net-internet",
+      "type": "Association",
+      "source": "dev-consumer",
+      "target": "net-internet"
+    },
+    {
+      "id": "r-asso-node-iot-net-internet",
+      "type": "Association",
+      "source": "node-iot",
+      "target": "net-internet"
+    },
+    {
+      "id": "r-comp-node-gateway-sw-gateway",
+      "type": "Composition",
+      "source": "node-gateway",
+      "target": "sw-gateway"
+    },
+    {
+      "id": "r-assi-node-gateway-tf-edge",
+      "type": "Assignment",
+      "source": "node-gateway",
+      "target": "tf-edge"
+    },
+    {
+      "id": "r-asso-net-internet-node-gateway",
+      "type": "Association",
+      "source": "net-internet",
+      "target": "node-gateway",
+      "name": "HTTPS"
+    },
+    {
+      "id": "r-real-tf-edge-ts-api",
+      "type": "Realization",
+      "source": "tf-edge",
+      "target": "ts-api"
+    },
+    {
+      "id": "r-assi-ti-https-ts-api",
+      "type": "Assignment",
+      "source": "ti-https",
+      "target": "ts-api"
+    },
+    {
+      "id": "r-comp-node-app-sw-container",
+      "type": "Composition",
+      "source": "node-app",
+      "target": "sw-container"
+    },
+    {
+      "id": "r-assi-sw-container-art-services",
+      "type": "Assignment",
+      "source": "sw-container",
+      "target": "art-services"
+    },
+    {
+      "id": "r-comp-node-db-sw-postgres",
+      "type": "Composition",
+      "source": "node-db",
+      "target": "sw-postgres"
+    },
+    {
+      "id": "r-assi-sw-postgres-art-schema",
+      "type": "Assignment",
+      "source": "sw-postgres",
+      "target": "art-schema"
+    },
+    {
+      "id": "r-assi-sw-postgres-art-eventstore",
+      "type": "Assignment",
+      "source": "sw-postgres",
+      "target": "art-eventstore"
+    },
+    {
+      "id": "r-asso-path-internal-node-gateway",
+      "type": "Association",
+      "source": "path-internal",
+      "target": "node-gateway"
+    },
+    {
+      "id": "r-asso-path-internal-node-app",
+      "type": "Association",
+      "source": "path-internal",
+      "target": "node-app"
+    },
+    {
+      "id": "r-asso-path-internal-node-db",
+      "type": "Association",
+      "source": "path-internal",
+      "target": "node-db"
+    },
+    {
+      "id": "r-assi-node-audit-art-auditstore",
+      "type": "Assignment",
+      "source": "node-audit",
+      "target": "art-auditstore"
+    },
+    {
+      "id": "r-asso-path-internal-node-audit",
+      "type": "Association",
+      "source": "path-internal",
+      "target": "node-audit"
+    },
+    {
+      "id": "r-real-net-private-path-internal",
+      "type": "Realization",
+      "source": "net-private",
+      "target": "path-internal"
+    },
+    {
+      "id": "r-aggr-zone-public-ac-webui",
+      "type": "Aggregation",
+      "source": "zone-public",
+      "target": "ac-webui"
+    },
+    {
+      "id": "r-aggr-zone-public-ac-qr",
+      "type": "Aggregation",
+      "source": "zone-public",
+      "target": "ac-qr"
+    },
+    {
+      "id": "r-aggr-zone-edge-ac-gateway",
+      "type": "Aggregation",
+      "source": "zone-edge",
+      "target": "ac-gateway"
+    },
+    {
+      "id": "r-aggr-zone-app-ac-authz",
+      "type": "Aggregation",
+      "source": "zone-app",
+      "target": "ac-authz"
+    },
+    {
+      "id": "r-aggr-zone-app-ac-audit",
+      "type": "Aggregation",
+      "source": "zone-app",
+      "target": "ac-audit"
+    },
+    {
+      "id": "r-aggr-zone-app-ac-trace",
+      "type": "Aggregation",
+      "source": "zone-app",
+      "target": "ac-trace"
+    },
+    {
+      "id": "r-aggr-zone-app-ac-identity",
+      "type": "Aggregation",
+      "source": "zone-app",
+      "target": "ac-identity"
+    },
+    {
+      "id": "r-aggr-zone-data-AuditRecord",
+      "type": "Aggregation",
+      "source": "zone-data",
+      "target": "AuditRecord"
+    },
+    {
+      "id": "r-aggr-zone-data-SharingGrant",
+      "type": "Aggregation",
+      "source": "zone-data",
+      "target": "SharingGrant"
+    },
+    {
+      "id": "r-aggr-zone-data-TraceEvent",
+      "type": "Aggregation",
+      "source": "zone-data",
+      "target": "TraceEvent"
+    },
+    {
+      "id": "r-aggr-zone-data-PublicTraceProfile",
+      "type": "Aggregation",
+      "source": "zone-data",
+      "target": "PublicTraceProfile"
+    },
+    {
+      "id": "r-flow-ac-webui-ac-gateway",
+      "type": "Flow",
+      "source": "ac-webui",
+      "target": "ac-gateway",
+      "name": "1. HTTPS + token"
+    },
+    {
+      "id": "r-serv-ac-identity-ac-gateway",
+      "type": "Serving",
+      "source": "ac-identity",
+      "target": "ac-gateway",
+      "name": "2. token + org context"
+    },
+    {
+      "id": "r-serv-ac-authz-ac-gateway",
+      "type": "Serving",
+      "source": "ac-authz",
+      "target": "ac-gateway",
+      "name": "3. ALLOW / DENY"
+    },
+    {
+      "id": "r-flow-ac-gateway-ac-trace",
+      "type": "Flow",
+      "source": "ac-gateway",
+      "target": "ac-trace",
+      "name": "4. chỉ khi ALLOW"
+    },
+    {
+      "id": "r-flow-ac-authz-ac-audit",
+      "type": "Flow",
+      "source": "ac-authz",
+      "target": "ac-audit",
+      "name": "ALLOW + DENY"
+    },
+    {
+      "id": "r-acce-ac-audit-AuditRecord",
+      "type": "Access",
+      "source": "ac-audit",
+      "target": "AuditRecord",
+      "accessType": "Write"
+    },
+    {
+      "id": "r-acce-ac-authz-SharingGrant",
+      "type": "Access",
+      "source": "ac-authz",
+      "target": "SharingGrant",
+      "name": "tra cứu grant",
+      "accessType": "Read"
+    },
+    {
+      "id": "r-acce-ac-trace-TraceEvent",
+      "type": "Access",
+      "source": "ac-trace",
+      "target": "TraceEvent",
+      "name": "append-only",
+      "accessType": "Write"
+    },
+    {
+      "id": "r-acce-ac-qr-PublicTraceProfile",
+      "type": "Access",
+      "source": "ac-qr",
+      "target": "PublicTraceProfile",
+      "name": "chỉ trường D3 đã duyệt",
+      "accessType": "Read"
+    }
+  ],
+  "views": [
+    {
+      "id": "D-01",
+      "name": "D-01 Technology Infrastructure & Deployment",
+      "documentation": "Hạ tầng và triển khai logic, bản rút gọn (Hình 9). Client và IoT simulator đi qua Internet (HTTPS/TLS) tới Edge/API Gateway Node; các node nội bộ nối qua Internal Service Path do Private Platform Network hiện thực hóa. PostgreSQL là System Software, không phải Node.",
+      "nodes": [
+        {
+          "id": "d-01-dev-partner",
+          "element": "dev-partner",
+          "x": 30,
+          "y": 75,
+          "w": 170,
+          "h": 60
+        },
+        {
+          "id": "d-01-dev-consumer",
+          "element": "dev-consumer",
+          "x": 240,
+          "y": 75,
+          "w": 170,
+          "h": 60
+        },
+        {
+          "id": "d-01-node-iot",
+          "element": "node-iot",
+          "x": 450,
+          "y": 65,
+          "w": 260,
+          "h": 110
+        },
+        {
+          "id": "d-01-art-sensor",
+          "element": "art-sensor",
+          "x": 15,
+          "y": 40,
+          "w": 230,
+          "h": 55,
+          "parent": "d-01-node-iot"
+        },
+        {
+          "id": "d-01-net-internet",
+          "element": "net-internet",
+          "x": 30,
+          "y": 235,
+          "w": 680,
+          "h": 55
+        },
+        {
+          "id": "d-01-node-gateway",
+          "element": "node-gateway",
+          "x": 30,
+          "y": 365,
+          "w": 300,
+          "h": 185
+        },
+        {
+          "id": "d-01-sw-gateway",
+          "element": "sw-gateway",
+          "x": 15,
+          "y": 40,
+          "w": 270,
+          "h": 50,
+          "parent": "d-01-node-gateway"
+        },
+        {
+          "id": "d-01-tf-edge",
+          "element": "tf-edge",
+          "x": 15,
+          "y": 105,
+          "w": 270,
+          "h": 60,
+          "parent": "d-01-node-gateway"
+        },
+        {
+          "id": "d-01-ti-https",
+          "element": "ti-https",
+          "x": 370,
+          "y": 365,
+          "w": 190,
+          "h": 55
+        },
+        {
+          "id": "d-01-ts-api",
+          "element": "ts-api",
+          "x": 370,
+          "y": 480,
+          "w": 190,
+          "h": 55
+        },
+        {
+          "id": "d-01-node-app",
+          "element": "node-app",
+          "x": 600,
+          "y": 365,
+          "w": 300,
+          "h": 185
+        },
+        {
+          "id": "d-01-sw-container",
+          "element": "sw-container",
+          "x": 15,
+          "y": 40,
+          "w": 270,
+          "h": 125,
+          "parent": "d-01-node-app"
+        },
+        {
+          "id": "d-01-art-services",
+          "element": "art-services",
+          "x": 15,
+          "y": 45,
+          "w": 240,
+          "h": 60,
+          "parent": "d-01-sw-container"
+        },
+        {
+          "id": "d-01-node-db",
+          "element": "node-db",
+          "x": 940,
+          "y": 365,
+          "w": 420,
+          "h": 185
+        },
+        {
+          "id": "d-01-sw-postgres",
+          "element": "sw-postgres",
+          "x": 15,
+          "y": 40,
+          "w": 390,
+          "h": 125,
+          "parent": "d-01-node-db"
+        },
+        {
+          "id": "d-01-art-schema",
+          "element": "art-schema",
+          "x": 15,
+          "y": 45,
+          "w": 175,
+          "h": 70,
+          "parent": "d-01-sw-postgres"
+        },
+        {
+          "id": "d-01-art-eventstore",
+          "element": "art-eventstore",
+          "x": 200,
+          "y": 45,
+          "w": 175,
+          "h": 70,
+          "parent": "d-01-sw-postgres"
+        },
+        {
+          "id": "d-01-path-internal",
+          "element": "path-internal",
+          "x": 30,
+          "y": 615,
+          "w": 1330,
+          "h": 50
+        },
+        {
+          "id": "d-01-node-audit",
+          "element": "node-audit",
+          "x": 600,
+          "y": 725,
+          "w": 300,
+          "h": 110
+        },
+        {
+          "id": "d-01-art-auditstore",
+          "element": "art-auditstore",
+          "x": 15,
+          "y": 40,
+          "w": 270,
+          "h": 55,
+          "parent": "d-01-node-audit"
+        },
+        {
+          "id": "d-01-net-private",
+          "element": "net-private",
+          "x": 30,
+          "y": 735,
+          "w": 300,
+          "h": 55
+        }
+      ],
+      "connections": [
+        {
+          "id": "d-01-r-asso-dev-partner-net-internet",
+          "relationship": "r-asso-dev-partner-net-internet",
+          "source": "d-01-dev-partner",
+          "target": "d-01-net-internet"
+        },
+        {
+          "id": "d-01-r-asso-dev-consumer-net-internet",
+          "relationship": "r-asso-dev-consumer-net-internet",
+          "source": "d-01-dev-consumer",
+          "target": "d-01-net-internet"
+        },
+        {
+          "id": "d-01-r-asso-node-iot-net-internet",
+          "relationship": "r-asso-node-iot-net-internet",
+          "source": "d-01-node-iot",
+          "target": "d-01-net-internet"
+        },
+        {
+          "id": "d-01-r-asso-net-internet-node-gateway",
+          "relationship": "r-asso-net-internet-node-gateway",
+          "source": "d-01-net-internet",
+          "target": "d-01-node-gateway"
+        },
+        {
+          "id": "d-01-r-real-tf-edge-ts-api",
+          "relationship": "r-real-tf-edge-ts-api",
+          "source": "d-01-tf-edge",
+          "target": "d-01-ts-api"
+        },
+        {
+          "id": "d-01-r-assi-ti-https-ts-api",
+          "relationship": "r-assi-ti-https-ts-api",
+          "source": "d-01-ti-https",
+          "target": "d-01-ts-api"
+        },
+        {
+          "id": "d-01-r-asso-path-internal-node-gateway",
+          "relationship": "r-asso-path-internal-node-gateway",
+          "source": "d-01-path-internal",
+          "target": "d-01-node-gateway"
+        },
+        {
+          "id": "d-01-r-asso-path-internal-node-app",
+          "relationship": "r-asso-path-internal-node-app",
+          "source": "d-01-path-internal",
+          "target": "d-01-node-app"
+        },
+        {
+          "id": "d-01-r-asso-path-internal-node-db",
+          "relationship": "r-asso-path-internal-node-db",
+          "source": "d-01-path-internal",
+          "target": "d-01-node-db"
+        },
+        {
+          "id": "d-01-r-asso-path-internal-node-audit",
+          "relationship": "r-asso-path-internal-node-audit",
+          "source": "d-01-path-internal",
+          "target": "d-01-node-audit"
+        },
+        {
+          "id": "d-01-r-real-net-private-path-internal",
+          "relationship": "r-real-net-private-path-internal",
+          "source": "d-01-net-private",
+          "target": "d-01-path-internal"
+        }
+      ],
+      "title": "D-01 — Hạ tầng và triển khai logic"
+    },
+    {
+      "id": "D-02",
+      "name": "D-02 Security & Authorization Zones",
+      "documentation": "Phân vùng bảo mật và kiểm soát ủy quyền, bản rút gọn (Hình 10). Luồng 1→4: Client → API Gateway → xác thực token → Authorization (RBAC + ABAC, mặc định từ chối, tra SharingGrant) → chỉ khi ALLOW mới gọi Batch & Traceability. Audit nhận cả ALLOW và DENY. QR chỉ đọc PublicTraceProfile. Grouping chỉ là vùng logic, không tự tạo cơ chế bảo mật.",
+      "nodes": [
+        {
+          "id": "d-02-zone-public",
+          "element": "zone-public",
+          "x": 20,
+          "y": 65,
+          "w": 220,
+          "h": 470
+        },
+        {
+          "id": "d-02-zone-edge",
+          "element": "zone-edge",
+          "x": 260,
+          "y": 65,
+          "w": 220,
+          "h": 470
+        },
+        {
+          "id": "d-02-zone-app",
+          "element": "zone-app",
+          "x": 500,
+          "y": 65,
+          "w": 660,
+          "h": 470
+        },
+        {
+          "id": "d-02-zone-data",
+          "element": "zone-data",
+          "x": 1180,
+          "y": 65,
+          "w": 240,
+          "h": 470
+        },
+        {
+          "id": "d-02-ac-webui",
+          "element": "ac-webui",
+          "x": 15,
+          "y": 220,
+          "w": 150,
+          "h": 60,
+          "parent": "d-02-zone-public"
+        },
+        {
+          "id": "d-02-ac-qr",
+          "element": "ac-qr",
+          "x": 25,
+          "y": 380,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-public"
+        },
+        {
+          "id": "d-02-ac-gateway",
+          "element": "ac-gateway",
+          "x": 50,
+          "y": 220,
+          "w": 150,
+          "h": 60,
+          "parent": "d-02-zone-edge"
+        },
+        {
+          "id": "d-02-ac-authz",
+          "element": "ac-authz",
+          "x": 180,
+          "y": 40,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-app"
+        },
+        {
+          "id": "d-02-ac-audit",
+          "element": "ac-audit",
+          "x": 480,
+          "y": 40,
+          "w": 160,
+          "h": 60,
+          "parent": "d-02-zone-app"
+        },
+        {
+          "id": "d-02-ac-trace",
+          "element": "ac-trace",
+          "x": 180,
+          "y": 220,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-app"
+        },
+        {
+          "id": "d-02-ac-identity",
+          "element": "ac-identity",
+          "x": 20,
+          "y": 340,
+          "w": 190,
+          "h": 60,
+          "parent": "d-02-zone-app"
+        },
+        {
+          "id": "d-02-AuditRecord",
+          "element": "AuditRecord",
+          "x": 35,
+          "y": 40,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-data"
+        },
+        {
+          "id": "d-02-SharingGrant",
+          "element": "SharingGrant",
+          "x": 35,
+          "y": 125,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-data"
+        },
+        {
+          "id": "d-02-TraceEvent",
+          "element": "TraceEvent",
+          "x": 35,
+          "y": 220,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-data"
+        },
+        {
+          "id": "d-02-PublicTraceProfile",
+          "element": "PublicTraceProfile",
+          "x": 35,
+          "y": 380,
+          "w": 170,
+          "h": 60,
+          "parent": "d-02-zone-data"
+        }
+      ],
+      "connections": [
+        {
+          "id": "d-02-r-flow-ac-webui-ac-gateway",
+          "relationship": "r-flow-ac-webui-ac-gateway",
+          "source": "d-02-ac-webui",
+          "target": "d-02-ac-gateway"
+        },
+        {
+          "id": "d-02-r-serv-ac-identity-ac-gateway",
+          "relationship": "r-serv-ac-identity-ac-gateway",
+          "source": "d-02-ac-identity",
+          "target": "d-02-ac-gateway"
+        },
+        {
+          "id": "d-02-r-serv-ac-authz-ac-gateway",
+          "relationship": "r-serv-ac-authz-ac-gateway",
+          "source": "d-02-ac-authz",
+          "target": "d-02-ac-gateway"
+        },
+        {
+          "id": "d-02-r-flow-ac-gateway-ac-trace",
+          "relationship": "r-flow-ac-gateway-ac-trace",
+          "source": "d-02-ac-gateway",
+          "target": "d-02-ac-trace"
+        },
+        {
+          "id": "d-02-r-flow-ac-authz-ac-audit",
+          "relationship": "r-flow-ac-authz-ac-audit",
+          "source": "d-02-ac-authz",
+          "target": "d-02-ac-audit"
+        },
+        {
+          "id": "d-02-r-acce-ac-audit-AuditRecord",
+          "relationship": "r-acce-ac-audit-AuditRecord",
+          "source": "d-02-ac-audit",
+          "target": "d-02-AuditRecord"
+        },
+        {
+          "id": "d-02-r-acce-ac-authz-SharingGrant",
+          "relationship": "r-acce-ac-authz-SharingGrant",
+          "source": "d-02-ac-authz",
+          "target": "d-02-SharingGrant",
+          "bendpoints": [
+            {
+              "x": 790,
+              "y": 220
+            },
+            {
+              "x": 1190,
+              "y": 220
+            }
+          ]
+        },
+        {
+          "id": "d-02-r-acce-ac-trace-TraceEvent",
+          "relationship": "r-acce-ac-trace-TraceEvent",
+          "source": "d-02-ac-trace",
+          "target": "d-02-TraceEvent"
+        },
+        {
+          "id": "d-02-r-acce-ac-qr-PublicTraceProfile",
+          "relationship": "r-acce-ac-qr-PublicTraceProfile",
+          "source": "d-02-ac-qr",
+          "target": "d-02-PublicTraceProfile"
+        }
+      ],
+      "title": "D-02 — Phân vùng bảo mật và kiểm soát ủy quyền"
+    }
+  ]
+}

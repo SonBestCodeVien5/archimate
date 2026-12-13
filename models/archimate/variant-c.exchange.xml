@@ -1,275 +1,1056 @@
 <?xml version='1.0' encoding='utf-8'?>
 <model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="traceability-variant-c">
   <name>Traceability_MultiEnterprise_VariantC</name>
-  <documentation>Bản khởi tạo IT4350. Nguồn nghiệp vụ: docs.txt, Tab 1 mục 2 và Tab 2 mục D1.</documentation>
+  <documentation>Tổng hợp A-01, B-01, C-01 đến C-04, D-01, D-02 và E-01 từ phase-abe, phase-c và phase-d.</documentation>
   <elements>
-    <element identifier="stakeholder-farm" xsi:type="Stakeholder">
-      <name>Farm organization</name>
+    <element identifier="x-s-farm-organization" xsi:type="Stakeholder">
+      <name>Farm Organization</name>
     </element>
-    <element identifier="driver-cross-org" xsi:type="Driver">
-      <name>Cross-organization data exchange</name>
+    <element identifier="x-s-processor" xsi:type="Stakeholder">
+      <name>Processor</name>
     </element>
-    <element identifier="goal-controlled-sharing" xsi:type="Goal">
-      <name>Controlled sharing</name>
+    <element identifier="x-s-platform-operator" xsi:type="Stakeholder">
+      <name>Platform Operator</name>
     </element>
-    <element identifier="principle-least-privilege" xsi:type="Principle">
-      <name>Least privilege</name>
+    <element identifier="x-s-consumer" xsi:type="Stakeholder">
+      <name>Consumer</name>
     </element>
-    <element identifier="FR-04" xsi:type="Requirement">
-      <name>FR-04 — Sharing grant</name>
+    <element identifier="x-d-controlled-data-exchange" xsi:type="Driver">
+      <name>Controlled Data Exchange</name>
     </element>
-    <element identifier="plateau-baseline" xsi:type="Plateau">
-      <name>P0 · Baseline
-Quản lý rời rạc (giả định)</name>
+    <element identifier="x-d-data-accountability" xsi:type="Driver">
+      <name>Data Accountability</name>
+    </element>
+    <element identifier="x-d-trusted-traceability" xsi:type="Driver">
+      <name>Trusted Traceability</name>
+    </element>
+    <element identifier="x-g-controlled-data-sharing" xsi:type="Goal">
+      <name>Controlled Data Sharing</name>
+    </element>
+    <element identifier="x-g-traceable-event-history" xsi:type="Goal">
+      <name>Traceable Event History</name>
+    </element>
+    <element identifier="x-g-privacy-preserving-public-trace" xsi:type="Goal">
+      <name>Privacy-preserving Public Trace</name>
+    </element>
+    <element identifier="x-p-data-ownership" xsi:type="Principle">
+      <name>Data Ownership</name>
+    </element>
+    <element identifier="x-p-least-privilege" xsi:type="Principle">
+      <name>Least Privilege</name>
+    </element>
+    <element identifier="x-p-append-only-history" xsi:type="Principle">
+      <name>Append-only History</name>
+    </element>
+    <element identifier="x-p-privacy-by-design" xsi:type="Principle">
+      <name>Privacy by Design</name>
+    </element>
+    <element identifier="x-r-fr-04-sharing" xsi:type="Requirement">
+      <name>FR-04 Sharing</name>
+    </element>
+    <element identifier="x-r-fr-06-authorization" xsi:type="Requirement">
+      <name>FR-06 Authorization</name>
+    </element>
+    <element identifier="x-r-fr-08-correction" xsi:type="Requirement">
+      <name>FR-08 Correction</name>
+    </element>
+    <element identifier="x-r-fr-10-qr-privacy" xsi:type="Requirement">
+      <name>FR-10 QR Privacy</name>
+    </element>
+    <element identifier="ac-sharing" xsi:type="ApplicationComponent">
+      <name>Sharing Registry</name>
+      <documentation>Cấp, tra cứu, thu hồi SharingGrant; quan hệ tham gia.</documentation>
+    </element>
+    <element identifier="ac-authz" xsi:type="ApplicationComponent">
+      <name>Authorization &amp; Policy Service</name>
+      <documentation>RBAC + ABAC; quyết định ALLOW/DENY, mặc định từ chối (Tab 1 §5.4).</documentation>
+    </element>
+    <element identifier="ac-trace" xsi:type="ApplicationComponent">
+      <name>Batch &amp; Traceability Service</name>
+      <documentation>Quản lý lô, vòng đời sự kiện và đính chính.</documentation>
+    </element>
+    <element identifier="ac-qr" xsi:type="ApplicationComponent">
+      <name>QR / Public Portal</name>
+      <documentation>Chỉ đọc PublicTraceProfile (D3); không truy cập bảng nội bộ.</documentation>
+    </element>
+    <element identifier="x-c-mock-iot" xsi:type="Constraint">
+      <name>Mock IoT</name>
+    </element>
+    <element identifier="x-c-no-public-blockchain" xsi:type="Constraint">
+      <name>No Public Blockchain</name>
+    </element>
+    <element identifier="x-c-limited-project-scope-and-team-size" xsi:type="Constraint">
+      <name>Limited Project Scope and Team Size</name>
+    </element>
+    <element identifier="x-ba-consumer" xsi:type="BusinessActor">
+      <name>Consumer</name>
+    </element>
+    <element identifier="x-ba-farm-organization" xsi:type="BusinessActor">
+      <name>Farm Organization</name>
+    </element>
+    <element identifier="x-ba-processor-organization" xsi:type="BusinessActor">
+      <name>Processor Organization</name>
+    </element>
+    <element identifier="x-ba-platform-operator" xsi:type="BusinessActor">
+      <name>Platform Operator</name>
+    </element>
+    <element identifier="br-public-user" xsi:type="BusinessRole">
+      <name>Public Traceability User</name>
+      <documentation>Business Role dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="br-farm-owner" xsi:type="BusinessRole">
+      <name>Farm Data Owner</name>
+      <documentation>Business Role dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="br-processor" xsi:type="BusinessRole">
+      <name>Processor Operator</name>
+      <documentation>Business Role dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="br-platform-admin" xsi:type="BusinessRole">
+      <name>Platform Administrator</name>
+      <documentation>Business Role dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="x-bc-cross-organization-traceability-collabor" xsi:type="BusinessCollaboration">
+      <name>Cross-Organization Traceability Collaboration</name>
+    </element>
+    <element identifier="bp-cross-org" xsi:type="BusinessProcess">
+      <name>Cross-Organization Traceability Management</name>
+      <documentation>Quy trình tổng trong B-01. Tạo lô, chia sẻ có kiểm soát, ghi sự kiện, kiểm định và công bố QR.</documentation>
+    </element>
+    <element identifier="x-bs-public-traceability-information-service" xsi:type="BusinessService">
+      <name>Public Traceability Information Service</name>
+    </element>
+    <element identifier="x-bs-controlled-traceability-information-serv" xsi:type="BusinessService">
+      <name>Controlled Traceability Information Service</name>
+    </element>
+    <element identifier="x-bi-public-qr-access-interface" xsi:type="BusinessInterface">
+      <name>Public QR Access Interface</name>
+    </element>
+    <element identifier="x-bi-traceability-access-portal" xsi:type="BusinessInterface">
+      <name>Traceability Access Portal</name>
+    </element>
+    <element identifier="bo-data-sharing-agreement" xsi:type="BusinessObject">
+      <name>Data Sharing Agreement</name>
+      <documentation>Business Object dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="bo-batch-record" xsi:type="BusinessObject">
+      <name>Batch Record</name>
+      <documentation>Business Object dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="bo-supply-chain-event" xsi:type="BusinessObject">
+      <name>Supply Chain Event</name>
+      <documentation>Business Object dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="bo-public-traceability-record" xsi:type="BusinessObject">
+      <name>Public Traceability Record</name>
+      <documentation>Business Object dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh" xsi:type="Plateau">
+      <name>P0 · Baseline Quản lý rời rạc (giả định)</name>
       <documentation>[CẦN XÁC NHẬN] Baseline giả định theo Bảng 9. Trao đổi file và phân quyền thủ công. Hồ sơ lô, chứng chỉ và sự kiện lưu rời rạc.</documentation>
     </element>
-    <element identifier="plateau-transition-1" xsi:type="Plateau">
-      <name>P1 · Nền tảng
-định danh và lô</name>
+    <element identifier="x-p-p1-n-n-t-ng-nh-danh-v-l" xsi:type="Plateau">
+      <name>P1 · Nền tảng định danh và lô</name>
       <documentation>Hoàn tất WP-01 và WP-02. Thống nhất vai trò, Membership, ngữ cảnh tenant, mô hình lô và Event Timeline.</documentation>
     </element>
-    <element identifier="M1" xsi:type="ImplementationEvent">
-      <name>Thống nhất vai trò
-và mô hình lô</name>
-      <documentation>Điều kiện Bảng 10. Kiểm tra truy cập chéo tổ chức và gửi lặp không tạo sự kiện trùng.</documentation>
-    </element>
-    <element identifier="plateau-transition-2" xsi:type="Plateau">
-      <name>P2 · Chia sẻ
-có kiểm soát</name>
+    <element identifier="x-p-p2-chia-s-c-ki-m-so-t" xsi:type="Plateau">
+      <name>P2 · Chia sẻ có kiểm soát</name>
       <documentation>Hoàn tất WP-03. Sharing Registry và policy thực thi phạm vi, thời hạn và thu hồi (FR-04, FR-06).</documentation>
     </element>
-    <element identifier="M2" xsi:type="ImplementationEvent">
-      <name>Kiểm thử phạm vi,
-hết hạn và thu hồi</name>
-      <documentation>Điều kiện Bảng 10. Kiểm thử chia sẻ đúng phạm vi, grant hết hạn và grant đã thu hồi.</documentation>
-    </element>
-    <element identifier="plateau-trace-integrity" xsi:type="Plateau">
-      <name>P3 · Truy xuất
-có kiểm chứng</name>
+    <element identifier="x-p-p3-truy-xu-t-c-ki-m-ch-ng" xsi:type="Plateau">
+      <name>P3 · Truy xuất có kiểm chứng</name>
       <documentation>Hoàn tất WP-04. Kho toàn vẹn, audit, CorrectionEvent và IoT mock (FR-07, FR-08, FR-09, FR-11).</documentation>
     </element>
-    <element identifier="M3" xsi:type="ImplementationEvent">
-      <name>Xác minh hash,
-đính chính và IoT</name>
-      <documentation>Điều kiện Bảng 10. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
-    </element>
-    <element identifier="plateau-target" xsi:type="Plateau">
-      <name>P4 · Target
-QR và vận hành</name>
+    <element identifier="x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Plateau">
+      <name>P4 · Target QR và vận hành</name>
       <documentation>Hoàn tất WP-05 và WP-06. QR công bố trường được duyệt, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
     </element>
-    <element identifier="M4" xsi:type="ImplementationEvent">
-      <name>Đối chiếu QR,
-diễn tập và demo</name>
-      <documentation>Điều kiện Bảng 10. Đối chiếu các trường QR, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    <element identifier="x-d-nh-danh-membership-v-ng-c-nh-tenant" xsi:type="Deliverable">
+      <name>Định danh, Membership và ngữ cảnh tenant</name>
+      <documentation>Danh mục vai trò thống nhất và kết quả kiểm tra truy cập chéo tổ chức.</documentation>
     </element>
-    <element identifier="G-01" xsi:type="Gap">
+    <element identifier="x-wp-p1-wp-01-n-n-t-ng-nh-danh" xsi:type="WorkPackage">
+      <name>P1 · WP-01 Nền tảng định danh</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất danh mục vai trò và kiểm tra truy cập chéo tổ chức.</documentation>
+    </element>
+    <element identifier="x-g-g-01-nh-danh-ph-n-t-n" xsi:type="Gap">
       <name>G-01 · Định danh phân tán</name>
       <documentation>Thiếu vai trò thống nhất, Membership và ngữ cảnh tenant.</documentation>
     </element>
-    <element identifier="WP-01" xsi:type="WorkPackage">
-      <name>P1 · WP-01
-Nền tảng định danh</name>
-      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất danh mục vai trò và kiểm tra truy cập chéo tổ chức.</documentation>
-    </element>
-    <element identifier="deliverable-01" xsi:type="Deliverable">
-      <name>Định danh, Membership
-và ngữ cảnh tenant</name>
-      <documentation>Danh mục vai trò thống nhất và kết quả kiểm tra truy cập chéo tổ chức.</documentation>
-    </element>
-    <element identifier="G-02" xsi:type="Gap">
-      <name>G-02 · Chia sẻ thủ công, khó thu hồi</name>
-      <documentation>Trao đổi qua file hoặc email, thiếu căn cứ cấp quyền và thu hồi theo phạm vi.</documentation>
-    </element>
-    <element identifier="WP-02" xsi:type="WorkPackage">
-      <name>P1 · WP-02
-Chuẩn hóa lô và dòng sự kiện</name>
-      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Điều kiện hoàn thành. Thống nhất mô hình dữ liệu, kiểm tra gửi lặp không sinh sự kiện trùng.</documentation>
-    </element>
-    <element identifier="deliverable-02" xsi:type="Deliverable">
-      <name>Batch API và Event Timeline</name>
-      <documentation>Mô hình lô và sự kiện thống nhất, có bằng chứng gửi lặp không tạo sự kiện trùng.</documentation>
-    </element>
-    <element identifier="G-03" xsi:type="Gap">
-      <name>G-03
-Lịch sử sửa đè</name>
-      <documentation>Lịch sử có thể bị ghi đè, thiếu bằng chứng kiểm toán và kiểm tra toàn vẹn.</documentation>
-    </element>
-    <element identifier="WP-03" xsi:type="WorkPackage">
-      <name>P2 · WP-03
-Cấp quyền và kiểm tra policy</name>
-      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-01, WP-02. Điều kiện hoàn thành. Thử quyền đúng phạm vi, hết hạn và thu hồi.</documentation>
-    </element>
-    <element identifier="deliverable-03" xsi:type="Deliverable">
+    <element identifier="x-d-sharing-registry-v-policy" xsi:type="Deliverable">
       <name>Sharing Registry và policy</name>
       <documentation>Policy kiểm tra SharingGrant theo phạm vi, thời hạn và thu hồi (FR-04, FR-06).</documentation>
     </element>
-    <element identifier="G-04" xsi:type="Gap">
-      <name>G-04
-IoT rời rạc</name>
-      <documentation>Thiếu kiểm tra nguồn, metadata và phân loại chất lượng mẫu đo.</documentation>
+    <element identifier="x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" xsi:type="WorkPackage">
+      <name>P2 · WP-03 Cấp quyền và kiểm tra policy</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-01, WP-02. Điều kiện hoàn thành. Thử quyền đúng phạm vi, hết hạn và thu hồi.</documentation>
     </element>
-    <element identifier="WP-04" xsi:type="WorkPackage">
-      <name>P3 · WP-04
-Kiểm chứng và ghi vết</name>
-      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-03. Điều kiện hoàn thành. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
+    <element identifier="x-g-g-02-chia-s-th-c-ng-kh-thu-h-i" xsi:type="Gap">
+      <name>G-02 · Chia sẻ thủ công, khó thu hồi</name>
+      <documentation>Trao đổi qua file hoặc email, thiếu căn cứ cấp quyền và thu hồi theo phạm vi.</documentation>
     </element>
-    <element identifier="deliverable-04" xsi:type="Deliverable">
+    <element identifier="x-d-kho-to-n-v-n-audit-v-iot-mock" xsi:type="Deliverable">
       <name>Kho toàn vẹn, audit và IoT mock</name>
       <documentation>Lịch sử append-only, xác minh hash, audit ALLOW/DENY, CorrectionEvent tham chiếu sự kiện gốc và phân loại mẫu đo (FR-07, FR-08, FR-09, FR-11).</documentation>
     </element>
-    <element identifier="G-05" xsi:type="Gap">
-      <name>G-05 · QR chưa tách dữ liệu riêng</name>
-      <documentation>Thiếu bộ trường công bố được phê duyệt và tách khỏi dữ liệu nội bộ.</documentation>
+    <element identifier="x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" xsi:type="WorkPackage">
+      <name>P3 · WP-04 Kiểm chứng và ghi vết</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-03. Điều kiện hoàn thành. Xác minh hash, đính chính và phân loại mẫu đo.</documentation>
     </element>
-    <element identifier="WP-05" xsi:type="WorkPackage">
-      <name>P4 · WP-05
-Công bố truy xuất</name>
-      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-04. Điều kiện hoàn thành. Đối chiếu phản hồi QR với tập trường đã duyệt.</documentation>
+    <element identifier="x-g-g-03-l-ch-s-s-a" xsi:type="Gap">
+      <name>G-03 Lịch sử sửa đè</name>
+      <documentation>Lịch sử có thể bị ghi đè, thiếu bằng chứng kiểm toán và kiểm tra toàn vẹn.</documentation>
     </element>
-    <element identifier="deliverable-05" xsi:type="Deliverable">
+    <element identifier="x-d-publictraceprofile-v-qr" xsi:type="Deliverable">
       <name>PublicTraceProfile và QR</name>
       <documentation>Trường phản hồi QR được đối chiếu với danh sách duyệt (FR-10, NFR-04).</documentation>
     </element>
-    <element identifier="G-06" xsi:type="Gap">
-      <name>G-06 · Chưa sẵn sàng vận hành</name>
-      <documentation>Thiếu rà soát grant, bằng chứng diễn tập sao lưu và chạy kịch bản minh họa.</documentation>
+    <element identifier="x-wp-p4-wp-05-c-ng-b-truy-xu-t" xsi:type="WorkPackage">
+      <name>P4 · WP-05 Công bố truy xuất</name>
+      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-02, WP-04. Điều kiện hoàn thành. Đối chiếu phản hồi QR với tập trường đã duyệt.</documentation>
     </element>
-    <element identifier="WP-06" xsi:type="WorkPackage">
-      <name>P4 · WP-06
-Sẵn sàng vận hành và minh họa</name>
-      <documentation>Tab “bản chính thức”, §8.2, Bảng 10. Phụ thuộc WP-03, WP-04, WP-05. Điều kiện hoàn thành. Rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
+    <element identifier="x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng" xsi:type="Gap">
+      <name>G-05 · QR chưa tách dữ liệu riêng</name>
+      <documentation>Thiếu bộ trường công bố được phê duyệt và tách khỏi dữ liệu nội bộ.</documentation>
     </element>
-    <element identifier="deliverable-06" xsi:type="Deliverable">
-      <name>Rà soát grant, sao lưu và demo</name>
-      <documentation>Biên bản rà soát grant, kết quả diễn tập sao lưu và bằng chứng chạy demo.</documentation>
+    <element identifier="x-ie-i-chi-u-qr-di-n-t-p-v-demo" xsi:type="ImplementationEvent">
+      <name>Đối chiếu QR, diễn tập và demo</name>
+      <documentation>Điều kiện Bảng 10. Đối chiếu các trường QR, rà soát grant, diễn tập sao lưu và chạy demo.</documentation>
     </element>
-    <element identifier="G-07" xsi:type="Gap">
-      <name>G-07 · Thiếu mã lô và timeline chung</name>
-      <documentation>Bảng 9, miền dữ liệu. Thiếu mã lô chung, metadata, nguồn tạo và vòng đời dữ liệu.</documentation>
+    <element identifier="Organization" xsi:type="DataObject">
+      <name>Organization</name>
+      <documentation>PK organization_id; name; organization_type; status; created_at. Doanh nghiệp/đơn vị tham gia. Platform quản lý định danh, tổ chức xác nhận hồ sơ.</documentation>
+    </element>
+    <element identifier="SharingGrant" xsi:type="DataObject">
+      <name>SharingGrant</name>
+      <documentation>PK grant_id; grantor_org_id; grantee_org_id; resource_type; resource_id; data_scope; allowed_actions; purpose; valid_from; expires_at; allow_onward_share; status; version. Audit khi tạo, sửa, thu hồi (FR-04).</documentation>
+    </element>
+    <element identifier="Batch" xsi:type="DataObject">
+      <name>Batch</name>
+      <documentation>PK batch_id; owner_org_id; product_code; lot_code; origin_location; created_at; current_status. Chủ lô chịu trách nhiệm hồ sơ nguồn gốc.</documentation>
+    </element>
+    <element identifier="TraceEvent" xsi:type="DataObject">
+      <name>TraceEvent</name>
+      <documentation>PK event_id; FK batch_id; created_by_org_id; event_type; occurred_at; recorded_at; payload; previous_hash; event_hash; status; idempotency_key. Append-only sau khi Confirmed.</documentation>
+    </element>
+    <element identifier="PublicTraceProfile" xsi:type="DataObject">
+      <name>PublicTraceProfile</name>
+      <documentation>PK profile_id; FK batch_id; version; approved_fields; publication_status; published_at; approved_by. Nguồn duy nhất của QR Portal, dữ liệu D3 (FR-10).</documentation>
+    </element>
+    <element identifier="AuditRecord" xsi:type="DataObject">
+      <name>AuditRecord</name>
+      <documentation>PK audit_id; actor_id; organization_id; action; resource_type; resource_id; decision; reason_code; timestamp; correlation_id. Ghi cả ALLOW và DENY; hạn chế sửa/xóa.</documentation>
+    </element>
+    <element identifier="CorrectionEvent" xsi:type="DataObject">
+      <name>CorrectionEvent</name>
+      <documentation>PK correction_id; FK reference_event_id; created_by_org_id; reason; corrected_fields; recorded_at; correction_hash. Tham chiếu event gốc, không xóa event gốc (FR-08).</documentation>
+    </element>
+    <element identifier="acol-sharing" xsi:type="ApplicationCollaboration">
+      <name>Controlled Sharing Collaboration</name>
+      <documentation>Authorization &amp; Policy, Sharing Registry, Audit &amp; Monitoring và Batch &amp; Traceability phối hợp để chỉ cho phép thao tác liên tổ chức có grant hợp lệ (Tab 1 §5.3, §5.6).</documentation>
+    </element>
+    <element identifier="aint-cross-org" xsi:type="ApplicationInteraction">
+      <name>Authorize &amp; Record Cross-Org Event</name>
+      <documentation>Hành vi chung: đánh giá quyền → ghi sự kiện (chỉ khi ALLOW) → ghi AuditRecord cho cả ALLOW và DENY. Chi tiết ở C-04.</documentation>
+    </element>
+    <element identifier="af-grant" xsi:type="ApplicationFunction">
+      <name>Manage Sharing Grants</name>
+    </element>
+    <element identifier="ac-audit" xsi:type="ApplicationComponent">
+      <name>Audit &amp; Monitoring Service</name>
+      <documentation>Ghi AuditRecord cho cả ALLOW/DENY và thay đổi grant; cảnh báo truy cập bất thường.</documentation>
+    </element>
+    <element identifier="af-audit" xsi:type="ApplicationFunction">
+      <name>Record Audit &amp; Alerts</name>
+    </element>
+    <element identifier="af-evaluate" xsi:type="ApplicationFunction">
+      <name>Evaluate Access Policy</name>
+    </element>
+    <element identifier="af-event" xsi:type="ApplicationFunction">
+      <name>Manage Event Timeline</name>
+    </element>
+    <element identifier="ac-integrity" xsi:type="ApplicationComponent">
+      <name>Integrity / Ledger Service</name>
+      <documentation>Hash-chain theo lô, xác minh chuỗi, append-only.</documentation>
+    </element>
+    <element identifier="af-hash" xsi:type="ApplicationFunction">
+      <name>Hash-chain &amp; Verify</name>
+    </element>
+    <element identifier="af-public" xsi:type="ApplicationFunction">
+      <name>Serve Public Trace</name>
+    </element>
+    <element identifier="as-grant" xsi:type="ApplicationService">
+      <name>Grant Sharing</name>
+      <documentation>Tạo, xem, điều chỉnh, thu hồi grant (REVOKED).</documentation>
+    </element>
+    <element identifier="as-authorize" xsi:type="ApplicationService">
+      <name>Authorize Action</name>
+    </element>
+    <element identifier="as-append" xsi:type="ApplicationService">
+      <name>Append Event</name>
+      <documentation>Yêu cầu idempotency_key.</documentation>
+    </element>
+    <element identifier="as-hash" xsi:type="ApplicationService">
+      <name>Append Hash Chain</name>
+      <documentation>Dịch vụ nội bộ: tính event_hash = SHA-256(payload || previous_hash || metadata) khi append.</documentation>
+    </element>
+    <element identifier="as-public" xsi:type="ApplicationService">
+      <name>Public Trace</name>
+    </element>
+    <element identifier="ai-sharing" xsi:type="ApplicationInterface">
+      <name>Sharing API</name>
+    </element>
+    <element identifier="ai-batch" xsi:type="ApplicationInterface">
+      <name>Batch/Event API</name>
+    </element>
+    <element identifier="ai-public" xsi:type="ApplicationInterface">
+      <name>Public Trace API</name>
+    </element>
+    <element identifier="bp-grant" xsi:type="BusinessProcess">
+      <name>Grant / Revoke Data Sharing</name>
+      <documentation>Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6.</documentation>
+    </element>
+    <element identifier="bp-record" xsi:type="BusinessProcess">
+      <name>Read Shared Data &amp; Record Stage Event</name>
+      <documentation>Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6.</documentation>
+    </element>
+    <element identifier="bp-publish" xsi:type="BusinessProcess">
+      <name>Verify &amp; Publish Public Trace</name>
+      <documentation>Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6.</documentation>
+    </element>
+    <element identifier="bp-view" xsi:type="BusinessProcess">
+      <name>Scan QR &amp; View Public Trace</name>
+      <documentation>Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6.</documentation>
+    </element>
+    <element identifier="as-verify" xsi:type="ApplicationService">
+      <name>Verify Integrity</name>
+    </element>
+    <element identifier="Membership" xsi:type="DataObject">
+      <name>Membership</name>
+      <documentation>PK membership_id; FK user_id; FK organization_id; role_code; status; valid_from; valid_to. Tổ chức quản lý thành viên của mình.</documentation>
+    </element>
+    <element identifier="af-validate" xsi:type="ApplicationFunction">
+      <name>Validate Event Request</name>
+    </element>
+    <element identifier="af-append" xsi:type="ApplicationFunction">
+      <name>Append Event</name>
+    </element>
+    <element identifier="dev-partner" xsi:type="Device">
+      <name>Partner Browser</name>
+      <documentation>Trình duyệt của tổ chức đối tác: Web UI quản lý lô, grant và sự kiện.</documentation>
+    </element>
+    <element identifier="dev-consumer" xsi:type="Device">
+      <name>Consumer Smartphone</name>
+      <documentation>Quét QR, mở QR / Public Portal qua HTTPS.</documentation>
+    </element>
+    <element identifier="node-iot" xsi:type="Node">
+      <name>IoT Simulator / Gateway</name>
+      <documentation>Sinh dữ liệu cảm biến giả lập (mock IoT, ràng buộc phạm vi dự án).</documentation>
+    </element>
+    <element identifier="art-sensor" xsi:type="Artifact">
+      <name>mock-sensor-producer script</name>
+      <documentation>Gửi POST /v1/iot/readings với device_id, message_id, observed_at.</documentation>
+    </element>
+    <element identifier="net-internet" xsi:type="CommunicationNetwork">
+      <name>Internet (HTTPS / TLS)</name>
+    </element>
+    <element identifier="node-gateway" xsi:type="Node">
+      <name>Edge / API Gateway Node</name>
+    </element>
+    <element identifier="sw-gateway" xsi:type="SystemSoftware">
+      <name>API Gateway / Reverse Proxy</name>
+    </element>
+    <element identifier="tf-edge" xsi:type="TechnologyFunction">
+      <name>TLS Termination, Token Check, Rate Limit &amp; Routing</name>
+      <documentation>Gắn correlation_id; trả 401 khi token không hợp lệ (Tab 1 §5.5).</documentation>
+    </element>
+    <element identifier="ti-https" xsi:type="TechnologyInterface">
+      <name>HTTPS :443 Endpoint</name>
+    </element>
+    <element identifier="ts-api" xsi:type="TechnologyService">
+      <name>API Routing Service</name>
+    </element>
+    <element identifier="node-app" xsi:type="Node">
+      <name>Application Runtime Node</name>
+      <documentation>Thực thi các application service ở C-02.</documentation>
+    </element>
+    <element identifier="sw-container" xsi:type="SystemSoftware">
+      <name>Container Runtime</name>
+      <documentation>[CẦN XÁC NHẬN] Công nghệ runtime thực tế của prototype.</documentation>
+    </element>
+    <element identifier="art-services" xsi:type="Artifact">
+      <name>traceability-services image</name>
+      <documentation>Gói triển khai các component C-02: Identity, Authorization, Sharing, Batch &amp; Traceability, Integrity, IoT Ingestion, Certificate, Audit, QR Portal.</documentation>
+    </element>
+    <element identifier="node-db" xsi:type="Node">
+      <name>Database Node</name>
+    </element>
+    <element identifier="sw-postgres" xsi:type="SystemSoftware">
+      <name>PostgreSQL (RLS tùy chọn)</name>
+      <documentation>Tab 1 §6.1: PostgreSQL hoặc DB quan hệ tương đương. Row-Level Security là lớp phòng vệ bổ sung.</documentation>
+    </element>
+    <element identifier="art-schema" xsi:type="Artifact">
+      <name>relational schema (tenant, grant, batch, metadata)</name>
+    </element>
+    <element identifier="art-eventstore" xsi:type="Artifact">
+      <name>append-only event table + hash chain</name>
+      <documentation>Event/Integrity Store. [CẦN XÁC NHẬN] Đặt cùng DBMS hay tách kho riêng.</documentation>
+    </element>
+    <element identifier="path-internal" xsi:type="Path">
+      <name>Internal Service Path</name>
+    </element>
+    <element identifier="node-audit" xsi:type="Node">
+      <name>Audit &amp; Monitoring Node</name>
+    </element>
+    <element identifier="art-auditstore" xsi:type="Artifact">
+      <name>audit store + dashboard</name>
+      <documentation>Lưu AuditRecord ALLOW/DENY, cấp/thu hồi grant, đính chính.</documentation>
+    </element>
+    <element identifier="net-private" xsi:type="CommunicationNetwork">
+      <name>Private Platform Network</name>
+    </element>
+    <element identifier="zone-public" xsi:type="Grouping">
+      <name>Public Zone</name>
+      <documentation>QR / Public Portal chỉ truy cập PublicTraceProfile. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6).</documentation>
+    </element>
+    <element identifier="zone-edge" xsi:type="Grouping">
+      <name>Edge Zone</name>
+      <documentation>API Gateway, TLS termination, rate limiting, xác thực token. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6).</documentation>
+    </element>
+    <element identifier="zone-app" xsi:type="Grouping">
+      <name>Application Zone</name>
+      <documentation>Organization, Sharing, Authorization, Batch/Event, Integrity, Audit. Mỗi request mang organization context; quyền liên tenant chỉ qua SharingGrant, mặc định từ chối. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6).</documentation>
+    </element>
+    <element identifier="zone-data" xsi:type="Grouping">
+      <name>Data Zone</name>
+      <documentation>Dữ liệu nghiệp vụ, event store, grant registry, audit store với quyền đọc/ghi riêng. Truy vấn nội bộ ràng buộc tenant. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6).</documentation>
+    </element>
+    <element identifier="ac-webui" xsi:type="ApplicationComponent">
+      <name>Partner Web UI</name>
+      <documentation>Giao diện của tổ chức đối tác. Ẩn nút trên UI không phải biện pháp bảo vệ; quyền kiểm tra ở server-side (Tab 1 §4.2).</documentation>
+    </element>
+    <element identifier="ac-gateway" xsi:type="ApplicationComponent">
+      <name>API Gateway</name>
+      <documentation>Xác thực token, lấy organization context phía server, gắn correlation_id, định tuyến (Tab 1 §5.3, §5.5).</documentation>
+    </element>
+    <element identifier="ac-identity" xsi:type="ApplicationComponent">
+      <name>Organization &amp; Identity Service</name>
+      <documentation>Tổ chức, người dùng, membership, token.</documentation>
     </element>
   </elements>
   <relationships>
-    <relationship identifier="farm-and-cross-org" source="stakeholder-farm" target="driver-cross-org" xsi:type="Association" />
-    <relationship identifier="cross-org-influences-sharing" source="driver-cross-org" target="goal-controlled-sharing" xsi:type="Influence" />
-    <relationship identifier="least-privilege-influences-FR-04" source="principle-least-privilege" target="FR-04" xsi:type="Influence" />
-    <relationship identifier="roadmap-to-transition-1" source="plateau-baseline" target="plateau-transition-1" xsi:type="Triggering" />
-    <relationship identifier="M1-enables-transition-1" source="M1" target="plateau-transition-1" xsi:type="Triggering" />
-    <relationship identifier="roadmap-to-transition-2" source="plateau-transition-1" target="plateau-transition-2" xsi:type="Triggering" />
-    <relationship identifier="M2-enables-transition-2" source="M2" target="plateau-transition-2" xsi:type="Triggering" />
-    <relationship identifier="roadmap-to-trace-integrity" source="plateau-transition-2" target="plateau-trace-integrity" xsi:type="Triggering" />
-    <relationship identifier="M3-enables-trace-integrity" source="M3" target="plateau-trace-integrity" xsi:type="Triggering" />
-    <relationship identifier="roadmap-to-target" source="plateau-trace-integrity" target="plateau-target" xsi:type="Triggering" />
-    <relationship identifier="M4-enables-target" source="M4" target="plateau-target" xsi:type="Triggering" />
-    <relationship identifier="gap-01-work-package" source="G-01" target="WP-01" xsi:type="Association" />
-    <relationship identifier="work-package-01-realizes-output" source="WP-01" target="deliverable-01" xsi:type="Realization" />
-    <relationship identifier="gap-01-plateau-baseline" source="G-01" target="plateau-baseline" xsi:type="Association" />
-    <relationship identifier="gap-01-plateau-transition-1" source="G-01" target="plateau-transition-1" xsi:type="Association" />
-    <relationship identifier="output-01-realizes-transition-1" source="deliverable-01" target="plateau-transition-1" xsi:type="Realization" />
-    <relationship identifier="gap-02-work-package" source="G-02" target="WP-03" xsi:type="Association" />
-    <relationship identifier="work-package-02-realizes-output" source="WP-02" target="deliverable-02" xsi:type="Realization" />
-    <relationship identifier="gap-02-plateau-transition-1" source="G-02" target="plateau-transition-1" xsi:type="Association" />
-    <relationship identifier="gap-02-plateau-transition-2" source="G-02" target="plateau-transition-2" xsi:type="Association" />
-    <relationship identifier="output-02-realizes-transition-2" source="deliverable-02" target="plateau-transition-1" xsi:type="Realization" />
-    <relationship identifier="gap-03-work-package" source="G-03" target="WP-04" xsi:type="Association" />
-    <relationship identifier="work-package-03-realizes-output" source="WP-03" target="deliverable-03" xsi:type="Realization" />
-    <relationship identifier="gap-03-plateau-transition-2" source="G-03" target="plateau-transition-2" xsi:type="Association" />
-    <relationship identifier="gap-03-plateau-trace-integrity" source="G-03" target="plateau-trace-integrity" xsi:type="Association" />
-    <relationship identifier="output-03-realizes-trace-integrity" source="deliverable-03" target="plateau-transition-2" xsi:type="Realization" />
-    <relationship identifier="gap-04-work-package" source="G-04" target="WP-04" xsi:type="Association" />
-    <relationship identifier="work-package-04-realizes-output" source="WP-04" target="deliverable-04" xsi:type="Realization" />
-    <relationship identifier="gap-04-plateau-transition-2" source="G-04" target="plateau-transition-2" xsi:type="Association" />
-    <relationship identifier="gap-04-plateau-trace-integrity" source="G-04" target="plateau-trace-integrity" xsi:type="Association" />
-    <relationship identifier="output-04-realizes-trace-integrity" source="deliverable-04" target="plateau-trace-integrity" xsi:type="Realization" />
-    <relationship identifier="gap-05-work-package" source="G-05" target="WP-05" xsi:type="Association" />
-    <relationship identifier="work-package-05-realizes-output" source="WP-05" target="deliverable-05" xsi:type="Realization" />
-    <relationship identifier="gap-05-plateau-trace-integrity" source="G-05" target="plateau-trace-integrity" xsi:type="Association" />
-    <relationship identifier="gap-05-plateau-target" source="G-05" target="plateau-target" xsi:type="Association" />
-    <relationship identifier="output-05-realizes-target" source="deliverable-05" target="plateau-target" xsi:type="Realization" />
-    <relationship identifier="gap-06-work-package" source="G-06" target="WP-06" xsi:type="Association" />
-    <relationship identifier="work-package-06-realizes-output" source="WP-06" target="deliverable-06" xsi:type="Realization" />
-    <relationship identifier="gap-06-plateau-trace-integrity" source="G-06" target="plateau-trace-integrity" xsi:type="Association" />
-    <relationship identifier="gap-06-plateau-target" source="G-06" target="plateau-target" xsi:type="Association" />
-    <relationship identifier="output-06-realizes-target" source="deliverable-06" target="plateau-target" xsi:type="Realization" />
-    <relationship identifier="WP-01-precedes-WP-03" source="WP-01" target="WP-03" xsi:type="Triggering" />
-    <relationship identifier="WP-02-precedes-WP-03" source="WP-02" target="WP-03" xsi:type="Triggering" />
-    <relationship identifier="WP-02-precedes-WP-04" source="WP-02" target="WP-04" xsi:type="Triggering" />
-    <relationship identifier="WP-03-precedes-WP-04" source="WP-03" target="WP-04" xsi:type="Triggering" />
-    <relationship identifier="WP-02-precedes-WP-05" source="WP-02" target="WP-05" xsi:type="Triggering" />
-    <relationship identifier="WP-04-precedes-WP-05" source="WP-04" target="WP-05" xsi:type="Triggering" />
-    <relationship identifier="WP-03-precedes-WP-06" source="WP-03" target="WP-06" xsi:type="Triggering" />
-    <relationship identifier="WP-04-precedes-WP-06" source="WP-04" target="WP-06" xsi:type="Triggering" />
-    <relationship identifier="WP-05-precedes-WP-06" source="WP-05" target="WP-06" xsi:type="Triggering" />
-    <relationship identifier="gap-07-work-package" source="G-07" target="WP-02" xsi:type="Association" />
-    <relationship identifier="gap-07-plateau-baseline" source="G-07" target="plateau-baseline" xsi:type="Association" />
-    <relationship identifier="gap-07-plateau-transition-1" source="G-07" target="plateau-transition-1" xsi:type="Association" />
+    <relationship identifier="r-asso-x-s-farm-organization-x-d-controlled-data-exchange" source="x-s-farm-organization" target="x-d-controlled-data-exchange" xsi:type="Association" />
+    <relationship identifier="r-asso-x-s-processor-x-d-controlled-data-exchange" source="x-s-processor" target="x-d-controlled-data-exchange" xsi:type="Association" />
+    <relationship identifier="r-asso-x-s-platform-operator-x-d-data-accountability" source="x-s-platform-operator" target="x-d-data-accountability" xsi:type="Association" />
+    <relationship identifier="r-asso-x-s-consumer-x-d-trusted-traceability" source="x-s-consumer" target="x-d-trusted-traceability" xsi:type="Association" />
+    <relationship identifier="r-infl-x-d-controlled-data-exchange-x-g-controlled-data-sharing" source="x-d-controlled-data-exchange" target="x-g-controlled-data-sharing" xsi:type="Influence" />
+    <relationship identifier="r-infl-x-d-data-accountability-x-g-traceable-event-history" source="x-d-data-accountability" target="x-g-traceable-event-history" xsi:type="Influence" />
+    <relationship identifier="r-infl-x-d-trusted-traceability-x-g-privacy-preserving-public-trace" source="x-d-trusted-traceability" target="x-g-privacy-preserving-public-trace" xsi:type="Influence" />
+    <relationship identifier="r-real-x-p-data-ownership-x-g-controlled-data-sharing" source="x-p-data-ownership" target="x-g-controlled-data-sharing" xsi:type="Realization" />
+    <relationship identifier="r-real-x-p-least-privilege-x-g-controlled-data-sharing" source="x-p-least-privilege" target="x-g-controlled-data-sharing" xsi:type="Realization" />
+    <relationship identifier="r-real-x-p-append-only-history-x-g-traceable-event-history" source="x-p-append-only-history" target="x-g-traceable-event-history" xsi:type="Realization" />
+    <relationship identifier="r-real-x-p-privacy-by-design-x-g-privacy-preserving-public-trace" source="x-p-privacy-by-design" target="x-g-privacy-preserving-public-trace" xsi:type="Realization" />
+    <relationship identifier="r-infl-x-p-data-ownership-x-r-fr-04-sharing" source="x-p-data-ownership" target="x-r-fr-04-sharing" xsi:type="Influence" />
+    <relationship identifier="r-infl-x-p-least-privilege-x-r-fr-06-authorization" source="x-p-least-privilege" target="x-r-fr-06-authorization" xsi:type="Influence" />
+    <relationship identifier="r-infl-x-p-append-only-history-x-r-fr-08-correction" source="x-p-append-only-history" target="x-r-fr-08-correction" xsi:type="Influence" />
+    <relationship identifier="r-infl-x-p-privacy-by-design-x-r-fr-10-qr-privacy" source="x-p-privacy-by-design" target="x-r-fr-10-qr-privacy" xsi:type="Influence" />
+    <relationship identifier="r-real-ac-sharing-x-r-fr-04-sharing" source="ac-sharing" target="x-r-fr-04-sharing" xsi:type="Realization" />
+    <relationship identifier="r-real-ac-authz-x-r-fr-06-authorization" source="ac-authz" target="x-r-fr-06-authorization" xsi:type="Realization" />
+    <relationship identifier="r-real-ac-trace-x-r-fr-08-correction" source="ac-trace" target="x-r-fr-08-correction" xsi:type="Realization" />
+    <relationship identifier="r-real-ac-qr-x-r-fr-10-qr-privacy" source="ac-qr" target="x-r-fr-10-qr-privacy" xsi:type="Realization" />
+    <relationship identifier="r-assi-x-ba-consumer-br-public-user" source="x-ba-consumer" target="br-public-user" xsi:type="Assignment" />
+    <relationship identifier="r-assi-x-ba-farm-organization-br-farm-owner" source="x-ba-farm-organization" target="br-farm-owner" xsi:type="Assignment" />
+    <relationship identifier="r-assi-x-ba-processor-organization-br-processor" source="x-ba-processor-organization" target="br-processor" xsi:type="Assignment" />
+    <relationship identifier="r-assi-x-ba-platform-operator-br-platform-admin" source="x-ba-platform-operator" target="br-platform-admin" xsi:type="Assignment" />
+    <relationship identifier="r-aggr-x-bc-cross-organization-traceability-collabor-br-farm-owner" source="x-bc-cross-organization-traceability-collabor" target="br-farm-owner" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-x-bc-cross-organization-traceability-collabor-br-processor" source="x-bc-cross-organization-traceability-collabor" target="br-processor" xsi:type="Aggregation" />
+    <relationship identifier="r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org" source="x-bc-cross-organization-traceability-collabor" target="bp-cross-org" xsi:type="Assignment" />
+    <relationship identifier="r-real-bp-cross-org-x-bs-controlled-traceability-information-serv" source="bp-cross-org" target="x-bs-controlled-traceability-information-serv" xsi:type="Realization" />
+    <relationship identifier="r-real-bp-cross-org-x-bs-public-traceability-information-service" source="bp-cross-org" target="x-bs-public-traceability-information-service" xsi:type="Realization" />
+    <relationship identifier="r-serv-x-bs-public-traceability-information-service-br-public-user" source="x-bs-public-traceability-information-service" target="br-public-user" xsi:type="Serving" />
+    <relationship identifier="r-serv-x-bs-controlled-traceability-information-serv-x-bc-cross-organization-traceability-collabor" source="x-bs-controlled-traceability-information-serv" target="x-bc-cross-organization-traceability-collabor" xsi:type="Serving" />
+    <relationship identifier="r-assi-x-bi-public-qr-access-interface-x-bs-public-traceability-information-service" source="x-bi-public-qr-access-interface" target="x-bs-public-traceability-information-service" xsi:type="Assignment" />
+    <relationship identifier="r-assi-x-bi-traceability-access-portal-x-bs-controlled-traceability-information-serv" source="x-bi-traceability-access-portal" target="x-bs-controlled-traceability-information-serv" xsi:type="Assignment" />
+    <relationship identifier="r-acce-bp-cross-org-bo-data-sharing-agreement" source="bp-cross-org" target="bo-data-sharing-agreement" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-acce-bp-cross-org-bo-batch-record" source="bp-cross-org" target="bo-batch-record" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-acce-bp-cross-org-bo-supply-chain-event" source="bp-cross-org" target="bo-supply-chain-event" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-acce-bp-cross-org-bo-public-traceability-record" source="bp-cross-org" target="bo-public-traceability-record" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-trig-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh-x-p-p1-n-n-t-ng-nh-danh-v-l" source="x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh" target="x-p-p1-n-n-t-ng-nh-danh-v-l" xsi:type="Triggering" />
+    <relationship identifier="r-trig-x-p-p1-n-n-t-ng-nh-danh-v-l-x-p-p2-chia-s-c-ki-m-so-t" source="x-p-p1-n-n-t-ng-nh-danh-v-l" target="x-p-p2-chia-s-c-ki-m-so-t" xsi:type="Triggering" />
+    <relationship identifier="r-trig-x-p-p2-chia-s-c-ki-m-so-t-x-p-p3-truy-xu-t-c-ki-m-ch-ng" source="x-p-p2-chia-s-c-ki-m-so-t" target="x-p-p3-truy-xu-t-c-ki-m-ch-ng" xsi:type="Triggering" />
+    <relationship identifier="r-trig-x-p-p3-truy-xu-t-c-ki-m-ch-ng-x-p-p4-target-qr-v-v-n-h-nh" source="x-p-p3-truy-xu-t-c-ki-m-ch-ng" target="x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Triggering" />
+    <relationship identifier="r-real-x-d-nh-danh-membership-v-ng-c-nh-tenant-x-p-p1-n-n-t-ng-nh-danh-v-l" source="x-d-nh-danh-membership-v-ng-c-nh-tenant" target="x-p-p1-n-n-t-ng-nh-danh-v-l" xsi:type="Realization" />
+    <relationship identifier="r-real-x-wp-p1-wp-01-n-n-t-ng-nh-danh-x-d-nh-danh-membership-v-ng-c-nh-tenant" source="x-wp-p1-wp-01-n-n-t-ng-nh-danh" target="x-d-nh-danh-membership-v-ng-c-nh-tenant" xsi:type="Realization" />
+    <relationship identifier="r-asso-x-g-g-01-nh-danh-ph-n-t-n-x-wp-p1-wp-01-n-n-t-ng-nh-danh" source="x-g-g-01-nh-danh-ph-n-t-n" target="x-wp-p1-wp-01-n-n-t-ng-nh-danh" xsi:type="Association" />
+    <relationship identifier="r-real-x-d-sharing-registry-v-policy-x-p-p2-chia-s-c-ki-m-so-t" source="x-d-sharing-registry-v-policy" target="x-p-p2-chia-s-c-ki-m-so-t" xsi:type="Realization" />
+    <relationship identifier="r-real-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy-x-d-sharing-registry-v-policy" source="x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" target="x-d-sharing-registry-v-policy" xsi:type="Realization" />
+    <relationship identifier="r-asso-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" source="x-g-g-02-chia-s-th-c-ng-kh-thu-h-i" target="x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" xsi:type="Association" />
+    <relationship identifier="r-real-x-d-kho-to-n-v-n-audit-v-iot-mock-x-p-p3-truy-xu-t-c-ki-m-ch-ng" source="x-d-kho-to-n-v-n-audit-v-iot-mock" target="x-p-p3-truy-xu-t-c-ki-m-ch-ng" xsi:type="Realization" />
+    <relationship identifier="r-real-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t-x-d-kho-to-n-v-n-audit-v-iot-mock" source="x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" target="x-d-kho-to-n-v-n-audit-v-iot-mock" xsi:type="Realization" />
+    <relationship identifier="r-asso-x-g-g-03-l-ch-s-s-a-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" source="x-g-g-03-l-ch-s-s-a" target="x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" xsi:type="Association" />
+    <relationship identifier="r-real-x-d-publictraceprofile-v-qr-x-p-p4-target-qr-v-v-n-h-nh" source="x-d-publictraceprofile-v-qr" target="x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Realization" />
+    <relationship identifier="r-real-x-wp-p4-wp-05-c-ng-b-truy-xu-t-x-d-publictraceprofile-v-qr" source="x-wp-p4-wp-05-c-ng-b-truy-xu-t" target="x-d-publictraceprofile-v-qr" xsi:type="Realization" />
+    <relationship identifier="r-asso-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng-x-wp-p4-wp-05-c-ng-b-truy-xu-t" source="x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng" target="x-wp-p4-wp-05-c-ng-b-truy-xu-t" xsi:type="Association" />
+    <relationship identifier="r-trig-x-ie-i-chi-u-qr-di-n-t-p-v-demo-x-p-p4-target-qr-v-v-n-h-nh" source="x-ie-i-chi-u-qr-di-n-t-p-v-demo" target="x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Triggering" />
+    <relationship identifier="r-real-SharingGrant-bo-data-sharing-agreement" source="SharingGrant" target="bo-data-sharing-agreement" xsi:type="Realization" />
+    <relationship identifier="r-real-Batch-bo-batch-record" source="Batch" target="bo-batch-record" xsi:type="Realization" />
+    <relationship identifier="r-real-TraceEvent-bo-supply-chain-event" source="TraceEvent" target="bo-supply-chain-event" xsi:type="Realization" />
+    <relationship identifier="r-real-PublicTraceProfile-bo-public-traceability-record" source="PublicTraceProfile" target="bo-public-traceability-record" xsi:type="Realization" />
+    <relationship identifier="r-asso-Organization-SharingGrant" source="Organization" target="SharingGrant" xsi:type="Association">
+      <name>grantor / grantee</name>
+      <documentation>SharingGrant.grantor_org_id</documentation>
+    </relationship>
+    <relationship identifier="r-asso-SharingGrant-Batch" source="SharingGrant" target="Batch" xsi:type="Association">
+      <name>resource scope</name>
+      <documentation>resource_type = BATCH, resource_id = batch_id. Grant theo lô, không theo toàn tenant.</documentation>
+    </relationship>
+    <relationship identifier="r-asso-Batch-TraceEvent" source="Batch" target="TraceEvent" xsi:type="Association">
+      <name>1 : N</name>
+    </relationship>
+    <relationship identifier="r-asso-TraceEvent-CorrectionEvent" source="TraceEvent" target="CorrectionEvent" xsi:type="Association">
+      <name>1 : 0..N</name>
+      <documentation>CorrectionEvent.reference_event_id</documentation>
+    </relationship>
+    <relationship identifier="r-asso-Organization-AuditRecord" source="Organization" target="AuditRecord" xsi:type="Association">
+      <name>1 : N</name>
+      <documentation>AuditRecord.organization_id; tham chiếu tài nguyên qua resource_type/resource_id và correlation_id.</documentation>
+    </relationship>
+    <relationship identifier="r-asso-Organization-Batch" source="Organization" target="Batch" xsi:type="Association">
+      <name>owner / tham gia (Participation)</name>
+      <documentation>Một Organization sở hữu nhiều Batch (1 : N); nhiều Organization tham gia một Batch qua SupplyChainParticipation (N : M, chi tiết ở ERD).</documentation>
+    </relationship>
+    <relationship identifier="r-asso-Batch-PublicTraceProfile" source="Batch" target="PublicTraceProfile" xsi:type="Association">
+      <name>1 : N (phiên bản)</name>
+    </relationship>
+    <relationship identifier="r-assi-acol-sharing-aint-cross-org" source="acol-sharing" target="aint-cross-org" xsi:type="Assignment" />
+    <relationship identifier="r-aggr-acol-sharing-ac-sharing" source="acol-sharing" target="ac-sharing" xsi:type="Aggregation" />
+    <relationship identifier="r-assi-ac-sharing-af-grant" source="ac-sharing" target="af-grant" xsi:type="Assignment" />
+    <relationship identifier="r-aggr-acol-sharing-ac-audit" source="acol-sharing" target="ac-audit" xsi:type="Aggregation" />
+    <relationship identifier="r-assi-ac-audit-af-audit" source="ac-audit" target="af-audit" xsi:type="Assignment" />
+    <relationship identifier="r-aggr-acol-sharing-ac-authz" source="acol-sharing" target="ac-authz" xsi:type="Aggregation" />
+    <relationship identifier="r-assi-ac-authz-af-evaluate" source="ac-authz" target="af-evaluate" xsi:type="Assignment" />
+    <relationship identifier="r-aggr-acol-sharing-ac-trace" source="acol-sharing" target="ac-trace" xsi:type="Aggregation" />
+    <relationship identifier="r-assi-ac-trace-af-event" source="ac-trace" target="af-event" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ac-integrity-af-hash" source="ac-integrity" target="af-hash" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ac-qr-af-public" source="ac-qr" target="af-public" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-grant-as-grant" source="af-grant" target="as-grant" xsi:type="Realization" />
+    <relationship identifier="r-real-af-evaluate-as-authorize" source="af-evaluate" target="as-authorize" xsi:type="Realization" />
+    <relationship identifier="r-real-af-event-as-append" source="af-event" target="as-append" xsi:type="Realization" />
+    <relationship identifier="r-real-af-hash-as-hash" source="af-hash" target="as-hash" xsi:type="Realization" />
+    <relationship identifier="r-real-af-public-as-public" source="af-public" target="as-public" xsi:type="Realization" />
+    <relationship identifier="r-assi-ai-sharing-as-grant" source="ai-sharing" target="as-grant" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ai-batch-as-append" source="ai-batch" target="as-append" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ai-public-as-public" source="ai-public" target="as-public" xsi:type="Assignment" />
+    <relationship identifier="r-serv-as-authorize-ac-trace" source="as-authorize" target="ac-trace" xsi:type="Serving" />
+    <relationship identifier="r-serv-as-hash-ac-trace" source="as-hash" target="ac-trace" xsi:type="Serving" />
+    <relationship identifier="r-flow-af-evaluate-af-audit" source="af-evaluate" target="af-audit" xsi:type="Flow">
+      <name>ALLOW / DENY</name>
+    </relationship>
+    <relationship identifier="r-acce-af-grant-SharingGrant" source="af-grant" target="SharingGrant" xsi:type="Access" accessType="ReadWrite" />
+    <relationship identifier="r-acce-af-audit-AuditRecord" source="af-audit" target="AuditRecord" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-acce-af-event-TraceEvent" source="af-event" target="TraceEvent" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-acce-af-hash-TraceEvent" source="af-hash" target="TraceEvent" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-acce-af-public-PublicTraceProfile" source="af-public" target="PublicTraceProfile" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-comp-bp-cross-org-bp-grant" source="bp-cross-org" target="bp-grant" xsi:type="Composition" />
+    <relationship identifier="r-comp-bp-cross-org-bp-record" source="bp-cross-org" target="bp-record" xsi:type="Composition" />
+    <relationship identifier="r-comp-bp-cross-org-bp-publish" source="bp-cross-org" target="bp-publish" xsi:type="Composition" />
+    <relationship identifier="r-comp-bp-cross-org-bp-view" source="bp-cross-org" target="bp-view" xsi:type="Composition" />
+    <relationship identifier="r-trig-bp-grant-bp-record" source="bp-grant" target="bp-record" xsi:type="Triggering" />
+    <relationship identifier="r-trig-bp-record-bp-publish" source="bp-record" target="bp-publish" xsi:type="Triggering" />
+    <relationship identifier="r-trig-bp-publish-bp-view" source="bp-publish" target="bp-view" xsi:type="Triggering" />
+    <relationship identifier="r-assi-br-farm-owner-bp-grant" source="br-farm-owner" target="bp-grant" xsi:type="Assignment" />
+    <relationship identifier="r-assi-br-processor-bp-record" source="br-processor" target="bp-record" xsi:type="Assignment" />
+    <relationship identifier="r-assi-br-platform-admin-bp-publish" source="br-platform-admin" target="bp-publish" xsi:type="Assignment" />
+    <relationship identifier="r-assi-br-public-user-bp-view" source="br-public-user" target="bp-view" xsi:type="Assignment" />
+    <relationship identifier="r-serv-as-grant-bp-grant" source="as-grant" target="bp-grant" xsi:type="Serving" />
+    <relationship identifier="r-assi-ac-sharing-af-grant-2" source="ac-sharing" target="af-grant" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-grant-as-grant-2" source="af-grant" target="as-grant" xsi:type="Realization" />
+    <relationship identifier="r-serv-as-authorize-bp-record" source="as-authorize" target="bp-record" xsi:type="Serving" />
+    <relationship identifier="r-assi-ac-authz-af-evaluate-2" source="ac-authz" target="af-evaluate" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-evaluate-as-authorize-2" source="af-evaluate" target="as-authorize" xsi:type="Realization" />
+    <relationship identifier="r-serv-as-append-bp-record" source="as-append" target="bp-record" xsi:type="Serving" />
+    <relationship identifier="r-assi-ac-trace-af-event-2" source="ac-trace" target="af-event" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-event-as-append-2" source="af-event" target="as-append" xsi:type="Realization" />
+    <relationship identifier="r-serv-as-verify-bp-publish" source="as-verify" target="bp-publish" xsi:type="Serving" />
+    <relationship identifier="r-assi-ac-integrity-af-hash-2" source="ac-integrity" target="af-hash" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-hash-as-verify" source="af-hash" target="as-verify" xsi:type="Realization" />
+    <relationship identifier="r-serv-as-public-bp-view" source="as-public" target="bp-view" xsi:type="Serving" />
+    <relationship identifier="r-assi-ac-qr-af-public-2" source="ac-qr" target="af-public" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-public-as-public-2" source="af-public" target="as-public" xsi:type="Realization" />
+    <relationship identifier="r-assi-ac-authz-af-evaluate-3" source="ac-authz" target="af-evaluate" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ac-audit-af-audit-2" source="ac-audit" target="af-audit" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ac-integrity-af-hash-3" source="ac-integrity" target="af-hash" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ac-trace-af-validate" source="ac-trace" target="af-validate" xsi:type="Assignment" />
+    <relationship identifier="r-assi-ac-trace-af-append" source="ac-trace" target="af-append" xsi:type="Assignment" />
+    <relationship identifier="r-real-af-evaluate-as-authorize-3" source="af-evaluate" target="as-authorize" xsi:type="Realization" />
+    <relationship identifier="r-real-af-hash-as-hash-2" source="af-hash" target="as-hash" xsi:type="Realization" />
+    <relationship identifier="r-serv-as-authorize-af-validate" source="as-authorize" target="af-validate" xsi:type="Serving" />
+    <relationship identifier="r-serv-as-hash-af-append" source="as-hash" target="af-append" xsi:type="Serving" />
+    <relationship identifier="r-flow-af-evaluate-af-audit-2" source="af-evaluate" target="af-audit" xsi:type="Flow">
+      <name>ALLOW / DENY + reason_code</name>
+    </relationship>
+    <relationship identifier="r-trig-af-validate-af-append" source="af-validate" target="af-append" xsi:type="Triggering">
+      <name>ALLOW</name>
+    </relationship>
+    <relationship identifier="r-acce-af-evaluate-Membership" source="af-evaluate" target="Membership" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-acce-af-evaluate-SharingGrant" source="af-evaluate" target="SharingGrant" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-acce-af-validate-SharingGrant" source="af-validate" target="SharingGrant" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-acce-af-validate-Batch" source="af-validate" target="Batch" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-acce-af-validate-TraceEvent" source="af-validate" target="TraceEvent" xsi:type="Access" accessType="Read" />
+    <relationship identifier="r-acce-af-append-TraceEvent" source="af-append" target="TraceEvent" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-acce-af-audit-AuditRecord-2" source="af-audit" target="AuditRecord" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-assi-node-iot-art-sensor" source="node-iot" target="art-sensor" xsi:type="Assignment" />
+    <relationship identifier="r-asso-dev-partner-net-internet" source="dev-partner" target="net-internet" xsi:type="Association" />
+    <relationship identifier="r-asso-dev-consumer-net-internet" source="dev-consumer" target="net-internet" xsi:type="Association" />
+    <relationship identifier="r-asso-node-iot-net-internet" source="node-iot" target="net-internet" xsi:type="Association" />
+    <relationship identifier="r-comp-node-gateway-sw-gateway" source="node-gateway" target="sw-gateway" xsi:type="Composition" />
+    <relationship identifier="r-assi-node-gateway-tf-edge" source="node-gateway" target="tf-edge" xsi:type="Assignment" />
+    <relationship identifier="r-asso-net-internet-node-gateway" source="net-internet" target="node-gateway" xsi:type="Association">
+      <name>HTTPS</name>
+    </relationship>
+    <relationship identifier="r-real-tf-edge-ts-api" source="tf-edge" target="ts-api" xsi:type="Realization" />
+    <relationship identifier="r-assi-ti-https-ts-api" source="ti-https" target="ts-api" xsi:type="Assignment" />
+    <relationship identifier="r-comp-node-app-sw-container" source="node-app" target="sw-container" xsi:type="Composition" />
+    <relationship identifier="r-assi-sw-container-art-services" source="sw-container" target="art-services" xsi:type="Assignment" />
+    <relationship identifier="r-comp-node-db-sw-postgres" source="node-db" target="sw-postgres" xsi:type="Composition" />
+    <relationship identifier="r-assi-sw-postgres-art-schema" source="sw-postgres" target="art-schema" xsi:type="Assignment" />
+    <relationship identifier="r-assi-sw-postgres-art-eventstore" source="sw-postgres" target="art-eventstore" xsi:type="Assignment" />
+    <relationship identifier="r-asso-path-internal-node-gateway" source="path-internal" target="node-gateway" xsi:type="Association" />
+    <relationship identifier="r-asso-path-internal-node-app" source="path-internal" target="node-app" xsi:type="Association" />
+    <relationship identifier="r-asso-path-internal-node-db" source="path-internal" target="node-db" xsi:type="Association" />
+    <relationship identifier="r-assi-node-audit-art-auditstore" source="node-audit" target="art-auditstore" xsi:type="Assignment" />
+    <relationship identifier="r-asso-path-internal-node-audit" source="path-internal" target="node-audit" xsi:type="Association" />
+    <relationship identifier="r-real-net-private-path-internal" source="net-private" target="path-internal" xsi:type="Realization" />
+    <relationship identifier="r-aggr-zone-public-ac-webui" source="zone-public" target="ac-webui" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-public-ac-qr" source="zone-public" target="ac-qr" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-edge-ac-gateway" source="zone-edge" target="ac-gateway" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-app-ac-authz" source="zone-app" target="ac-authz" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-app-ac-audit" source="zone-app" target="ac-audit" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-app-ac-trace" source="zone-app" target="ac-trace" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-app-ac-identity" source="zone-app" target="ac-identity" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-data-AuditRecord" source="zone-data" target="AuditRecord" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-data-SharingGrant" source="zone-data" target="SharingGrant" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-data-TraceEvent" source="zone-data" target="TraceEvent" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-zone-data-PublicTraceProfile" source="zone-data" target="PublicTraceProfile" xsi:type="Aggregation" />
+    <relationship identifier="r-flow-ac-webui-ac-gateway" source="ac-webui" target="ac-gateway" xsi:type="Flow">
+      <name>1. HTTPS + token</name>
+    </relationship>
+    <relationship identifier="r-serv-ac-identity-ac-gateway" source="ac-identity" target="ac-gateway" xsi:type="Serving">
+      <name>2. token + org context</name>
+    </relationship>
+    <relationship identifier="r-serv-ac-authz-ac-gateway" source="ac-authz" target="ac-gateway" xsi:type="Serving">
+      <name>3. ALLOW / DENY</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-gateway-ac-trace" source="ac-gateway" target="ac-trace" xsi:type="Flow">
+      <name>4. chỉ khi ALLOW</name>
+    </relationship>
+    <relationship identifier="r-flow-ac-authz-ac-audit" source="ac-authz" target="ac-audit" xsi:type="Flow">
+      <name>ALLOW + DENY</name>
+    </relationship>
+    <relationship identifier="r-acce-ac-audit-AuditRecord" source="ac-audit" target="AuditRecord" xsi:type="Access" accessType="Write" />
+    <relationship identifier="r-acce-ac-authz-SharingGrant" source="ac-authz" target="SharingGrant" xsi:type="Access" accessType="Read">
+      <name>tra cứu grant</name>
+    </relationship>
+    <relationship identifier="r-acce-ac-trace-TraceEvent" source="ac-trace" target="TraceEvent" xsi:type="Access" accessType="Write">
+      <name>append-only</name>
+    </relationship>
+    <relationship identifier="r-acce-ac-qr-PublicTraceProfile" source="ac-qr" target="PublicTraceProfile" xsi:type="Access" accessType="Read">
+      <name>chỉ trường D3 đã duyệt</name>
+    </relationship>
   </relationships>
   <views>
     <diagrams>
       <view identifier="A-01" xsi:type="Diagram">
-        <name>A-01 Motivation &amp; Solution Concept — bản khởi tạo</name>
-        <documentation>Bản mẫu một phần theo Tab 2 mục D1. Hoàn thiện các stakeholder, mục tiêu, yêu cầu và ràng buộc theo phạm vi báo cáo.</documentation>
-        <node identifier="a01-farm" elementRef="stakeholder-farm" x="30" y="30" w="180" h="60" xsi:type="Element" />
-        <node identifier="a01-driver" elementRef="driver-cross-org" x="280" y="30" w="195" h="65" xsi:type="Element" />
-        <node identifier="a01-sharing" elementRef="goal-controlled-sharing" x="550" y="30" w="180" h="60" xsi:type="Element" />
-        <node identifier="a01-principle" elementRef="principle-least-privilege" x="550" y="145" w="180" h="60" xsi:type="Element" />
-        <node identifier="a01-req" elementRef="FR-04" x="550" y="265" w="180" h="60" xsi:type="Element" />
-        <connection identifier="a01-farm-to-driver" source="a01-farm" target="a01-driver" relationshipRef="farm-and-cross-org" xsi:type="Relationship" />
-        <connection identifier="a01-driver-to-sharing" source="a01-driver" target="a01-sharing" relationshipRef="cross-org-influences-sharing" xsi:type="Relationship" />
-        <connection identifier="a01-principle-to-req" source="a01-principle" target="a01-req" relationshipRef="least-privilege-influences-FR-04" xsi:type="Relationship" />
+        <name>A-01 Motivation &amp; Solution Concept</name>
+        <documentation>Động lực và ý tưởng giải pháp, bản rút gọn (Hình 1). Mỗi cột đọc từ trên xuống: bên liên quan → động lực → mục tiêu → nguyên tắc → yêu cầu → thành phần ứng dụng hiện thực hóa. Tên component theo Tab 1 §5.1, trùng C-02. Ràng buộc dự án ở cột phải.</documentation>
+        <node identifier="a-01-x-s-farm-organization" elementRef="x-s-farm-organization" x="20" y="75" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-s-processor" elementRef="x-s-processor" x="230" y="75" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-s-platform-operator" elementRef="x-s-platform-operator" x="440" y="75" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-s-consumer" elementRef="x-s-consumer" x="650" y="75" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-d-controlled-data-exchange" elementRef="x-d-controlled-data-exchange" x="20" y="195" w="390" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-d-data-accountability" elementRef="x-d-data-accountability" x="440" y="195" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-d-trusted-traceability" elementRef="x-d-trusted-traceability" x="650" y="195" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-g-controlled-data-sharing" elementRef="x-g-controlled-data-sharing" x="20" y="315" w="390" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-g-traceable-event-history" elementRef="x-g-traceable-event-history" x="440" y="315" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-g-privacy-preserving-public-trace" elementRef="x-g-privacy-preserving-public-trace" x="650" y="315" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-p-data-ownership" elementRef="x-p-data-ownership" x="20" y="435" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-p-least-privilege" elementRef="x-p-least-privilege" x="230" y="435" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-p-append-only-history" elementRef="x-p-append-only-history" x="440" y="435" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-p-privacy-by-design" elementRef="x-p-privacy-by-design" x="650" y="435" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-r-fr-04-sharing" elementRef="x-r-fr-04-sharing" x="20" y="555" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-r-fr-06-authorization" elementRef="x-r-fr-06-authorization" x="230" y="555" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-r-fr-08-correction" elementRef="x-r-fr-08-correction" x="440" y="555" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-r-fr-10-qr-privacy" elementRef="x-r-fr-10-qr-privacy" x="650" y="555" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-ac-sharing" elementRef="ac-sharing" x="20" y="675" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-ac-authz" elementRef="ac-authz" x="230" y="675" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-ac-trace" elementRef="ac-trace" x="440" y="675" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-ac-qr" elementRef="ac-qr" x="650" y="675" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-c-mock-iot" elementRef="x-c-mock-iot" x="890" y="435" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-c-no-public-blockchain" elementRef="x-c-no-public-blockchain" x="890" y="555" w="180" h="60" xsi:type="Element" />
+        <node identifier="a-01-x-c-limited-project-scope-and-team-size" elementRef="x-c-limited-project-scope-and-team-size" x="890" y="675" w="180" h="60" xsi:type="Element" />
+        <connection identifier="a-01-r-asso-x-s-farm-organization-x-d-controlled-data-exchange" source="a-01-x-s-farm-organization" target="a-01-x-d-controlled-data-exchange" relationshipRef="r-asso-x-s-farm-organization-x-d-controlled-data-exchange" xsi:type="Relationship" />
+        <connection identifier="a-01-r-asso-x-s-processor-x-d-controlled-data-exchange" source="a-01-x-s-processor" target="a-01-x-d-controlled-data-exchange" relationshipRef="r-asso-x-s-processor-x-d-controlled-data-exchange" xsi:type="Relationship" />
+        <connection identifier="a-01-r-asso-x-s-platform-operator-x-d-data-accountability" source="a-01-x-s-platform-operator" target="a-01-x-d-data-accountability" relationshipRef="r-asso-x-s-platform-operator-x-d-data-accountability" xsi:type="Relationship" />
+        <connection identifier="a-01-r-asso-x-s-consumer-x-d-trusted-traceability" source="a-01-x-s-consumer" target="a-01-x-d-trusted-traceability" relationshipRef="r-asso-x-s-consumer-x-d-trusted-traceability" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-d-controlled-data-exchange-x-g-controlled-data-sharing" source="a-01-x-d-controlled-data-exchange" target="a-01-x-g-controlled-data-sharing" relationshipRef="r-infl-x-d-controlled-data-exchange-x-g-controlled-data-sharing" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-d-data-accountability-x-g-traceable-event-history" source="a-01-x-d-data-accountability" target="a-01-x-g-traceable-event-history" relationshipRef="r-infl-x-d-data-accountability-x-g-traceable-event-history" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-d-trusted-traceability-x-g-privacy-preserving-public-trace" source="a-01-x-d-trusted-traceability" target="a-01-x-g-privacy-preserving-public-trace" relationshipRef="r-infl-x-d-trusted-traceability-x-g-privacy-preserving-public-trace" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-x-p-data-ownership-x-g-controlled-data-sharing" source="a-01-x-p-data-ownership" target="a-01-x-g-controlled-data-sharing" relationshipRef="r-real-x-p-data-ownership-x-g-controlled-data-sharing" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-x-p-least-privilege-x-g-controlled-data-sharing" source="a-01-x-p-least-privilege" target="a-01-x-g-controlled-data-sharing" relationshipRef="r-real-x-p-least-privilege-x-g-controlled-data-sharing" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-x-p-append-only-history-x-g-traceable-event-history" source="a-01-x-p-append-only-history" target="a-01-x-g-traceable-event-history" relationshipRef="r-real-x-p-append-only-history-x-g-traceable-event-history" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-x-p-privacy-by-design-x-g-privacy-preserving-public-trace" source="a-01-x-p-privacy-by-design" target="a-01-x-g-privacy-preserving-public-trace" relationshipRef="r-real-x-p-privacy-by-design-x-g-privacy-preserving-public-trace" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-p-data-ownership-x-r-fr-04-sharing" source="a-01-x-p-data-ownership" target="a-01-x-r-fr-04-sharing" relationshipRef="r-infl-x-p-data-ownership-x-r-fr-04-sharing" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-p-least-privilege-x-r-fr-06-authorization" source="a-01-x-p-least-privilege" target="a-01-x-r-fr-06-authorization" relationshipRef="r-infl-x-p-least-privilege-x-r-fr-06-authorization" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-p-append-only-history-x-r-fr-08-correction" source="a-01-x-p-append-only-history" target="a-01-x-r-fr-08-correction" relationshipRef="r-infl-x-p-append-only-history-x-r-fr-08-correction" xsi:type="Relationship" />
+        <connection identifier="a-01-r-infl-x-p-privacy-by-design-x-r-fr-10-qr-privacy" source="a-01-x-p-privacy-by-design" target="a-01-x-r-fr-10-qr-privacy" relationshipRef="r-infl-x-p-privacy-by-design-x-r-fr-10-qr-privacy" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-ac-sharing-x-r-fr-04-sharing" source="a-01-ac-sharing" target="a-01-x-r-fr-04-sharing" relationshipRef="r-real-ac-sharing-x-r-fr-04-sharing" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-ac-authz-x-r-fr-06-authorization" source="a-01-ac-authz" target="a-01-x-r-fr-06-authorization" relationshipRef="r-real-ac-authz-x-r-fr-06-authorization" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-ac-trace-x-r-fr-08-correction" source="a-01-ac-trace" target="a-01-x-r-fr-08-correction" relationshipRef="r-real-ac-trace-x-r-fr-08-correction" xsi:type="Relationship" />
+        <connection identifier="a-01-r-real-ac-qr-x-r-fr-10-qr-privacy" source="a-01-ac-qr" target="a-01-x-r-fr-10-qr-privacy" relationshipRef="r-real-ac-qr-x-r-fr-10-qr-privacy" xsi:type="Relationship" />
+      </view>
+      <view identifier="B-01" xsi:type="Diagram">
+        <name>B-01 Business Actor Role Collaboration</name>
+        <documentation>Tác nhân, vai trò và cộng tác nghiệp vụ, bản rút gọn (Hình 2). Bốn tổ chức tiêu biểu đảm nhận bốn vai trò dùng lại ở C-03. Farm Data Owner và Processor Operator hợp thành Cross-Organization Traceability Collaboration, thực hiện quy trình truy xuất liên tổ chức; quy trình hiện thực hóa hai dịch vụ nghiệp vụ và truy cập bốn Business Object dùng lại ở C-01. Logistics, Retail và Inspection vận hành theo cùng mẫu của Processor.</documentation>
+        <node identifier="b-01-x-ba-consumer" elementRef="x-ba-consumer" x="20" y="75" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-ba-farm-organization" elementRef="x-ba-farm-organization" x="240" y="75" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-ba-processor-organization" elementRef="x-ba-processor-organization" x="460" y="75" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-ba-platform-operator" elementRef="x-ba-platform-operator" x="680" y="75" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-br-public-user" elementRef="br-public-user" x="20" y="190" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-br-farm-owner" elementRef="br-farm-owner" x="240" y="190" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-br-processor" elementRef="br-processor" x="460" y="190" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-br-platform-admin" elementRef="br-platform-admin" x="680" y="190" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bc-cross-organization-traceability-collabor" elementRef="x-bc-cross-organization-traceability-collabor" x="240" y="310" w="410" h="60" xsi:type="Element" />
+        <node identifier="b-01-bp-cross-org" elementRef="bp-cross-org" x="240" y="430" w="410" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bs-public-traceability-information-service" elementRef="x-bs-public-traceability-information-service" x="20" y="550" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bs-controlled-traceability-information-serv" elementRef="x-bs-controlled-traceability-information-serv" x="240" y="550" w="410" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bi-public-qr-access-interface" elementRef="x-bi-public-qr-access-interface" x="20" y="670" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bi-traceability-access-portal" elementRef="x-bi-traceability-access-portal" x="240" y="670" w="410" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-data-sharing-agreement" elementRef="bo-data-sharing-agreement" x="680" y="310" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-batch-record" elementRef="bo-batch-record" x="680" y="430" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-supply-chain-event" elementRef="bo-supply-chain-event" x="680" y="550" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-public-traceability-record" elementRef="bo-public-traceability-record" x="680" y="670" w="190" h="60" xsi:type="Element" />
+        <connection identifier="b-01-r-assi-x-ba-consumer-br-public-user" source="b-01-x-ba-consumer" target="b-01-br-public-user" relationshipRef="r-assi-x-ba-consumer-br-public-user" xsi:type="Relationship" />
+        <connection identifier="b-01-r-assi-x-ba-farm-organization-br-farm-owner" source="b-01-x-ba-farm-organization" target="b-01-br-farm-owner" relationshipRef="r-assi-x-ba-farm-organization-br-farm-owner" xsi:type="Relationship" />
+        <connection identifier="b-01-r-assi-x-ba-processor-organization-br-processor" source="b-01-x-ba-processor-organization" target="b-01-br-processor" relationshipRef="r-assi-x-ba-processor-organization-br-processor" xsi:type="Relationship" />
+        <connection identifier="b-01-r-assi-x-ba-platform-operator-br-platform-admin" source="b-01-x-ba-platform-operator" target="b-01-br-platform-admin" relationshipRef="r-assi-x-ba-platform-operator-br-platform-admin" xsi:type="Relationship" />
+        <connection identifier="b-01-r-aggr-x-bc-cross-organization-traceability-collabor-br-farm-owner" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-br-farm-owner" relationshipRef="r-aggr-x-bc-cross-organization-traceability-collabor-br-farm-owner" xsi:type="Relationship" />
+        <connection identifier="b-01-r-aggr-x-bc-cross-organization-traceability-collabor-br-processor" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-br-processor" relationshipRef="r-aggr-x-bc-cross-organization-traceability-collabor-br-processor" xsi:type="Relationship" />
+        <connection identifier="b-01-r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-bp-cross-org" relationshipRef="r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org" xsi:type="Relationship" />
+        <connection identifier="b-01-r-real-bp-cross-org-x-bs-controlled-traceability-information-serv" source="b-01-bp-cross-org" target="b-01-x-bs-controlled-traceability-information-serv" relationshipRef="r-real-bp-cross-org-x-bs-controlled-traceability-information-serv" xsi:type="Relationship" />
+        <connection identifier="b-01-r-real-bp-cross-org-x-bs-public-traceability-information-service" source="b-01-bp-cross-org" target="b-01-x-bs-public-traceability-information-service" relationshipRef="r-real-bp-cross-org-x-bs-public-traceability-information-service" xsi:type="Relationship" />
+        <connection identifier="b-01-r-serv-x-bs-public-traceability-information-service-br-public-user" source="b-01-x-bs-public-traceability-information-service" target="b-01-br-public-user" relationshipRef="r-serv-x-bs-public-traceability-information-service-br-public-user" xsi:type="Relationship" />
+        <connection identifier="b-01-r-serv-x-bs-controlled-traceability-information-serv-x-bc-cross-organization-traceability-collabor" source="b-01-x-bs-controlled-traceability-information-serv" target="b-01-x-bc-cross-organization-traceability-collabor" relationshipRef="r-serv-x-bs-controlled-traceability-information-serv-x-bc-cross-organization-traceability-collabor" xsi:type="Relationship">
+          <bendpoint x="225" y="580" />
+          <bendpoint x="225" y="340" />
+        </connection>
+        <connection identifier="b-01-r-assi-x-bi-public-qr-access-interface-x-bs-public-traceability-information-service" source="b-01-x-bi-public-qr-access-interface" target="b-01-x-bs-public-traceability-information-service" relationshipRef="r-assi-x-bi-public-qr-access-interface-x-bs-public-traceability-information-service" xsi:type="Relationship" />
+        <connection identifier="b-01-r-assi-x-bi-traceability-access-portal-x-bs-controlled-traceability-information-serv" source="b-01-x-bi-traceability-access-portal" target="b-01-x-bs-controlled-traceability-information-serv" relationshipRef="r-assi-x-bi-traceability-access-portal-x-bs-controlled-traceability-information-serv" xsi:type="Relationship" />
+        <connection identifier="b-01-r-acce-bp-cross-org-bo-data-sharing-agreement" source="b-01-bp-cross-org" target="b-01-bo-data-sharing-agreement" relationshipRef="r-acce-bp-cross-org-bo-data-sharing-agreement" xsi:type="Relationship" />
+        <connection identifier="b-01-r-acce-bp-cross-org-bo-batch-record" source="b-01-bp-cross-org" target="b-01-bo-batch-record" relationshipRef="r-acce-bp-cross-org-bo-batch-record" xsi:type="Relationship" />
+        <connection identifier="b-01-r-acce-bp-cross-org-bo-supply-chain-event" source="b-01-bp-cross-org" target="b-01-bo-supply-chain-event" relationshipRef="r-acce-bp-cross-org-bo-supply-chain-event" xsi:type="Relationship" />
+        <connection identifier="b-01-r-acce-bp-cross-org-bo-public-traceability-record" source="b-01-bp-cross-org" target="b-01-bo-public-traceability-record" relationshipRef="r-acce-bp-cross-org-bo-public-traceability-record" xsi:type="Relationship" />
+      </view>
+      <view identifier="C-01" xsi:type="Diagram">
+        <name>C-01 Logical Data View</name>
+        <documentation>Mô hình dữ liệu logic rút gọn (Hình 5): 7 Data Object cốt lõi và 4 Business Object của B-01 mà chúng hiện thực hóa. Membership, SupplyChainParticipation, IoTReading, Certificate cùng khóa và cardinality chi tiết nằm ở ERD bổ trợ (models/erd/C-01-ERD.md).</documentation>
+        <node identifier="c-01-bo-data-sharing-agreement" elementRef="bo-data-sharing-agreement" x="290" y="75" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-bo-batch-record" elementRef="bo-batch-record" x="560" y="75" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-bo-supply-chain-event" elementRef="bo-supply-chain-event" x="830" y="75" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-bo-public-traceability-record" elementRef="bo-public-traceability-record" x="1100" y="75" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-Organization" elementRef="Organization" x="20" y="245" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-SharingGrant" elementRef="SharingGrant" x="290" y="245" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-Batch" elementRef="Batch" x="560" y="245" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-TraceEvent" elementRef="TraceEvent" x="830" y="245" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-PublicTraceProfile" elementRef="PublicTraceProfile" x="1100" y="245" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-AuditRecord" elementRef="AuditRecord" x="20" y="425" w="170" h="60" xsi:type="Element" />
+        <node identifier="c-01-CorrectionEvent" elementRef="CorrectionEvent" x="830" y="425" w="170" h="60" xsi:type="Element" />
+        <connection identifier="c-01-r-real-SharingGrant-bo-data-sharing-agreement" source="c-01-SharingGrant" target="c-01-bo-data-sharing-agreement" relationshipRef="r-real-SharingGrant-bo-data-sharing-agreement" xsi:type="Relationship" />
+        <connection identifier="c-01-r-real-Batch-bo-batch-record" source="c-01-Batch" target="c-01-bo-batch-record" relationshipRef="r-real-Batch-bo-batch-record" xsi:type="Relationship" />
+        <connection identifier="c-01-r-real-TraceEvent-bo-supply-chain-event" source="c-01-TraceEvent" target="c-01-bo-supply-chain-event" relationshipRef="r-real-TraceEvent-bo-supply-chain-event" xsi:type="Relationship" />
+        <connection identifier="c-01-r-real-PublicTraceProfile-bo-public-traceability-record" source="c-01-PublicTraceProfile" target="c-01-bo-public-traceability-record" relationshipRef="r-real-PublicTraceProfile-bo-public-traceability-record" xsi:type="Relationship" />
+        <connection identifier="c-01-r-asso-Organization-SharingGrant" source="c-01-Organization" target="c-01-SharingGrant" relationshipRef="r-asso-Organization-SharingGrant" xsi:type="Relationship" />
+        <connection identifier="c-01-r-asso-SharingGrant-Batch" source="c-01-SharingGrant" target="c-01-Batch" relationshipRef="r-asso-SharingGrant-Batch" xsi:type="Relationship" />
+        <connection identifier="c-01-r-asso-Batch-TraceEvent" source="c-01-Batch" target="c-01-TraceEvent" relationshipRef="r-asso-Batch-TraceEvent" xsi:type="Relationship" />
+        <connection identifier="c-01-r-asso-TraceEvent-CorrectionEvent" source="c-01-TraceEvent" target="c-01-CorrectionEvent" relationshipRef="r-asso-TraceEvent-CorrectionEvent" xsi:type="Relationship" />
+        <connection identifier="c-01-r-asso-Organization-AuditRecord" source="c-01-Organization" target="c-01-AuditRecord" relationshipRef="r-asso-Organization-AuditRecord" xsi:type="Relationship" />
+        <connection identifier="c-01-r-asso-Organization-Batch" source="c-01-Organization" target="c-01-Batch" relationshipRef="r-asso-Organization-Batch" xsi:type="Relationship">
+          <bendpoint x="180" y="365" />
+          <bendpoint x="610" y="365" />
+        </connection>
+        <connection identifier="c-01-r-asso-Batch-PublicTraceProfile" source="c-01-Batch" target="c-01-PublicTraceProfile" relationshipRef="r-asso-Batch-PublicTraceProfile" xsi:type="Relationship">
+          <bendpoint x="690" y="520" />
+          <bendpoint x="1185" y="520" />
+        </connection>
+      </view>
+      <view identifier="C-02" xsi:type="Diagram">
+        <name>C-02 Application Cooperation</name>
+        <documentation>Hợp tác giữa các thành phần ứng dụng, bản rút gọn (Hình 6). Khung Controlled Sharing Collaboration gom 4 component cùng xử lý một yêu cầu liên tổ chức; Integrity/Ledger và QR/Public Portal là hai component hỗ trợ trực tiếp. Mỗi component một function; chỉ vẽ service và API đối ngoại chính. Organization &amp; Identity, Certificate, IoT Ingestion và API Gateway được giữ trong mô hình, xem D-02/C-04.</documentation>
+        <node identifier="c-02-acol-sharing" elementRef="acol-sharing" x="20" y="335" w="870" h="215" xsi:type="Element">
+          <node identifier="c-02-aint-cross-org" elementRef="aint-cross-org" x="10" y="55" w="150" h="65" xsi:type="Element" />
+          <node identifier="c-02-ac-sharing" elementRef="ac-sharing" x="180" y="35" w="150" h="130" xsi:type="Element">
+            <node identifier="c-02-af-grant" elementRef="af-grant" x="10" y="57" w="130" h="60" xsi:type="Element" />
+          </node>
+          <node identifier="c-02-ac-audit" elementRef="ac-audit" x="355" y="35" w="150" h="130" xsi:type="Element">
+            <node identifier="c-02-af-audit" elementRef="af-audit" x="10" y="57" w="130" h="60" xsi:type="Element" />
+          </node>
+          <node identifier="c-02-ac-authz" elementRef="ac-authz" x="530" y="35" w="150" h="130" xsi:type="Element">
+            <node identifier="c-02-af-evaluate" elementRef="af-evaluate" x="10" y="57" w="130" h="60" xsi:type="Element" />
+          </node>
+          <node identifier="c-02-ac-trace" elementRef="ac-trace" x="705" y="35" w="150" h="130" xsi:type="Element">
+            <node identifier="c-02-af-event" elementRef="af-event" x="10" y="57" w="130" h="60" xsi:type="Element" />
+          </node>
+        </node>
+        <node identifier="c-02-ac-integrity" elementRef="ac-integrity" x="915" y="370" w="150" h="130" xsi:type="Element">
+          <node identifier="c-02-af-hash" elementRef="af-hash" x="10" y="57" w="130" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-02-ac-qr" elementRef="ac-qr" x="1090" y="370" w="150" h="130" xsi:type="Element">
+          <node identifier="c-02-af-public" elementRef="af-public" x="10" y="57" w="130" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-02-as-grant" elementRef="as-grant" x="200" y="195" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-authorize" elementRef="as-authorize" x="550" y="195" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-append" elementRef="as-append" x="725" y="195" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-hash" elementRef="as-hash" x="915" y="195" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-as-public" elementRef="as-public" x="1090" y="195" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-ai-sharing" elementRef="ai-sharing" x="200" y="85" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-batch" elementRef="ai-batch" x="725" y="85" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-ai-public" elementRef="ai-public" x="1090" y="85" w="150" h="45" xsi:type="Element" />
+        <node identifier="c-02-SharingGrant" elementRef="SharingGrant" x="200" y="610" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-AuditRecord" elementRef="AuditRecord" x="375" y="610" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-TraceEvent" elementRef="TraceEvent" x="725" y="610" w="150" h="55" xsi:type="Element" />
+        <node identifier="c-02-PublicTraceProfile" elementRef="PublicTraceProfile" x="1090" y="610" w="150" h="55" xsi:type="Element" />
+        <connection identifier="c-02-r-real-af-grant-as-grant" source="c-02-af-grant" target="c-02-as-grant" relationshipRef="r-real-af-grant-as-grant" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-evaluate-as-authorize" source="c-02-af-evaluate" target="c-02-as-authorize" relationshipRef="r-real-af-evaluate-as-authorize" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-event-as-append" source="c-02-af-event" target="c-02-as-append" relationshipRef="r-real-af-event-as-append" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-hash-as-hash" source="c-02-af-hash" target="c-02-as-hash" relationshipRef="r-real-af-hash-as-hash" xsi:type="Relationship" />
+        <connection identifier="c-02-r-real-af-public-as-public" source="c-02-af-public" target="c-02-as-public" relationshipRef="r-real-af-public-as-public" xsi:type="Relationship" />
+        <connection identifier="c-02-r-assi-ai-sharing-as-grant" source="c-02-ai-sharing" target="c-02-as-grant" relationshipRef="r-assi-ai-sharing-as-grant" xsi:type="Relationship" />
+        <connection identifier="c-02-r-assi-ai-batch-as-append" source="c-02-ai-batch" target="c-02-as-append" relationshipRef="r-assi-ai-batch-as-append" xsi:type="Relationship" />
+        <connection identifier="c-02-r-assi-ai-public-as-public" source="c-02-ai-public" target="c-02-as-public" relationshipRef="r-assi-ai-public-as-public" xsi:type="Relationship" />
+        <connection identifier="c-02-r-serv-as-authorize-ac-trace" source="c-02-as-authorize" target="c-02-ac-trace" relationshipRef="r-serv-as-authorize-ac-trace" xsi:type="Relationship">
+          <bendpoint x="640" y="300" />
+          <bendpoint x="765" y="300" />
+        </connection>
+        <connection identifier="c-02-r-serv-as-hash-ac-trace" source="c-02-as-hash" target="c-02-ac-trace" relationshipRef="r-serv-as-hash-ac-trace" xsi:type="Relationship">
+          <bendpoint x="960" y="315" />
+          <bendpoint x="845" y="315" />
+        </connection>
+        <connection identifier="c-02-r-flow-af-evaluate-af-audit" source="c-02-af-evaluate" target="c-02-af-audit" relationshipRef="r-flow-af-evaluate-af-audit" xsi:type="Relationship">
+          <bendpoint x="625" y="527" />
+          <bendpoint x="470" y="527" />
+        </connection>
+        <connection identifier="c-02-r-acce-af-grant-SharingGrant" source="c-02-af-grant" target="c-02-SharingGrant" relationshipRef="r-acce-af-grant-SharingGrant" xsi:type="Relationship" />
+        <connection identifier="c-02-r-acce-af-audit-AuditRecord" source="c-02-af-audit" target="c-02-AuditRecord" relationshipRef="r-acce-af-audit-AuditRecord" xsi:type="Relationship" />
+        <connection identifier="c-02-r-acce-af-event-TraceEvent" source="c-02-af-event" target="c-02-TraceEvent" relationshipRef="r-acce-af-event-TraceEvent" xsi:type="Relationship" />
+        <connection identifier="c-02-r-acce-af-hash-TraceEvent" source="c-02-af-hash" target="c-02-TraceEvent" relationshipRef="r-acce-af-hash-TraceEvent" xsi:type="Relationship" />
+        <connection identifier="c-02-r-acce-af-public-PublicTraceProfile" source="c-02-af-public" target="c-02-PublicTraceProfile" relationshipRef="r-acce-af-public-PublicTraceProfile" xsi:type="Relationship" />
+      </view>
+      <view identifier="C-03" xsi:type="Diagram">
+        <name>C-03 Application Usage</name>
+        <documentation>Dịch vụ ứng dụng hỗ trợ quy trình nghiệp vụ, bản rút gọn (Hình 7). Bốn bước chính của quy trình liên tổ chức; mỗi bước được một hoặc hai Application Service phục vụ; Function trong component hiện thực hóa service. Role lấy từ B-01.</documentation>
+        <node identifier="c-03-bp-cross-org" elementRef="bp-cross-org" x="20" y="175" w="1040" h="115" xsi:type="Element">
+          <node identifier="c-03-bp-grant" elementRef="bp-grant" x="20" y="42" w="180" h="58" xsi:type="Element" />
+          <node identifier="c-03-bp-record" elementRef="bp-record" x="230" y="42" w="390" h="58" xsi:type="Element" />
+          <node identifier="c-03-bp-publish" elementRef="bp-publish" x="650" y="42" w="180" h="58" xsi:type="Element" />
+          <node identifier="c-03-bp-view" elementRef="bp-view" x="860" y="42" w="180" h="58" xsi:type="Element" />
+        </node>
+        <node identifier="c-03-br-farm-owner" elementRef="br-farm-owner" x="30" y="70" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-br-processor" elementRef="br-processor" x="345" y="70" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-br-platform-admin" elementRef="br-platform-admin" x="660" y="70" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-br-public-user" elementRef="br-public-user" x="870" y="70" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-as-grant" elementRef="as-grant" x="30" y="345" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-ac-sharing" elementRef="ac-sharing" x="30" y="455" w="180" h="120" xsi:type="Element">
+          <node identifier="c-03-af-grant" elementRef="af-grant" x="10" y="45" w="160" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-03-as-authorize" elementRef="as-authorize" x="240" y="345" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-ac-authz" elementRef="ac-authz" x="240" y="455" w="180" h="120" xsi:type="Element">
+          <node identifier="c-03-af-evaluate" elementRef="af-evaluate" x="10" y="45" w="160" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-03-as-append" elementRef="as-append" x="450" y="345" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-ac-trace" elementRef="ac-trace" x="450" y="455" w="180" h="120" xsi:type="Element">
+          <node identifier="c-03-af-event" elementRef="af-event" x="10" y="45" w="160" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-03-as-verify" elementRef="as-verify" x="660" y="345" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-ac-integrity" elementRef="ac-integrity" x="660" y="455" w="180" h="120" xsi:type="Element">
+          <node identifier="c-03-af-hash" elementRef="af-hash" x="10" y="45" w="160" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-03-as-public" elementRef="as-public" x="870" y="345" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-ac-qr" elementRef="ac-qr" x="870" y="455" w="180" h="120" xsi:type="Element">
+          <node identifier="c-03-af-public" elementRef="af-public" x="10" y="45" w="160" h="60" xsi:type="Element" />
+        </node>
+        <connection identifier="c-03-r-trig-bp-grant-bp-record" source="c-03-bp-grant" target="c-03-bp-record" relationshipRef="r-trig-bp-grant-bp-record" xsi:type="Relationship" />
+        <connection identifier="c-03-r-trig-bp-record-bp-publish" source="c-03-bp-record" target="c-03-bp-publish" relationshipRef="r-trig-bp-record-bp-publish" xsi:type="Relationship" />
+        <connection identifier="c-03-r-trig-bp-publish-bp-view" source="c-03-bp-publish" target="c-03-bp-view" relationshipRef="r-trig-bp-publish-bp-view" xsi:type="Relationship" />
+        <connection identifier="c-03-r-assi-br-farm-owner-bp-grant" source="c-03-br-farm-owner" target="c-03-bp-grant" relationshipRef="r-assi-br-farm-owner-bp-grant" xsi:type="Relationship" />
+        <connection identifier="c-03-r-assi-br-processor-bp-record" source="c-03-br-processor" target="c-03-bp-record" relationshipRef="r-assi-br-processor-bp-record" xsi:type="Relationship" />
+        <connection identifier="c-03-r-assi-br-platform-admin-bp-publish" source="c-03-br-platform-admin" target="c-03-bp-publish" relationshipRef="r-assi-br-platform-admin-bp-publish" xsi:type="Relationship" />
+        <connection identifier="c-03-r-assi-br-public-user-bp-view" source="c-03-br-public-user" target="c-03-bp-view" relationshipRef="r-assi-br-public-user-bp-view" xsi:type="Relationship" />
+        <connection identifier="c-03-r-serv-as-grant-bp-grant" source="c-03-as-grant" target="c-03-bp-grant" relationshipRef="r-serv-as-grant-bp-grant" xsi:type="Relationship" />
+        <connection identifier="c-03-r-real-af-grant-as-grant-2" source="c-03-af-grant" target="c-03-as-grant" relationshipRef="r-real-af-grant-as-grant-2" xsi:type="Relationship" />
+        <connection identifier="c-03-r-serv-as-authorize-bp-record" source="c-03-as-authorize" target="c-03-bp-record" relationshipRef="r-serv-as-authorize-bp-record" xsi:type="Relationship" />
+        <connection identifier="c-03-r-real-af-evaluate-as-authorize-2" source="c-03-af-evaluate" target="c-03-as-authorize" relationshipRef="r-real-af-evaluate-as-authorize-2" xsi:type="Relationship" />
+        <connection identifier="c-03-r-serv-as-append-bp-record" source="c-03-as-append" target="c-03-bp-record" relationshipRef="r-serv-as-append-bp-record" xsi:type="Relationship" />
+        <connection identifier="c-03-r-real-af-event-as-append-2" source="c-03-af-event" target="c-03-as-append" relationshipRef="r-real-af-event-as-append-2" xsi:type="Relationship" />
+        <connection identifier="c-03-r-serv-as-verify-bp-publish" source="c-03-as-verify" target="c-03-bp-publish" relationshipRef="r-serv-as-verify-bp-publish" xsi:type="Relationship" />
+        <connection identifier="c-03-r-real-af-hash-as-verify" source="c-03-af-hash" target="c-03-as-verify" relationshipRef="r-real-af-hash-as-verify" xsi:type="Relationship" />
+        <connection identifier="c-03-r-serv-as-public-bp-view" source="c-03-as-public" target="c-03-bp-view" relationshipRef="r-serv-as-public-bp-view" xsi:type="Relationship" />
+        <connection identifier="c-03-r-real-af-public-as-public-2" source="c-03-af-public" target="c-03-as-public" relationshipRef="r-real-af-public-as-public-2" xsi:type="Relationship" />
+      </view>
+      <view identifier="C-04" xsi:type="Diagram">
+        <name>C-04 Authorize, Append Event &amp; Audit</name>
+        <documentation>Zoom vào một chức năng hẹp: đánh giá quyền và append event (Hình 8), theo cẩm nang K8. Validate Event Request đọc Batch, SharingGrant, TraceEvent; Authorize Action (do Evaluate Access Policy hiện thực hóa) phục vụ Validate; chỉ khi ALLOW mới Append Event; Evaluate gửi kết quả ALLOW/DENY sang Audit để ghi AuditRecord.</documentation>
+        <node identifier="c-04-ac-authz" elementRef="ac-authz" x="250" y="75" w="200" h="120" xsi:type="Element">
+          <node identifier="c-04-af-evaluate" elementRef="af-evaluate" x="15" y="45" w="170" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-04-ac-audit" elementRef="ac-audit" x="660" y="75" w="200" h="120" xsi:type="Element">
+          <node identifier="c-04-af-audit" elementRef="af-audit" x="15" y="45" w="170" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-04-ac-integrity" elementRef="ac-integrity" x="1010" y="75" w="200" h="120" xsi:type="Element">
+          <node identifier="c-04-af-hash" elementRef="af-hash" x="15" y="45" w="170" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-04-Membership" elementRef="Membership" x="30" y="105" w="160" h="55" xsi:type="Element" />
+        <node identifier="c-04-SharingGrant" elementRef="SharingGrant" x="30" y="265" w="160" h="55" xsi:type="Element" />
+        <node identifier="c-04-as-authorize" elementRef="as-authorize" x="265" y="255" w="170" h="55" xsi:type="Element" />
+        <node identifier="c-04-AuditRecord" elementRef="AuditRecord" x="675" y="255" w="170" h="55" xsi:type="Element" />
+        <node identifier="c-04-as-hash" elementRef="as-hash" x="1025" y="255" w="170" h="55" xsi:type="Element" />
+        <node identifier="c-04-ac-trace" elementRef="ac-trace" x="250" y="375" w="960" h="130" xsi:type="Element">
+          <node identifier="c-04-af-validate" elementRef="af-validate" x="20" y="50" w="170" h="60" xsi:type="Element" />
+          <node identifier="c-04-af-append" elementRef="af-append" x="775" y="50" w="170" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="c-04-Batch" elementRef="Batch" x="265" y="585" w="160" h="55" xsi:type="Element" />
+        <node identifier="c-04-TraceEvent" elementRef="TraceEvent" x="1025" y="585" w="170" h="55" xsi:type="Element" />
+        <connection identifier="c-04-r-real-af-evaluate-as-authorize-3" source="c-04-af-evaluate" target="c-04-as-authorize" relationshipRef="r-real-af-evaluate-as-authorize-3" xsi:type="Relationship" />
+        <connection identifier="c-04-r-real-af-hash-as-hash-2" source="c-04-af-hash" target="c-04-as-hash" relationshipRef="r-real-af-hash-as-hash-2" xsi:type="Relationship" />
+        <connection identifier="c-04-r-serv-as-authorize-af-validate" source="c-04-as-authorize" target="c-04-af-validate" relationshipRef="r-serv-as-authorize-af-validate" xsi:type="Relationship" />
+        <connection identifier="c-04-r-serv-as-hash-af-append" source="c-04-as-hash" target="c-04-af-append" relationshipRef="r-serv-as-hash-af-append" xsi:type="Relationship" />
+        <connection identifier="c-04-r-flow-af-evaluate-af-audit-2" source="c-04-af-evaluate" target="c-04-af-audit" relationshipRef="r-flow-af-evaluate-af-audit-2" xsi:type="Relationship" />
+        <connection identifier="c-04-r-trig-af-validate-af-append" source="c-04-af-validate" target="c-04-af-append" relationshipRef="r-trig-af-validate-af-append" xsi:type="Relationship" />
+        <connection identifier="c-04-r-acce-af-evaluate-Membership" source="c-04-af-evaluate" target="c-04-Membership" relationshipRef="r-acce-af-evaluate-Membership" xsi:type="Relationship" />
+        <connection identifier="c-04-r-acce-af-evaluate-SharingGrant" source="c-04-af-evaluate" target="c-04-SharingGrant" relationshipRef="r-acce-af-evaluate-SharingGrant" xsi:type="Relationship" />
+        <connection identifier="c-04-r-acce-af-validate-SharingGrant" source="c-04-af-validate" target="c-04-SharingGrant" relationshipRef="r-acce-af-validate-SharingGrant" xsi:type="Relationship" />
+        <connection identifier="c-04-r-acce-af-validate-Batch" source="c-04-af-validate" target="c-04-Batch" relationshipRef="r-acce-af-validate-Batch" xsi:type="Relationship" />
+        <connection identifier="c-04-r-acce-af-validate-TraceEvent" source="c-04-af-validate" target="c-04-TraceEvent" relationshipRef="r-acce-af-validate-TraceEvent" xsi:type="Relationship">
+          <bendpoint x="390" y="545" />
+          <bendpoint x="1070" y="545" />
+        </connection>
+        <connection identifier="c-04-r-acce-af-append-TraceEvent" source="c-04-af-append" target="c-04-TraceEvent" relationshipRef="r-acce-af-append-TraceEvent" xsi:type="Relationship" />
+        <connection identifier="c-04-r-acce-af-audit-AuditRecord-2" source="c-04-af-audit" target="c-04-AuditRecord" relationshipRef="r-acce-af-audit-AuditRecord-2" xsi:type="Relationship" />
+      </view>
+      <view identifier="D-01" xsi:type="Diagram">
+        <name>D-01 Technology Infrastructure &amp; Deployment</name>
+        <documentation>Hạ tầng và triển khai logic, bản rút gọn (Hình 9). Client và IoT simulator đi qua Internet (HTTPS/TLS) tới Edge/API Gateway Node; các node nội bộ nối qua Internal Service Path do Private Platform Network hiện thực hóa. PostgreSQL là System Software, không phải Node.</documentation>
+        <node identifier="d-01-dev-partner" elementRef="dev-partner" x="30" y="75" w="170" h="60" xsi:type="Element" />
+        <node identifier="d-01-dev-consumer" elementRef="dev-consumer" x="240" y="75" w="170" h="60" xsi:type="Element" />
+        <node identifier="d-01-node-iot" elementRef="node-iot" x="450" y="65" w="260" h="110" xsi:type="Element">
+          <node identifier="d-01-art-sensor" elementRef="art-sensor" x="15" y="40" w="230" h="55" xsi:type="Element" />
+        </node>
+        <node identifier="d-01-net-internet" elementRef="net-internet" x="30" y="235" w="680" h="55" xsi:type="Element" />
+        <node identifier="d-01-node-gateway" elementRef="node-gateway" x="30" y="365" w="300" h="185" xsi:type="Element">
+          <node identifier="d-01-sw-gateway" elementRef="sw-gateway" x="15" y="40" w="270" h="50" xsi:type="Element" />
+          <node identifier="d-01-tf-edge" elementRef="tf-edge" x="15" y="105" w="270" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="d-01-ti-https" elementRef="ti-https" x="370" y="365" w="190" h="55" xsi:type="Element" />
+        <node identifier="d-01-ts-api" elementRef="ts-api" x="370" y="480" w="190" h="55" xsi:type="Element" />
+        <node identifier="d-01-node-app" elementRef="node-app" x="600" y="365" w="300" h="185" xsi:type="Element">
+          <node identifier="d-01-sw-container" elementRef="sw-container" x="15" y="40" w="270" h="125" xsi:type="Element">
+            <node identifier="d-01-art-services" elementRef="art-services" x="15" y="45" w="240" h="60" xsi:type="Element" />
+          </node>
+        </node>
+        <node identifier="d-01-node-db" elementRef="node-db" x="940" y="365" w="420" h="185" xsi:type="Element">
+          <node identifier="d-01-sw-postgres" elementRef="sw-postgres" x="15" y="40" w="390" h="125" xsi:type="Element">
+            <node identifier="d-01-art-schema" elementRef="art-schema" x="15" y="45" w="175" h="70" xsi:type="Element" />
+            <node identifier="d-01-art-eventstore" elementRef="art-eventstore" x="200" y="45" w="175" h="70" xsi:type="Element" />
+          </node>
+        </node>
+        <node identifier="d-01-path-internal" elementRef="path-internal" x="30" y="615" w="1330" h="50" xsi:type="Element" />
+        <node identifier="d-01-node-audit" elementRef="node-audit" x="600" y="725" w="300" h="110" xsi:type="Element">
+          <node identifier="d-01-art-auditstore" elementRef="art-auditstore" x="15" y="40" w="270" h="55" xsi:type="Element" />
+        </node>
+        <node identifier="d-01-net-private" elementRef="net-private" x="30" y="735" w="300" h="55" xsi:type="Element" />
+        <connection identifier="d-01-r-asso-dev-partner-net-internet" source="d-01-dev-partner" target="d-01-net-internet" relationshipRef="r-asso-dev-partner-net-internet" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-dev-consumer-net-internet" source="d-01-dev-consumer" target="d-01-net-internet" relationshipRef="r-asso-dev-consumer-net-internet" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-node-iot-net-internet" source="d-01-node-iot" target="d-01-net-internet" relationshipRef="r-asso-node-iot-net-internet" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-net-internet-node-gateway" source="d-01-net-internet" target="d-01-node-gateway" relationshipRef="r-asso-net-internet-node-gateway" xsi:type="Relationship" />
+        <connection identifier="d-01-r-real-tf-edge-ts-api" source="d-01-tf-edge" target="d-01-ts-api" relationshipRef="r-real-tf-edge-ts-api" xsi:type="Relationship" />
+        <connection identifier="d-01-r-assi-ti-https-ts-api" source="d-01-ti-https" target="d-01-ts-api" relationshipRef="r-assi-ti-https-ts-api" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-path-internal-node-gateway" source="d-01-path-internal" target="d-01-node-gateway" relationshipRef="r-asso-path-internal-node-gateway" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-path-internal-node-app" source="d-01-path-internal" target="d-01-node-app" relationshipRef="r-asso-path-internal-node-app" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-path-internal-node-db" source="d-01-path-internal" target="d-01-node-db" relationshipRef="r-asso-path-internal-node-db" xsi:type="Relationship" />
+        <connection identifier="d-01-r-asso-path-internal-node-audit" source="d-01-path-internal" target="d-01-node-audit" relationshipRef="r-asso-path-internal-node-audit" xsi:type="Relationship" />
+        <connection identifier="d-01-r-real-net-private-path-internal" source="d-01-net-private" target="d-01-path-internal" relationshipRef="r-real-net-private-path-internal" xsi:type="Relationship" />
+      </view>
+      <view identifier="D-02" xsi:type="Diagram">
+        <name>D-02 Security &amp; Authorization Zones</name>
+        <documentation>Phân vùng bảo mật và kiểm soát ủy quyền, bản rút gọn (Hình 10). Luồng 1→4: Client → API Gateway → xác thực token → Authorization (RBAC + ABAC, mặc định từ chối, tra SharingGrant) → chỉ khi ALLOW mới gọi Batch &amp; Traceability. Audit nhận cả ALLOW và DENY. QR chỉ đọc PublicTraceProfile. Grouping chỉ là vùng logic, không tự tạo cơ chế bảo mật.</documentation>
+        <node identifier="d-02-zone-public" elementRef="zone-public" x="20" y="65" w="220" h="470" xsi:type="Element">
+          <node identifier="d-02-ac-webui" elementRef="ac-webui" x="15" y="220" w="150" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-qr" elementRef="ac-qr" x="25" y="380" w="170" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="d-02-zone-edge" elementRef="zone-edge" x="260" y="65" w="220" h="470" xsi:type="Element">
+          <node identifier="d-02-ac-gateway" elementRef="ac-gateway" x="50" y="220" w="150" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="d-02-zone-app" elementRef="zone-app" x="500" y="65" w="660" h="470" xsi:type="Element">
+          <node identifier="d-02-ac-authz" elementRef="ac-authz" x="180" y="40" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-audit" elementRef="ac-audit" x="480" y="40" w="160" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-trace" elementRef="ac-trace" x="180" y="220" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-identity" elementRef="ac-identity" x="20" y="340" w="190" h="60" xsi:type="Element" />
+        </node>
+        <node identifier="d-02-zone-data" elementRef="zone-data" x="1180" y="65" w="240" h="470" xsi:type="Element">
+          <node identifier="d-02-AuditRecord" elementRef="AuditRecord" x="35" y="40" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-SharingGrant" elementRef="SharingGrant" x="35" y="125" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-TraceEvent" elementRef="TraceEvent" x="35" y="220" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-PublicTraceProfile" elementRef="PublicTraceProfile" x="35" y="380" w="170" h="60" xsi:type="Element" />
+        </node>
+        <connection identifier="d-02-r-flow-ac-webui-ac-gateway" source="d-02-ac-webui" target="d-02-ac-gateway" relationshipRef="r-flow-ac-webui-ac-gateway" xsi:type="Relationship" />
+        <connection identifier="d-02-r-serv-ac-identity-ac-gateway" source="d-02-ac-identity" target="d-02-ac-gateway" relationshipRef="r-serv-ac-identity-ac-gateway" xsi:type="Relationship" />
+        <connection identifier="d-02-r-serv-ac-authz-ac-gateway" source="d-02-ac-authz" target="d-02-ac-gateway" relationshipRef="r-serv-ac-authz-ac-gateway" xsi:type="Relationship" />
+        <connection identifier="d-02-r-flow-ac-gateway-ac-trace" source="d-02-ac-gateway" target="d-02-ac-trace" relationshipRef="r-flow-ac-gateway-ac-trace" xsi:type="Relationship" />
+        <connection identifier="d-02-r-flow-ac-authz-ac-audit" source="d-02-ac-authz" target="d-02-ac-audit" relationshipRef="r-flow-ac-authz-ac-audit" xsi:type="Relationship" />
+        <connection identifier="d-02-r-acce-ac-audit-AuditRecord" source="d-02-ac-audit" target="d-02-AuditRecord" relationshipRef="r-acce-ac-audit-AuditRecord" xsi:type="Relationship" />
+        <connection identifier="d-02-r-acce-ac-authz-SharingGrant" source="d-02-ac-authz" target="d-02-SharingGrant" relationshipRef="r-acce-ac-authz-SharingGrant" xsi:type="Relationship">
+          <bendpoint x="790" y="220" />
+          <bendpoint x="1190" y="220" />
+        </connection>
+        <connection identifier="d-02-r-acce-ac-trace-TraceEvent" source="d-02-ac-trace" target="d-02-TraceEvent" relationshipRef="r-acce-ac-trace-TraceEvent" xsi:type="Relationship" />
+        <connection identifier="d-02-r-acce-ac-qr-PublicTraceProfile" source="d-02-ac-qr" target="d-02-PublicTraceProfile" relationshipRef="r-acce-ac-qr-PublicTraceProfile" xsi:type="Relationship" />
       </view>
       <view identifier="E-01" xsi:type="Diagram">
-        <name>E-01 — Lộ trình chuyển đổi Baseline → Target</name>
-        <documentation>Nguồn: docs.txt, Tab 1 mục 8.1–8.3 và Phụ lục A, Tab 2 mục D11 và K11. Hệ thống chuyển từ quản lý rời rạc sang truy xuất đa doanh nghiệp qua các trạng thái nào, và từng gói công việc bàn giao gì? Các trạng thái là Plateaus, các chênh lệch G-01–G-06 là Gaps và được ghép với gói xử lý cùng đầu ra. Nhãn M1–M4 biểu thị mốc hoàn thành dự kiến trong báo cáo. Mã WP theo bảng Gap / Work Package / Deliverable mục 8.2. [CẦN XÁC NHẬN] Nhóm cần thống nhất cách đánh số WP giữa mục 8.2 và 8.6. Baseline là giả định thiết kế [CẦN XÁC NHẬN].</documentation>
-        <node identifier="e01-plateau-baseline" elementRef="plateau-baseline" x="21" y="64" w="142" h="76" xsi:type="Element" />
-        <node identifier="e01-plateau-transition-1" elementRef="plateau-transition-1" x="185" y="64" w="142" h="76" xsi:type="Element" />
-        <node identifier="e01-M1" elementRef="M1" x="185" y="156" w="142" h="82" xsi:type="Element" />
-        <node identifier="e01-plateau-transition-2" elementRef="plateau-transition-2" x="349" y="64" w="142" h="76" xsi:type="Element" />
-        <node identifier="e01-M2" elementRef="M2" x="349" y="156" w="142" h="82" xsi:type="Element" />
-        <node identifier="e01-plateau-trace-integrity" elementRef="plateau-trace-integrity" x="513" y="64" w="142" h="76" xsi:type="Element" />
-        <node identifier="e01-M3" elementRef="M3" x="513" y="156" w="142" h="82" xsi:type="Element" />
-        <node identifier="e01-plateau-target" elementRef="plateau-target" x="677" y="64" w="142" h="76" xsi:type="Element" />
-        <node identifier="e01-M4" elementRef="M4" x="677" y="156" w="142" h="82" xsi:type="Element" />
-        <node identifier="e01-G-01" elementRef="G-01" x="21" y="463" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-WP-01" elementRef="WP-01" x="21" y="373" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-deliverable-01" elementRef="deliverable-01" x="21" y="283" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-G-02" elementRef="G-02" x="575" y="463" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-WP-02" elementRef="WP-02" x="298" y="373" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-deliverable-02" elementRef="deliverable-02" x="298" y="283" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-G-03" elementRef="G-03" x="21" y="733" w="116" h="72" xsi:type="Element" />
-        <node identifier="e01-WP-03" elementRef="WP-03" x="575" y="373" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-deliverable-03" elementRef="deliverable-03" x="575" y="283" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-G-04" elementRef="G-04" x="149" y="733" w="116" h="72" xsi:type="Element" />
-        <node identifier="e01-WP-04" elementRef="WP-04" x="21" y="643" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-deliverable-04" elementRef="deliverable-04" x="21" y="553" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-G-05" elementRef="G-05" x="298" y="733" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-WP-05" elementRef="WP-05" x="298" y="643" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-deliverable-05" elementRef="deliverable-05" x="298" y="553" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-G-06" elementRef="G-06" x="575" y="733" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-WP-06" elementRef="WP-06" x="575" y="643" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-deliverable-06" elementRef="deliverable-06" x="575" y="553" w="244" h="72" xsi:type="Element" />
-        <node identifier="e01-G-07" elementRef="G-07" x="298" y="463" w="244" h="72" xsi:type="Element" />
-        <connection identifier="e01-roadmap-to-transition-1" source="e01-plateau-baseline" target="e01-plateau-transition-1" relationshipRef="roadmap-to-transition-1" xsi:type="Relationship" />
-        <connection identifier="e01-M1-enables-transition-1" source="e01-M1" target="e01-plateau-transition-1" relationshipRef="M1-enables-transition-1" xsi:type="Relationship" />
-        <connection identifier="e01-roadmap-to-transition-2" source="e01-plateau-transition-1" target="e01-plateau-transition-2" relationshipRef="roadmap-to-transition-2" xsi:type="Relationship" />
-        <connection identifier="e01-M2-enables-transition-2" source="e01-M2" target="e01-plateau-transition-2" relationshipRef="M2-enables-transition-2" xsi:type="Relationship" />
-        <connection identifier="e01-roadmap-to-trace-integrity" source="e01-plateau-transition-2" target="e01-plateau-trace-integrity" relationshipRef="roadmap-to-trace-integrity" xsi:type="Relationship" />
-        <connection identifier="e01-M3-enables-trace-integrity" source="e01-M3" target="e01-plateau-trace-integrity" relationshipRef="M3-enables-trace-integrity" xsi:type="Relationship" />
-        <connection identifier="e01-roadmap-to-target" source="e01-plateau-trace-integrity" target="e01-plateau-target" relationshipRef="roadmap-to-target" xsi:type="Relationship" />
-        <connection identifier="e01-M4-enables-target" source="e01-M4" target="e01-plateau-target" relationshipRef="M4-enables-target" xsi:type="Relationship" />
-        <connection identifier="e01-gap-01-work-package" source="e01-G-01" target="e01-WP-01" relationshipRef="gap-01-work-package" xsi:type="Relationship" />
-        <connection identifier="e01-work-package-01-realizes-output" source="e01-WP-01" target="e01-deliverable-01" relationshipRef="work-package-01-realizes-output" xsi:type="Relationship" />
-        <connection identifier="e01-gap-02-work-package" source="e01-G-02" target="e01-WP-03" relationshipRef="gap-02-work-package" xsi:type="Relationship" />
-        <connection identifier="e01-work-package-02-realizes-output" source="e01-WP-02" target="e01-deliverable-02" relationshipRef="work-package-02-realizes-output" xsi:type="Relationship" />
-        <connection identifier="e01-gap-03-work-package" source="e01-G-03" target="e01-WP-04" relationshipRef="gap-03-work-package" xsi:type="Relationship" />
-        <connection identifier="e01-work-package-03-realizes-output" source="e01-WP-03" target="e01-deliverable-03" relationshipRef="work-package-03-realizes-output" xsi:type="Relationship" />
-        <connection identifier="e01-gap-04-work-package" source="e01-G-04" target="e01-WP-04" relationshipRef="gap-04-work-package" xsi:type="Relationship" />
-        <connection identifier="e01-work-package-04-realizes-output" source="e01-WP-04" target="e01-deliverable-04" relationshipRef="work-package-04-realizes-output" xsi:type="Relationship" />
-        <connection identifier="e01-gap-05-work-package" source="e01-G-05" target="e01-WP-05" relationshipRef="gap-05-work-package" xsi:type="Relationship" />
-        <connection identifier="e01-work-package-05-realizes-output" source="e01-WP-05" target="e01-deliverable-05" relationshipRef="work-package-05-realizes-output" xsi:type="Relationship" />
-        <connection identifier="e01-gap-06-work-package" source="e01-G-06" target="e01-WP-06" relationshipRef="gap-06-work-package" xsi:type="Relationship" />
-        <connection identifier="e01-work-package-06-realizes-output" source="e01-WP-06" target="e01-deliverable-06" relationshipRef="work-package-06-realizes-output" xsi:type="Relationship" />
-        <connection identifier="e01-gap-07-work-package" source="e01-G-07" target="e01-WP-02" relationshipRef="gap-07-work-package" xsi:type="Relationship" />
+        <name>E-01 Implementation &amp; Migration</name>
+        <documentation>Lộ trình chuyển đổi Baseline → Target, bản rút gọn (Hình 11). Hàng trên là năm Plateau P0–P4. Mỗi cột bên dưới đọc từ dưới lên: Gap cần đóng → Work Package giải quyết → Deliverable bàn giao → Plateau đạt được. Sự kiện cuối kích hoạt trạng thái đích P4. WP-02 và WP-06 cùng các gap G-04, G-06, G-07 được gộp vào cột tương ứng, chi tiết ở Bảng 10.</documentation>
+        <node identifier="e-01-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh" elementRef="x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh" x="20" y="75" w="200" h="65" xsi:type="Element" />
+        <node identifier="e-01-x-p-p1-n-n-t-ng-nh-danh-v-l" elementRef="x-p-p1-n-n-t-ng-nh-danh-v-l" x="250" y="75" w="200" h="65" xsi:type="Element" />
+        <node identifier="e-01-x-p-p2-chia-s-c-ki-m-so-t" elementRef="x-p-p2-chia-s-c-ki-m-so-t" x="480" y="75" w="200" h="65" xsi:type="Element" />
+        <node identifier="e-01-x-p-p3-truy-xu-t-c-ki-m-ch-ng" elementRef="x-p-p3-truy-xu-t-c-ki-m-ch-ng" x="710" y="75" w="200" h="65" xsi:type="Element" />
+        <node identifier="e-01-x-p-p4-target-qr-v-v-n-h-nh" elementRef="x-p-p4-target-qr-v-v-n-h-nh" x="940" y="75" w="200" h="65" xsi:type="Element" />
+        <node identifier="e-01-x-d-nh-danh-membership-v-ng-c-nh-tenant" elementRef="x-d-nh-danh-membership-v-ng-c-nh-tenant" x="250" y="205" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-wp-p1-wp-01-n-n-t-ng-nh-danh" elementRef="x-wp-p1-wp-01-n-n-t-ng-nh-danh" x="250" y="325" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-g-g-01-nh-danh-ph-n-t-n" elementRef="x-g-g-01-nh-danh-ph-n-t-n" x="250" y="445" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-d-sharing-registry-v-policy" elementRef="x-d-sharing-registry-v-policy" x="480" y="205" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" elementRef="x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" x="480" y="325" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i" elementRef="x-g-g-02-chia-s-th-c-ng-kh-thu-h-i" x="480" y="445" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-d-kho-to-n-v-n-audit-v-iot-mock" elementRef="x-d-kho-to-n-v-n-audit-v-iot-mock" x="710" y="205" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" elementRef="x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" x="710" y="325" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-g-g-03-l-ch-s-s-a" elementRef="x-g-g-03-l-ch-s-s-a" x="710" y="445" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-d-publictraceprofile-v-qr" elementRef="x-d-publictraceprofile-v-qr" x="940" y="205" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-wp-p4-wp-05-c-ng-b-truy-xu-t" elementRef="x-wp-p4-wp-05-c-ng-b-truy-xu-t" x="940" y="325" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng" elementRef="x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng" x="940" y="445" w="200" h="60" xsi:type="Element" />
+        <node identifier="e-01-x-ie-i-chi-u-qr-di-n-t-p-v-demo" elementRef="x-ie-i-chi-u-qr-di-n-t-p-v-demo" x="1170" y="75" w="190" h="65" xsi:type="Element" />
+        <connection identifier="e-01-r-trig-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh-x-p-p1-n-n-t-ng-nh-danh-v-l" source="e-01-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh" target="e-01-x-p-p1-n-n-t-ng-nh-danh-v-l" relationshipRef="r-trig-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh-x-p-p1-n-n-t-ng-nh-danh-v-l" xsi:type="Relationship" />
+        <connection identifier="e-01-r-trig-x-p-p1-n-n-t-ng-nh-danh-v-l-x-p-p2-chia-s-c-ki-m-so-t" source="e-01-x-p-p1-n-n-t-ng-nh-danh-v-l" target="e-01-x-p-p2-chia-s-c-ki-m-so-t" relationshipRef="r-trig-x-p-p1-n-n-t-ng-nh-danh-v-l-x-p-p2-chia-s-c-ki-m-so-t" xsi:type="Relationship" />
+        <connection identifier="e-01-r-trig-x-p-p2-chia-s-c-ki-m-so-t-x-p-p3-truy-xu-t-c-ki-m-ch-ng" source="e-01-x-p-p2-chia-s-c-ki-m-so-t" target="e-01-x-p-p3-truy-xu-t-c-ki-m-ch-ng" relationshipRef="r-trig-x-p-p2-chia-s-c-ki-m-so-t-x-p-p3-truy-xu-t-c-ki-m-ch-ng" xsi:type="Relationship" />
+        <connection identifier="e-01-r-trig-x-p-p3-truy-xu-t-c-ki-m-ch-ng-x-p-p4-target-qr-v-v-n-h-nh" source="e-01-x-p-p3-truy-xu-t-c-ki-m-ch-ng" target="e-01-x-p-p4-target-qr-v-v-n-h-nh" relationshipRef="r-trig-x-p-p3-truy-xu-t-c-ki-m-ch-ng-x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-d-nh-danh-membership-v-ng-c-nh-tenant-x-p-p1-n-n-t-ng-nh-danh-v-l" source="e-01-x-d-nh-danh-membership-v-ng-c-nh-tenant" target="e-01-x-p-p1-n-n-t-ng-nh-danh-v-l" relationshipRef="r-real-x-d-nh-danh-membership-v-ng-c-nh-tenant-x-p-p1-n-n-t-ng-nh-danh-v-l" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-wp-p1-wp-01-n-n-t-ng-nh-danh-x-d-nh-danh-membership-v-ng-c-nh-tenant" source="e-01-x-wp-p1-wp-01-n-n-t-ng-nh-danh" target="e-01-x-d-nh-danh-membership-v-ng-c-nh-tenant" relationshipRef="r-real-x-wp-p1-wp-01-n-n-t-ng-nh-danh-x-d-nh-danh-membership-v-ng-c-nh-tenant" xsi:type="Relationship" />
+        <connection identifier="e-01-r-asso-x-g-g-01-nh-danh-ph-n-t-n-x-wp-p1-wp-01-n-n-t-ng-nh-danh" source="e-01-x-g-g-01-nh-danh-ph-n-t-n" target="e-01-x-wp-p1-wp-01-n-n-t-ng-nh-danh" relationshipRef="r-asso-x-g-g-01-nh-danh-ph-n-t-n-x-wp-p1-wp-01-n-n-t-ng-nh-danh" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-d-sharing-registry-v-policy-x-p-p2-chia-s-c-ki-m-so-t" source="e-01-x-d-sharing-registry-v-policy" target="e-01-x-p-p2-chia-s-c-ki-m-so-t" relationshipRef="r-real-x-d-sharing-registry-v-policy-x-p-p2-chia-s-c-ki-m-so-t" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy-x-d-sharing-registry-v-policy" source="e-01-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" target="e-01-x-d-sharing-registry-v-policy" relationshipRef="r-real-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy-x-d-sharing-registry-v-policy" xsi:type="Relationship" />
+        <connection identifier="e-01-r-asso-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" source="e-01-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i" target="e-01-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" relationshipRef="r-asso-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-d-kho-to-n-v-n-audit-v-iot-mock-x-p-p3-truy-xu-t-c-ki-m-ch-ng" source="e-01-x-d-kho-to-n-v-n-audit-v-iot-mock" target="e-01-x-p-p3-truy-xu-t-c-ki-m-ch-ng" relationshipRef="r-real-x-d-kho-to-n-v-n-audit-v-iot-mock-x-p-p3-truy-xu-t-c-ki-m-ch-ng" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t-x-d-kho-to-n-v-n-audit-v-iot-mock" source="e-01-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" target="e-01-x-d-kho-to-n-v-n-audit-v-iot-mock" relationshipRef="r-real-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t-x-d-kho-to-n-v-n-audit-v-iot-mock" xsi:type="Relationship" />
+        <connection identifier="e-01-r-asso-x-g-g-03-l-ch-s-s-a-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" source="e-01-x-g-g-03-l-ch-s-s-a" target="e-01-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" relationshipRef="r-asso-x-g-g-03-l-ch-s-s-a-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-d-publictraceprofile-v-qr-x-p-p4-target-qr-v-v-n-h-nh" source="e-01-x-d-publictraceprofile-v-qr" target="e-01-x-p-p4-target-qr-v-v-n-h-nh" relationshipRef="r-real-x-d-publictraceprofile-v-qr-x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Relationship" />
+        <connection identifier="e-01-r-real-x-wp-p4-wp-05-c-ng-b-truy-xu-t-x-d-publictraceprofile-v-qr" source="e-01-x-wp-p4-wp-05-c-ng-b-truy-xu-t" target="e-01-x-d-publictraceprofile-v-qr" relationshipRef="r-real-x-wp-p4-wp-05-c-ng-b-truy-xu-t-x-d-publictraceprofile-v-qr" xsi:type="Relationship" />
+        <connection identifier="e-01-r-asso-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng-x-wp-p4-wp-05-c-ng-b-truy-xu-t" source="e-01-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng" target="e-01-x-wp-p4-wp-05-c-ng-b-truy-xu-t" relationshipRef="r-asso-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng-x-wp-p4-wp-05-c-ng-b-truy-xu-t" xsi:type="Relationship" />
+        <connection identifier="e-01-r-trig-x-ie-i-chi-u-qr-di-n-t-p-v-demo-x-p-p4-target-qr-v-v-n-h-nh" source="e-01-x-ie-i-chi-u-qr-di-n-t-p-v-demo" target="e-01-x-p-p4-target-qr-v-v-n-h-nh" relationshipRef="r-trig-x-ie-i-chi-u-qr-di-n-t-p-v-demo-x-p-p4-target-qr-v-v-n-h-nh" xsi:type="Relationship" />
       </view>
     </diagrams>
   </views>

@@ -4,6 +4,8 @@ Kho GitHub dùng chung của nhóm ba thành viên thực hiện chủ đề XII
 
 ## Tệp dự án
 
+- [Mô hình tổng A–E](models/archimate/variant-c-updated.archimate) gồm 9 view. Các tệp nguồn theo pha là `phase-abe.json`, `phase-c.json` và `phase-d.json`.
+- [B-02 và B-03](models/bpmn/) gồm nguồn BPMN và ảnh PNG. [ERD bổ trợ C-01](models/erd/C-01-ERD.md) mô tả khóa và bội số quan hệ.
 - [Mô hình và sơ đồ](models/archimate/) gồm tệp `.archimate` để mở trong Archi, nguồn JSON, XML trao đổi và ảnh xuất PNG/SVG.
 - [Hướng dẫn cài đặt và dựng mô hình](codex/README.md) trình bày cách thiết lập công cụ và xuất mô hình sang Archi.
 

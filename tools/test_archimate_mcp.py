@@ -14,6 +14,19 @@ SAMPLE = Path("models/archimate/variant-c.json")
 
 
 class ArchimateMcpTests(unittest.TestCase):
+    def test_combined_model_matches_phases(self):
+        path = mcp.ROOT / SAMPLE
+        combined = json.loads(path.read_text(encoding="utf-8"))
+        phases = [json.loads(path.with_name(f"phase-{phase}.json").read_text(encoding="utf-8"))
+                  for phase in ("abe", "c", "d")]
+        for key in ("elements", "relationships", "views"):
+            records = {item["id"]: item for item in combined[key]}
+            self.assertEqual(len(records), len(combined[key]))
+            self.assertEqual(set(records), {item["id"] for phase in phases for item in phase[key]})
+            for phase in phases:
+                for item in phase[key]:
+                    self.assertEqual(records[item["id"]], item)
+
     def test_exchange_keeps_layout_and_preserves_output_on_validation_error(self):
         spec = json.loads((mcp.ROOT / SAMPLE).read_text(encoding="utf-8"))
         with TemporaryDirectory() as directory, patch.object(mcp, "ROOT", Path(directory)):
@@ -26,10 +39,10 @@ class ArchimateMcpTests(unittest.TestCase):
             diagram = ET.fromstring(original).find(".//" + mcp.tag("view"))
             node = diagram.find(mcp.tag("node"))
             connection = diagram.find(mcp.tag("connection"))
-            self.assertEqual((node.get("elementRef"), node.get("x")), ("stakeholder-farm", "30"))
-            self.assertEqual(connection.get("relationshipRef"), "farm-and-cross-org")
+            self.assertEqual((node.get("elementRef"), node.get("x")), ("x-s-farm-organization", "20"))
+            self.assertEqual(connection.get("relationshipRef"), "r-asso-x-s-farm-organization-x-d-controlled-data-exchange")
 
-            spec["views"][0]["connections"][0]["target"] = "a01-req"
+            spec["views"][0]["connections"][0]["target"] = node.get("identifier")
             source.write_text(json.dumps(spec), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "endpoints do not match"):
                 mcp.run_tool("build_exchange", SAMPLE.as_posix())
@@ -64,7 +77,8 @@ class ArchimateMcpTests(unittest.TestCase):
         init, tools, valid, invalid = map(json.loads, process.stdout.splitlines())
         self.assertEqual(init["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual({tool["name"] for tool in tools["result"]["tools"]}, set(mcp.TOOLS))
-        self.assertEqual(json.loads(valid["result"]["content"][0]["text"])["views"], 1)
+        views = len(json.loads((mcp.ROOT / SAMPLE).read_text(encoding="utf-8"))["views"])
+        self.assertEqual(json.loads(valid["result"]["content"][0]["text"])["views"], views)
         self.assertTrue(invalid["result"]["isError"])
 
 

@@ -14,7 +14,7 @@ Ví dụ yêu cầu cho phiên mới.
 
 > $archimate-redraw Hoàn thiện view A-01 theo cẩm nang trong docs.txt. Bắt đầu từ models/archimate/variant-c.json, giữ ID hiện có và tạo bản .archimate cập nhật.
 
-[Mẫu `variant-c.archimate`](../models/archimate/variant-c.archimate) đã được Archi 5.12 tạo và mở lại thành công. Mẫu gồm một phần của A-01 với 5 phần tử và 3 quan hệ. Dùng Phụ lục A và Tab 2 trong tài liệu nguồn để tiếp tục dựng các view.
+[Mô hình tổng](../models/archimate/variant-c-updated.archimate) gồm 9 view từ A đến E. Tệp variant-c.archimate là mẫu ban đầu. Khi cập nhật, giữ đồng bộ JSON từng pha, JSON tổng, tệp Archi và ảnh xuất.
 
 ## Khởi tạo trên checkout mới
 
@@ -33,14 +33,14 @@ python3 tools/archimate_mcp.py validate_model models/archimate/variant-c.json
 python3 tools/archimate_mcp.py build_exchange models/archimate/variant-c.json
 ```
 
-Hai lệnh tương ứng với các tool MCP `validate_model` và `build_exchange`, cùng tham số `spec_path`. Lệnh build tái tạo `models/archimate/variant-c.exchange.xml` từ [JSON mẫu](../models/archimate/variant-c.json). Mở **File → Import → Open Exchange XML Model…** trong Archi rồi lưu mô hình thành `.archimate`. Khi cần một bản xuất trong báo cáo, mở view và xuất hình với cùng mã sơ đồ. Giữ JSON làm nguồn tái tạo XML, đồng bộ ngược các thay đổi bố cục hoặc quan hệ cần lưu để tái tạo. [Archi User Guide](https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf#page=115)
+Hai lệnh tương ứng với các tool MCP `validate_model` và `build_exchange`, cùng tham số `spec_path`. Lệnh build tái tạo `models/archimate/variant-c.exchange.xml` từ [JSON tổng](../models/archimate/variant-c.json). Mở **File → Import → Open Exchange XML Model…** trong Archi rồi lưu mô hình thành `.archimate`. Khi cần một bản xuất trong báo cáo, mở view và xuất hình với cùng mã sơ đồ. Giữ JSON làm nguồn tái tạo XML, đồng bộ ngược các thay đổi bố cục hoặc quan hệ cần lưu để tái tạo. [Archi User Guide](https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf#page=115)
 
 Nếu dùng Archi CLI, thay `Archi` bằng đường dẫn executable nếu cần. Lệnh sau lưu bản native mới và giữ tệp mẫu để đối chiếu. [Tài liệu Archi CLI](https://github.com/archimatetool/archi/wiki/Archi-Command-Line-Interface)
 
 ```sh
 Archi -application com.archimatetool.commandline.app -consoleLog -nosplash --abortOnException \
   --xmlexchange.import "$PWD/models/archimate/variant-c.exchange.xml" \
-  --saveModel "$PWD/models/archimate/variant-c-updated.archimate"
+  --saveModel "$PWD/models/archimate/variant-c-imported.archimate"
 ```
 
 ## Mở rộng JSON
