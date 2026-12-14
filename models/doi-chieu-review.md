@@ -1,6 +1,6 @@
 # Đối chiếu sau rà soát A–E · 14/12/2026
 
-[Review gốc](review-tong-the.md) đánh giá phiên bản `84c1cea` và nêu **17 mục**. Bảng thứ hai ghi **8 phát hiện bổ sung** khi đối chiếu mô hình với báo cáo, ERD và prototype. Các thay đổi trong kho gồm nguồn chỉnh sửa, hình xuất, slide HTML và bằng chứng kiểm thử. Google Docs và Canva vẫn là bản trước khi đồng bộ.
+[Review gốc](review-tong-the.md) đánh giá phiên bản `84c1cea` và nêu **17 mục**. Bảng thứ hai ghi **8 phát hiện bổ sung** khi đối chiếu mô hình với báo cáo, ERD và prototype. Các thay đổi trong kho gồm nguồn chỉnh sửa, hình xuất, slide HTML và bằng chứng kiểm thử. Nhóm đã đồng bộ báo cáo Google Docs và slide Canva với phiên bản `a9ca2ea`.
 
 Nhiều tệp thay đổi cùng lúc vì một phần tử có thể xuất hiện ở nhiều view. Ví dụ, dịch vụ công bố xuất hiện ở cả C-02 và C-03. Mỗi thay đổi phải khớp giữa JSON theo pha, [JSON tổng](archimate/variant-c.json), XML trao đổi, tệp Archi lẻ, [tệp Archi tổng](archimate/variant-c-updated.archimate) và ảnh xuất.
 
@@ -53,11 +53,11 @@ Nhiều tệp thay đổi cùng lúc vì một phần tử có thể xuất hi�
 
 D-01 mô tả phương án triển khai đích. Các vùng D-02 thể hiện ranh giới logic. Prototype chạy ngoại tuyến trong bộ nhớ trình duyệt, mô phỏng phiên, Membership, hiệu lực grant và phê duyệt. Việc tính SHA-256 dùng Web Crypto. Chưa có máy chủ xác thực hoặc điểm neo độc lập cho chuỗi băm.
 
-## Nội dung cần đồng bộ sang báo cáo và slide bên ngoài
+## Nội dung đã đồng bộ trong báo cáo và slide
 
 - **§2.1 và §3, Hình 1–4** — A-01 có năm bên liên quan và sáu yêu cầu trên hình. B-02 có vòng bổ sung hồ sơ. B-03 minh họa cả hai kết quả sau khi ghi audit.
 - **§4–6 và Phụ lục C, Hình 5–10** — Dùng [hướng dẫn C/D](chen-hinh-phase-CD.md), [ERD](erd/C-01-ERD.md) và bảng triển khai trên. Phân biệt `POST /v1/batches/{batchId}/public-profile` với `GET /v1/public/qr/{token}`.
 - **Giả định thiết kế ở §6.2** — Báo cáo yêu cầu quyền công bố độc lập. Trong kịch bản này, Farm A cấp `GR-PUB-001` cho Retail E trên LOT-2026-001, phạm vi `PUBLIC_PROFILE`, hành động `PUBLISH_PROFILE`, mục đích `PUBLISH_TRACE`. Mã grant và cách cấp này là lựa chọn của bản mô phỏng. GR-004 vẫn hết hạn.
 - **§8, Hình 11 và Bảng 10–11** — Phân biệt mã mục tiêu với mã khoảng trống. Giữ sáu gói công việc trong bảng chi tiết. Hình rút gọn nêu WP-02 và WP-06 ngay ở P1 và P4.
 - **§9.3 và Phụ lục D, Bảng 18** — Ngày 14/12/2026, 13/13 ca T-01…T-13 đạt trên Chromium ở mức mô phỏng. T-14 và T-15 là kiểm thử bổ sung. Dùng [Hình 12](archimate/P-01.png), [Hình 13](archimate/P-02.png) và [nhật ký](../prototype/results.txt) của lượt chạy mới.
-- **Trình chiếu** — [Slide HTML](../docs/slides.html) và [kịch bản](../docs/trinh-bay.md) dùng bộ hình mới. Bản Canva cần thay các hình tương ứng và cập nhật kết quả ở trang 10.
+- **Trình chiếu** — [Slide Canva](https://www.canva.com/design/DAHdn2EU_Ak/view) và [slide HTML](../docs/slides.html) dùng các sơ đồ B-02, B-03, C-04, D-02 và E-01 đã cập nhật. Trên Canva, trang 3 nêu quyền công bố `GR-PUB-001`, trang 5 dùng mã đính chính `CORR-001`. Trang 10 ghi 13/13 ca đạt trên trình duyệt và nêu giới hạn mô phỏng. Nhóm đã cập nhật ghi chú thuyết trình ở trang 3–11. Xem thêm [kịch bản bảo vệ](../docs/trinh-bay.md).
