@@ -5,12 +5,15 @@ Kho GitHub dùng chung của nhóm ba thành viên thực hiện chủ đề XII
 ## Tệp dự án
 
 - [Prototype ngoại tuyến và hướng dẫn demo](prototype/README.md) kèm [nhật ký kiểm thử](prototype/results.txt).
-- [Slide Canva HUST của Nhóm 08](https://www.canva.com/d/iLSLE5-f69LId1a) gồm 10 trang trình bày và 1 trang hỏi đáp. Xem [kịch bản bảo vệ](docs/trinh-bay.md) để tập trình chiếu và demo.
-
+- [Slide Canva HUST của Nhóm 08](https://www.canva.com/d/iLSLE5-f69LId1a) và [bản HTML ngoại tuyến](docs/slides.html) gồm 10 trang trình bày và 1 trang hỏi đáp. Xem [kịch bản bảo vệ](docs/trinh-bay.md) để tập trình chiếu và demo.
 - [Mô hình tổng A–E](models/archimate/variant-c-updated.archimate) gồm 9 view. Các tệp nguồn theo pha là `phase-abe.json`, `phase-c.json` và `phase-d.json`.
 - [B-02 và B-03](models/bpmn/) gồm nguồn BPMN và ảnh PNG. [ERD bổ trợ C-01](models/erd/C-01-ERD.md) mô tả khóa và bội số quan hệ.
 - [Mô hình và sơ đồ](models/archimate/) gồm tệp `.archimate` để mở trong Archi, nguồn JSON, XML trao đổi và ảnh xuất PNG/SVG.
 - [Hướng dẫn cài đặt và dựng mô hình](codex/README.md) trình bày cách thiết lập công cụ và xuất mô hình sang Archi.
+
+## Đối chiếu trách nhiệm công bố QR
+
+[B-01](models/archimate/B-01%20Business%20Actor%20Role%20Collaboration.png) phân biệt nhà bán lẻ (Retail Organization) và đơn vị vận hành (Platform Operator). Trong [B-02](models/bpmn/B02.png), Platform kiểm tra yêu cầu chia sẻ, còn Retail E nhận lô từ Processor B. [C-03](models/archimate/C-03%20Application%20Usage.png) giao bước duyệt và công bố cho Retail Receiver. Nhật ký T-09c và T-09d ghi kết quả khi quản trị viên và nhà bán lẻ lần lượt thử công bố cùng một hồ sơ.
 
 ## Làm việc cùng nhóm
 

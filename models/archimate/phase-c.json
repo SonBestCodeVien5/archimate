@@ -233,10 +233,10 @@
       "documentation": "Business Role dùng lại từ B-01."
     },
     {
-      "id": "br-platform-admin",
+      "id": "br-retail-receiver",
       "type": "BusinessRole",
-      "name": "Platform Administrator",
-      "documentation": "Business Role dùng lại từ B-01."
+      "name": "Retail Receiver",
+      "documentation": "Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN."
     },
     {
       "id": "br-public-user",
@@ -568,9 +568,9 @@
       "target": "bp-record"
     },
     {
-      "id": "r-assi-br-platform-admin-bp-publish",
+      "id": "r-assi-br-retail-receiver-bp-publish",
       "type": "Assignment",
-      "source": "br-platform-admin",
+      "source": "br-retail-receiver",
       "target": "bp-publish"
     },
     {
@@ -1330,7 +1330,7 @@
     {
       "id": "C-03",
       "name": "C-03 Application Usage",
-      "documentation": "Dịch vụ ứng dụng hỗ trợ quy trình nghiệp vụ, bản rút gọn (Hình 7). Bốn bước chính của quy trình liên tổ chức; mỗi bước được một hoặc hai Application Service phục vụ; Function trong component hiện thực hóa service. Role lấy từ B-01.",
+      "documentation": "C-03 (Hình 7). Bốn vai trò từ B-01 thực hiện lần lượt việc chia sẻ, ghi nhận công đoạn, duyệt công bố và tra cứu. Retail Receiver dùng Verify Integrity để kiểm tra hồ sơ bàn giao trước khi công bố. Public Trace chỉ trả các trường đã duyệt.",
       "nodes": [
         {
           "id": "c-03-bp-cross-org",
@@ -1393,8 +1393,8 @@
           "h": 55
         },
         {
-          "id": "c-03-br-platform-admin",
-          "element": "br-platform-admin",
+          "id": "c-03-br-retail-receiver",
+          "element": "br-retail-receiver",
           "x": 660,
           "y": 70,
           "w": 180,
@@ -1566,9 +1566,9 @@
           "target": "c-03-bp-record"
         },
         {
-          "id": "c-03-r-assi-br-platform-admin-bp-publish",
-          "relationship": "r-assi-br-platform-admin-bp-publish",
-          "source": "c-03-br-platform-admin",
+          "id": "c-03-r-assi-br-retail-receiver-bp-publish",
+          "relationship": "r-assi-br-retail-receiver-bp-publish",
+          "source": "c-03-br-retail-receiver",
           "target": "c-03-bp-publish"
         },
         {

@@ -152,9 +152,9 @@
       <name>Processor Operator</name>
       <documentation>Business Role dùng lại từ B-01.</documentation>
     </element>
-    <element identifier="br-platform-admin" xsi:type="BusinessRole">
-      <name>Platform Administrator</name>
-      <documentation>Business Role dùng lại từ B-01.</documentation>
+    <element identifier="br-retail-receiver" xsi:type="BusinessRole">
+      <name>Retail Receiver</name>
+      <documentation>Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN.</documentation>
     </element>
     <element identifier="br-public-user" xsi:type="BusinessRole">
       <name>Public Traceability User</name>
@@ -243,7 +243,7 @@
     <relationship identifier="r-trig-bp-publish-bp-view" source="bp-publish" target="bp-view" xsi:type="Triggering" />
     <relationship identifier="r-assi-br-farm-owner-bp-grant" source="br-farm-owner" target="bp-grant" xsi:type="Assignment" />
     <relationship identifier="r-assi-br-processor-bp-record" source="br-processor" target="bp-record" xsi:type="Assignment" />
-    <relationship identifier="r-assi-br-platform-admin-bp-publish" source="br-platform-admin" target="bp-publish" xsi:type="Assignment" />
+    <relationship identifier="r-assi-br-retail-receiver-bp-publish" source="br-retail-receiver" target="bp-publish" xsi:type="Assignment" />
     <relationship identifier="r-assi-br-public-user-bp-view" source="br-public-user" target="bp-view" xsi:type="Assignment" />
     <relationship identifier="r-serv-as-grant-bp-grant" source="as-grant" target="bp-grant" xsi:type="Serving" />
     <relationship identifier="r-assi-ac-sharing-af-grant-2" source="ac-sharing" target="af-grant" xsi:type="Assignment" />
@@ -381,7 +381,7 @@
       </view>
       <view identifier="C-03" xsi:type="Diagram">
         <name>C-03 Application Usage</name>
-        <documentation>Dịch vụ ứng dụng hỗ trợ quy trình nghiệp vụ, bản rút gọn (Hình 7). Bốn bước chính của quy trình liên tổ chức; mỗi bước được một hoặc hai Application Service phục vụ; Function trong component hiện thực hóa service. Role lấy từ B-01.</documentation>
+        <documentation>C-03 (Hình 7). Bốn vai trò từ B-01 thực hiện lần lượt việc chia sẻ, ghi nhận công đoạn, duyệt công bố và tra cứu. Retail Receiver dùng Verify Integrity để kiểm tra hồ sơ bàn giao trước khi công bố. Public Trace chỉ trả các trường đã duyệt.</documentation>
         <node identifier="c-03-bp-cross-org" elementRef="bp-cross-org" x="20" y="175" w="1040" h="115" xsi:type="Element">
           <node identifier="c-03-bp-grant" elementRef="bp-grant" x="20" y="42" w="180" h="58" xsi:type="Element" />
           <node identifier="c-03-bp-record" elementRef="bp-record" x="230" y="42" w="390" h="58" xsi:type="Element" />
@@ -390,7 +390,7 @@
         </node>
         <node identifier="c-03-br-farm-owner" elementRef="br-farm-owner" x="30" y="70" w="180" h="55" xsi:type="Element" />
         <node identifier="c-03-br-processor" elementRef="br-processor" x="345" y="70" w="180" h="55" xsi:type="Element" />
-        <node identifier="c-03-br-platform-admin" elementRef="br-platform-admin" x="660" y="70" w="180" h="55" xsi:type="Element" />
+        <node identifier="c-03-br-retail-receiver" elementRef="br-retail-receiver" x="660" y="70" w="180" h="55" xsi:type="Element" />
         <node identifier="c-03-br-public-user" elementRef="br-public-user" x="870" y="70" w="180" h="55" xsi:type="Element" />
         <node identifier="c-03-as-grant" elementRef="as-grant" x="30" y="345" w="180" h="55" xsi:type="Element" />
         <node identifier="c-03-ac-sharing" elementRef="ac-sharing" x="30" y="455" w="180" h="120" xsi:type="Element">
@@ -417,7 +417,7 @@
         <connection identifier="c-03-r-trig-bp-publish-bp-view" source="c-03-bp-publish" target="c-03-bp-view" relationshipRef="r-trig-bp-publish-bp-view" xsi:type="Relationship" />
         <connection identifier="c-03-r-assi-br-farm-owner-bp-grant" source="c-03-br-farm-owner" target="c-03-bp-grant" relationshipRef="r-assi-br-farm-owner-bp-grant" xsi:type="Relationship" />
         <connection identifier="c-03-r-assi-br-processor-bp-record" source="c-03-br-processor" target="c-03-bp-record" relationshipRef="r-assi-br-processor-bp-record" xsi:type="Relationship" />
-        <connection identifier="c-03-r-assi-br-platform-admin-bp-publish" source="c-03-br-platform-admin" target="c-03-bp-publish" relationshipRef="r-assi-br-platform-admin-bp-publish" xsi:type="Relationship" />
+        <connection identifier="c-03-r-assi-br-retail-receiver-bp-publish" source="c-03-br-retail-receiver" target="c-03-bp-publish" relationshipRef="r-assi-br-retail-receiver-bp-publish" xsi:type="Relationship" />
         <connection identifier="c-03-r-assi-br-public-user-bp-view" source="c-03-br-public-user" target="c-03-bp-view" relationshipRef="r-assi-br-public-user-bp-view" xsi:type="Relationship" />
         <connection identifier="c-03-r-serv-as-grant-bp-grant" source="c-03-as-grant" target="c-03-bp-grant" relationshipRef="r-serv-as-grant-bp-grant" xsi:type="Relationship" />
         <connection identifier="c-03-r-real-af-grant-as-grant-2" source="c-03-af-grant" target="c-03-as-grant" relationshipRef="r-real-af-grant-as-grant-2" xsi:type="Relationship" />

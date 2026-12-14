@@ -91,6 +91,9 @@
     <element identifier="x-ba-processor-organization" xsi:type="BusinessActor">
       <name>Processor Organization</name>
     </element>
+    <element identifier="x-ba-retail-organization" xsi:type="BusinessActor">
+      <name>Retail Organization</name>
+    </element>
     <element identifier="x-ba-platform-operator" xsi:type="BusinessActor">
       <name>Platform Operator</name>
     </element>
@@ -105,6 +108,10 @@
     <element identifier="br-processor" xsi:type="BusinessRole">
       <name>Processor Operator</name>
       <documentation>Business Role dùng lại từ B-01.</documentation>
+    </element>
+    <element identifier="br-retail-receiver" xsi:type="BusinessRole">
+      <name>Retail Receiver</name>
+      <documentation>Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN.</documentation>
     </element>
     <element identifier="br-platform-admin" xsi:type="BusinessRole">
       <name>Platform Administrator</name>
@@ -241,9 +248,11 @@
     <relationship identifier="r-assi-x-ba-consumer-br-public-user" source="x-ba-consumer" target="br-public-user" xsi:type="Assignment" />
     <relationship identifier="r-assi-x-ba-farm-organization-br-farm-owner" source="x-ba-farm-organization" target="br-farm-owner" xsi:type="Assignment" />
     <relationship identifier="r-assi-x-ba-processor-organization-br-processor" source="x-ba-processor-organization" target="br-processor" xsi:type="Assignment" />
+    <relationship identifier="r-assi-x-ba-retail-organization-br-retail-receiver" source="x-ba-retail-organization" target="br-retail-receiver" xsi:type="Assignment" />
     <relationship identifier="r-assi-x-ba-platform-operator-br-platform-admin" source="x-ba-platform-operator" target="br-platform-admin" xsi:type="Assignment" />
     <relationship identifier="r-aggr-x-bc-cross-organization-traceability-collabor-br-farm-owner" source="x-bc-cross-organization-traceability-collabor" target="br-farm-owner" xsi:type="Aggregation" />
     <relationship identifier="r-aggr-x-bc-cross-organization-traceability-collabor-br-processor" source="x-bc-cross-organization-traceability-collabor" target="br-processor" xsi:type="Aggregation" />
+    <relationship identifier="r-aggr-x-bc-cross-organization-traceability-collabor-br-retail-receiver" source="x-bc-cross-organization-traceability-collabor" target="br-retail-receiver" xsi:type="Aggregation" />
     <relationship identifier="r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org" source="x-bc-cross-organization-traceability-collabor" target="bp-cross-org" xsi:type="Assignment" />
     <relationship identifier="r-real-bp-cross-org-x-bs-controlled-traceability-information-serv" source="bp-cross-org" target="x-bs-controlled-traceability-information-serv" xsi:type="Realization" />
     <relationship identifier="r-real-bp-cross-org-x-bs-public-traceability-information-service" source="bp-cross-org" target="x-bs-public-traceability-information-service" xsi:type="Realization" />
@@ -325,31 +334,35 @@
       </view>
       <view identifier="B-01" xsi:type="Diagram">
         <name>B-01 Business Actor Role Collaboration</name>
-        <documentation>Tác nhân, vai trò và cộng tác nghiệp vụ, bản rút gọn (Hình 2). Bốn tổ chức tiêu biểu đảm nhận bốn vai trò dùng lại ở C-03. Farm Data Owner và Processor Operator hợp thành Cross-Organization Traceability Collaboration, thực hiện quy trình truy xuất liên tổ chức; quy trình hiện thực hóa hai dịch vụ nghiệp vụ và truy cập bốn Business Object dùng lại ở C-01. Logistics, Retail và Inspection vận hành theo cùng mẫu của Processor.</documentation>
+        <documentation>B-01 (Hình 2). Năm tác nhân đảm nhiệm năm vai trò. Farm Data Owner, Processor Operator và Retail Receiver phối hợp chia sẻ, ghi sự kiện và công bố hồ sơ. Platform Administrator quản trị nền tảng. Public Traceability User tra cứu QR. Logistics và kiểm định được phân công tại Phụ lục C.1.</documentation>
         <node identifier="b-01-x-ba-consumer" elementRef="x-ba-consumer" x="20" y="75" w="190" h="60" xsi:type="Element" />
         <node identifier="b-01-x-ba-farm-organization" elementRef="x-ba-farm-organization" x="240" y="75" w="190" h="60" xsi:type="Element" />
         <node identifier="b-01-x-ba-processor-organization" elementRef="x-ba-processor-organization" x="460" y="75" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-x-ba-platform-operator" elementRef="x-ba-platform-operator" x="680" y="75" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-ba-retail-organization" elementRef="x-ba-retail-organization" x="680" y="75" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-ba-platform-operator" elementRef="x-ba-platform-operator" x="900" y="75" w="190" h="60" xsi:type="Element" />
         <node identifier="b-01-br-public-user" elementRef="br-public-user" x="20" y="190" w="190" h="60" xsi:type="Element" />
         <node identifier="b-01-br-farm-owner" elementRef="br-farm-owner" x="240" y="190" w="190" h="60" xsi:type="Element" />
         <node identifier="b-01-br-processor" elementRef="br-processor" x="460" y="190" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-br-platform-admin" elementRef="br-platform-admin" x="680" y="190" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-x-bc-cross-organization-traceability-collabor" elementRef="x-bc-cross-organization-traceability-collabor" x="240" y="310" w="410" h="60" xsi:type="Element" />
-        <node identifier="b-01-bp-cross-org" elementRef="bp-cross-org" x="240" y="430" w="410" h="60" xsi:type="Element" />
+        <node identifier="b-01-br-retail-receiver" elementRef="br-retail-receiver" x="680" y="190" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-br-platform-admin" elementRef="br-platform-admin" x="900" y="190" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bc-cross-organization-traceability-collabor" elementRef="x-bc-cross-organization-traceability-collabor" x="240" y="310" w="630" h="60" xsi:type="Element" />
+        <node identifier="b-01-bp-cross-org" elementRef="bp-cross-org" x="240" y="430" w="630" h="60" xsi:type="Element" />
         <node identifier="b-01-x-bs-public-traceability-information-service" elementRef="x-bs-public-traceability-information-service" x="20" y="550" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-x-bs-controlled-traceability-information-serv" elementRef="x-bs-controlled-traceability-information-serv" x="240" y="550" w="410" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bs-controlled-traceability-information-serv" elementRef="x-bs-controlled-traceability-information-serv" x="240" y="550" w="630" h="60" xsi:type="Element" />
         <node identifier="b-01-x-bi-public-qr-access-interface" elementRef="x-bi-public-qr-access-interface" x="20" y="670" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-x-bi-traceability-access-portal" elementRef="x-bi-traceability-access-portal" x="240" y="670" w="410" h="60" xsi:type="Element" />
-        <node identifier="b-01-bo-data-sharing-agreement" elementRef="bo-data-sharing-agreement" x="680" y="310" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-bo-batch-record" elementRef="bo-batch-record" x="680" y="430" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-bo-supply-chain-event" elementRef="bo-supply-chain-event" x="680" y="550" w="190" h="60" xsi:type="Element" />
-        <node identifier="b-01-bo-public-traceability-record" elementRef="bo-public-traceability-record" x="680" y="670" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-x-bi-traceability-access-portal" elementRef="x-bi-traceability-access-portal" x="240" y="670" w="630" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-data-sharing-agreement" elementRef="bo-data-sharing-agreement" x="900" y="310" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-batch-record" elementRef="bo-batch-record" x="900" y="430" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-supply-chain-event" elementRef="bo-supply-chain-event" x="900" y="550" w="190" h="60" xsi:type="Element" />
+        <node identifier="b-01-bo-public-traceability-record" elementRef="bo-public-traceability-record" x="900" y="670" w="190" h="60" xsi:type="Element" />
         <connection identifier="b-01-r-assi-x-ba-consumer-br-public-user" source="b-01-x-ba-consumer" target="b-01-br-public-user" relationshipRef="r-assi-x-ba-consumer-br-public-user" xsi:type="Relationship" />
         <connection identifier="b-01-r-assi-x-ba-farm-organization-br-farm-owner" source="b-01-x-ba-farm-organization" target="b-01-br-farm-owner" relationshipRef="r-assi-x-ba-farm-organization-br-farm-owner" xsi:type="Relationship" />
         <connection identifier="b-01-r-assi-x-ba-processor-organization-br-processor" source="b-01-x-ba-processor-organization" target="b-01-br-processor" relationshipRef="r-assi-x-ba-processor-organization-br-processor" xsi:type="Relationship" />
+        <connection identifier="b-01-r-assi-x-ba-retail-organization-br-retail-receiver" source="b-01-x-ba-retail-organization" target="b-01-br-retail-receiver" relationshipRef="r-assi-x-ba-retail-organization-br-retail-receiver" xsi:type="Relationship" />
         <connection identifier="b-01-r-assi-x-ba-platform-operator-br-platform-admin" source="b-01-x-ba-platform-operator" target="b-01-br-platform-admin" relationshipRef="r-assi-x-ba-platform-operator-br-platform-admin" xsi:type="Relationship" />
         <connection identifier="b-01-r-aggr-x-bc-cross-organization-traceability-collabor-br-farm-owner" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-br-farm-owner" relationshipRef="r-aggr-x-bc-cross-organization-traceability-collabor-br-farm-owner" xsi:type="Relationship" />
         <connection identifier="b-01-r-aggr-x-bc-cross-organization-traceability-collabor-br-processor" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-br-processor" relationshipRef="r-aggr-x-bc-cross-organization-traceability-collabor-br-processor" xsi:type="Relationship" />
+        <connection identifier="b-01-r-aggr-x-bc-cross-organization-traceability-collabor-br-retail-receiver" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-br-retail-receiver" relationshipRef="r-aggr-x-bc-cross-organization-traceability-collabor-br-retail-receiver" xsi:type="Relationship" />
         <connection identifier="b-01-r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org" source="b-01-x-bc-cross-organization-traceability-collabor" target="b-01-bp-cross-org" relationshipRef="r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org" xsi:type="Relationship" />
         <connection identifier="b-01-r-real-bp-cross-org-x-bs-controlled-traceability-information-serv" source="b-01-bp-cross-org" target="b-01-x-bs-controlled-traceability-information-serv" relationshipRef="r-real-bp-cross-org-x-bs-controlled-traceability-information-serv" xsi:type="Relationship" />
         <connection identifier="b-01-r-real-bp-cross-org-x-bs-public-traceability-information-service" source="b-01-bp-cross-org" target="b-01-x-bs-public-traceability-information-service" relationshipRef="r-real-bp-cross-org-x-bs-public-traceability-information-service" xsi:type="Relationship" />

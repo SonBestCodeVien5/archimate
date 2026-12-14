@@ -5,6 +5,7 @@
     <element xsi:type="archimate:BusinessActor" name="Consumer" id="id-5e5c30d9dac958d9a0f854a03f433cce" />
     <element xsi:type="archimate:BusinessActor" name="Farm Organization" id="id-e14c6a05b1f653c3872c647f974be352" />
     <element xsi:type="archimate:BusinessActor" name="Processor Organization" id="id-08d0c7c95ab45f85a63f5aff92356e51" />
+    <element xsi:type="archimate:BusinessActor" name="Retail Organization" id="id-5dc8ab308ee25c9089cb65beb6873f04" />
     <element xsi:type="archimate:BusinessActor" name="Platform Operator" id="id-97c1cfe40baa538ebb7ca9441d0fdc60" />
     <element xsi:type="archimate:BusinessRole" name="Public Traceability User" id="id-f268e6941ba655f8b48c50751ffab7ff">
       <documentation>Business Role dùng lại từ B-01.</documentation>
@@ -14,6 +15,9 @@
     </element>
     <element xsi:type="archimate:BusinessRole" name="Processor Operator" id="id-e4512e165a3e5dc9804aff94985665be">
       <documentation>Business Role dùng lại từ B-01.</documentation>
+    </element>
+    <element xsi:type="archimate:BusinessRole" name="Retail Receiver" id="id-a3243da071d1579e811388559c7fcdbd">
+      <documentation>Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN.</documentation>
     </element>
     <element xsi:type="archimate:BusinessRole" name="Platform Administrator" id="id-dc355ac3b57054cfae41b44c9a1aae5f">
       <documentation>Business Role dùng lại từ B-01.</documentation>
@@ -294,9 +298,11 @@
     <element xsi:type="archimate:AssignmentRelationship" id="id-b5562d7bd4d057d4a13223c07e3d97b3" source="id-5e5c30d9dac958d9a0f854a03f433cce" target="id-f268e6941ba655f8b48c50751ffab7ff" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-2e9e71ab1b345e6f9d382d0e0f1578f0" source="id-e14c6a05b1f653c3872c647f974be352" target="id-574b3ceb73e75c409a7cf35b115a7960" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-2da17cc02f675799b7fd4a448704bf0d" source="id-08d0c7c95ab45f85a63f5aff92356e51" target="id-e4512e165a3e5dc9804aff94985665be" />
+    <element xsi:type="archimate:AssignmentRelationship" id="id-0b46efe136765ac984b93893e46ea4ae" source="id-5dc8ab308ee25c9089cb65beb6873f04" target="id-a3243da071d1579e811388559c7fcdbd" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-d06aa8feba0c5823931d7d63398e4b6b" source="id-97c1cfe40baa538ebb7ca9441d0fdc60" target="id-dc355ac3b57054cfae41b44c9a1aae5f" />
     <element xsi:type="archimate:AggregationRelationship" id="id-591412328cdb56e3aea1166e21e115dc" source="id-dd1788cc097e5f818b6cd2c152773120" target="id-574b3ceb73e75c409a7cf35b115a7960" />
     <element xsi:type="archimate:AggregationRelationship" id="id-a9b2be7f419c5c91afca0930c614c0c2" source="id-dd1788cc097e5f818b6cd2c152773120" target="id-e4512e165a3e5dc9804aff94985665be" />
+    <element xsi:type="archimate:AggregationRelationship" id="id-9c7b425f93e959f6a6b3f501887291d7" source="id-dd1788cc097e5f818b6cd2c152773120" target="id-a3243da071d1579e811388559c7fcdbd" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-fe82abcc4e3157d583b904228deb9e4a" source="id-dd1788cc097e5f818b6cd2c152773120" target="id-4d61af7a4dd355a4a571985fa90edc31" />
     <element xsi:type="archimate:RealizationRelationship" id="id-9aa8760d45cf5ee7955038e8298465cd" source="id-4d61af7a4dd355a4a571985fa90edc31" target="id-46849f1a6fbe5eb9a29fa9811522f186" />
     <element xsi:type="archimate:RealizationRelationship" id="id-1b3f535ba63e59f1bedab37f1c466ee4" source="id-4d61af7a4dd355a4a571985fa90edc31" target="id-a9eb33332f7256a797cd88523e0d6613" />
@@ -369,7 +375,7 @@
     <element xsi:type="archimate:TriggeringRelationship" id="id-cc6b802ba1dd5515a537518ff3d93e4e" source="id-f7ddd81edda153b0953d4a232eb7e3e5" target="id-f4c472aae80759bc842cbc4368b1a96f" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-99f7d8a0cc4e5f929628cf325e348801" source="id-574b3ceb73e75c409a7cf35b115a7960" target="id-7b93233e8efb514d978e48a9b0bcea41" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-65f2ac06942953f0a999f0c1d89f3bf8" source="id-e4512e165a3e5dc9804aff94985665be" target="id-a6ceecdd2991599c9e0d4347f713effd" />
-    <element xsi:type="archimate:AssignmentRelationship" id="id-edaa10fc80f959c4b6a43de26437445e" source="id-dc355ac3b57054cfae41b44c9a1aae5f" target="id-f7ddd81edda153b0953d4a232eb7e3e5" />
+    <element xsi:type="archimate:AssignmentRelationship" id="id-1758cf4744245c389c5c9f30cd71f244" source="id-a3243da071d1579e811388559c7fcdbd" target="id-f7ddd81edda153b0953d4a232eb7e3e5" />
     <element xsi:type="archimate:AssignmentRelationship" id="id-2459d45d26195d3ea721ad595dda74cc" source="id-f268e6941ba655f8b48c50751ffab7ff" target="id-f4c472aae80759bc842cbc4368b1a96f" />
     <element xsi:type="archimate:ServingRelationship" id="id-d289545f521f577a9ed65cdb5ee7c6fc" source="id-204841560f525ce5b94e73a2681fbe82" target="id-7b93233e8efb514d978e48a9b0bcea41" />
     <element xsi:type="archimate:RealizationRelationship" id="id-5aebee22f99c5b27a91db453e201e5e2" source="id-df1d88ba519d5a48b9d3feb9cba4e750" target="id-204841560f525ce5b94e73a2681fbe82" />
@@ -562,7 +568,7 @@
     </element>
     <element xsi:type="archimate:ArchimateDiagramModel" name="B-01 Business Actor Role Collaboration" id="id-1f8f86e3a17458719d579cd9afe6f0db">
       <child xsi:type="archimate:Note" id="id-f281cebcdb005740821e2e518d80dc22" font="1|DejaVu Sans|14|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
-        <bounds x="20" width="850" height="30" />
+        <bounds x="20" width="1070" height="30" />
         <content>B-01 — Tác nhân, vai trò và cộng tác nghiệp vụ</content>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-e6011153b54d5518b6f3f63efcc0a960" archimateElement="id-5e5c30d9dac958d9a0f854a03f433cce">
@@ -577,8 +583,12 @@
         <bounds x="460" y="75" width="190" height="60" />
         <sourceConnection xsi:type="archimate:Connection" id="id-c422b8c08a9259bcb57d5ec0342dfc24" source="id-14b86956e37058d09cacbb9ac34af589" target="id-4098bb6ed2e05d5c99568d61514cdd92" archimateRelationship="id-2da17cc02f675799b7fd4a448704bf0d" />
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-54004f39cadf5e58b50646f460502472" archimateElement="id-97c1cfe40baa538ebb7ca9441d0fdc60">
+      <child xsi:type="archimate:DiagramObject" id="id-03e205dbc64151f58833c06bbab7c06f" archimateElement="id-5dc8ab308ee25c9089cb65beb6873f04">
         <bounds x="680" y="75" width="190" height="60" />
+        <sourceConnection xsi:type="archimate:Connection" id="id-26474a5a823b52ea8af61f8a14a67e5a" source="id-03e205dbc64151f58833c06bbab7c06f" target="id-f127b6f77a545937a53ada229ad298c7" archimateRelationship="id-0b46efe136765ac984b93893e46ea4ae" />
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-54004f39cadf5e58b50646f460502472" archimateElement="id-97c1cfe40baa538ebb7ca9441d0fdc60">
+        <bounds x="900" y="75" width="190" height="60" />
         <sourceConnection xsi:type="archimate:Connection" id="id-c41eb7e1a91b55dd9913ec6d1adb5d2c" source="id-54004f39cadf5e58b50646f460502472" target="id-f1c854504d7e58bc87ed7f10d7320e4b" archimateRelationship="id-d06aa8feba0c5823931d7d63398e4b6b" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-3de606997b3f598a967f8986b571f728" targetConnections="id-22b4d77dd42a5d2c902973f0c336f0d5 id-139b0e80e1c25eb5ae827a2a8a2a6ef1" archimateElement="id-f268e6941ba655f8b48c50751ffab7ff">
@@ -590,17 +600,21 @@
       <child xsi:type="archimate:DiagramObject" id="id-4098bb6ed2e05d5c99568d61514cdd92" targetConnections="id-c422b8c08a9259bcb57d5ec0342dfc24 id-8736b84c933750dd8add2030a471a2a8" archimateElement="id-e4512e165a3e5dc9804aff94985665be">
         <bounds x="460" y="190" width="190" height="60" />
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-f1c854504d7e58bc87ed7f10d7320e4b" targetConnections="id-c41eb7e1a91b55dd9913ec6d1adb5d2c" archimateElement="id-dc355ac3b57054cfae41b44c9a1aae5f">
+      <child xsi:type="archimate:DiagramObject" id="id-f127b6f77a545937a53ada229ad298c7" targetConnections="id-26474a5a823b52ea8af61f8a14a67e5a id-5a83f2726dce5266be805aecb0e17803" archimateElement="id-a3243da071d1579e811388559c7fcdbd">
         <bounds x="680" y="190" width="190" height="60" />
       </child>
+      <child xsi:type="archimate:DiagramObject" id="id-f1c854504d7e58bc87ed7f10d7320e4b" targetConnections="id-c41eb7e1a91b55dd9913ec6d1adb5d2c" archimateElement="id-dc355ac3b57054cfae41b44c9a1aae5f">
+        <bounds x="900" y="190" width="190" height="60" />
+      </child>
       <child xsi:type="archimate:DiagramObject" id="id-31623a3ad8235b259df2cab4e16ae9c6" targetConnections="id-4a84cd5376b95f44a75b1241c09033f7" archimateElement="id-dd1788cc097e5f818b6cd2c152773120">
-        <bounds x="240" y="310" width="410" height="60" />
+        <bounds x="240" y="310" width="630" height="60" />
         <sourceConnection xsi:type="archimate:Connection" id="id-d89efd72f19c5dd8ab8e45c25a2922fe" source="id-31623a3ad8235b259df2cab4e16ae9c6" target="id-59177b52aa775117964d415342226fa7" archimateRelationship="id-591412328cdb56e3aea1166e21e115dc" />
         <sourceConnection xsi:type="archimate:Connection" id="id-8736b84c933750dd8add2030a471a2a8" source="id-31623a3ad8235b259df2cab4e16ae9c6" target="id-4098bb6ed2e05d5c99568d61514cdd92" archimateRelationship="id-a9b2be7f419c5c91afca0930c614c0c2" />
+        <sourceConnection xsi:type="archimate:Connection" id="id-5a83f2726dce5266be805aecb0e17803" source="id-31623a3ad8235b259df2cab4e16ae9c6" target="id-f127b6f77a545937a53ada229ad298c7" archimateRelationship="id-9c7b425f93e959f6a6b3f501887291d7" />
         <sourceConnection xsi:type="archimate:Connection" id="id-27ae3e6789c654c29d5584c0854bfe1b" source="id-31623a3ad8235b259df2cab4e16ae9c6" target="id-bfcb08d6ab285bf794fa531ebe47a7c6" archimateRelationship="id-fe82abcc4e3157d583b904228deb9e4a" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-bfcb08d6ab285bf794fa531ebe47a7c6" targetConnections="id-27ae3e6789c654c29d5584c0854bfe1b" archimateElement="id-4d61af7a4dd355a4a571985fa90edc31">
-        <bounds x="240" y="430" width="410" height="60" />
+        <bounds x="240" y="430" width="630" height="60" />
         <sourceConnection xsi:type="archimate:Connection" id="id-58e9ba8904035092810a42495738c575" source="id-bfcb08d6ab285bf794fa531ebe47a7c6" target="id-d5be77f7c2025a48b452271e924b5eb3" archimateRelationship="id-9aa8760d45cf5ee7955038e8298465cd" />
         <sourceConnection xsi:type="archimate:Connection" id="id-3af20afc57fe5a91b9f35c60f9f4964d" source="id-bfcb08d6ab285bf794fa531ebe47a7c6" target="id-66d45e4934515e0a86ae31d88fc2e101" archimateRelationship="id-1b3f535ba63e59f1bedab37f1c466ee4" />
         <sourceConnection xsi:type="archimate:Connection" id="id-eadba3a7fe69586ba9e4eb7263f14144" source="id-bfcb08d6ab285bf794fa531ebe47a7c6" target="id-1fd9e1bed4ef59b6856ed4727262a86f" archimateRelationship="id-91d91eae80345f0a9ce4c5c0b5bd8d8a" />
@@ -613,10 +627,10 @@
         <sourceConnection xsi:type="archimate:Connection" id="id-139b0e80e1c25eb5ae827a2a8a2a6ef1" source="id-66d45e4934515e0a86ae31d88fc2e101" target="id-3de606997b3f598a967f8986b571f728" archimateRelationship="id-89dee83384005077b8774607e58ac36e" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-d5be77f7c2025a48b452271e924b5eb3" targetConnections="id-58e9ba8904035092810a42495738c575 id-af45e343a1be5fb49362fb9b962ff48d" archimateElement="id-46849f1a6fbe5eb9a29fa9811522f186">
-        <bounds x="240" y="550" width="410" height="60" />
+        <bounds x="240" y="550" width="630" height="60" />
         <sourceConnection xsi:type="archimate:Connection" id="id-4a84cd5376b95f44a75b1241c09033f7" source="id-d5be77f7c2025a48b452271e924b5eb3" target="id-31623a3ad8235b259df2cab4e16ae9c6" archimateRelationship="id-7d1f745b09675d9dbaddfa584e08bb46">
-          <bendpoint startX="-220" endX="-220" endY="240" />
-          <bendpoint startX="-220" startY="-240" endX="-220" />
+          <bendpoint startX="-330" endX="-330" endY="240" />
+          <bendpoint startX="-330" startY="-240" endX="-330" />
         </sourceConnection>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-f6642d5fd26a5846bc912dd46d372fb8" archimateElement="id-5f1dd99cb8025b08a93e307f8fe33529">
@@ -624,22 +638,22 @@
         <sourceConnection xsi:type="archimate:Connection" id="id-6b42bbdfaacd545bb86cdd0efad8bb9c" source="id-f6642d5fd26a5846bc912dd46d372fb8" target="id-66d45e4934515e0a86ae31d88fc2e101" archimateRelationship="id-5f79d38a33c055009174ba95d3133eb5" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-749f865168a65f47a9211a7833fa2ac7" archimateElement="id-8e1d23c6f37d5bda989bae1e1ebc9692">
-        <bounds x="240" y="670" width="410" height="60" />
+        <bounds x="240" y="670" width="630" height="60" />
         <sourceConnection xsi:type="archimate:Connection" id="id-af45e343a1be5fb49362fb9b962ff48d" source="id-749f865168a65f47a9211a7833fa2ac7" target="id-d5be77f7c2025a48b452271e924b5eb3" archimateRelationship="id-bed160631d145448963e58e2f39c5cd9" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-1fd9e1bed4ef59b6856ed4727262a86f" targetConnections="id-eadba3a7fe69586ba9e4eb7263f14144" archimateElement="id-0e3976576a4f51f68cad53c54a11a57f">
-        <bounds x="680" y="310" width="190" height="60" />
+        <bounds x="900" y="310" width="190" height="60" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-4678bd184f7e5b4997e96dde2bc3433b" targetConnections="id-b4950192e3385dda81e9655b4ae267b0" archimateElement="id-baa35dd00f3a59d3a456660680bfea07">
-        <bounds x="680" y="430" width="190" height="60" />
+        <bounds x="900" y="430" width="190" height="60" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-80b41298e2ba517e925b79ccf421190d" targetConnections="id-693a50a2acfa5b1db2fed377b27d9484" archimateElement="id-6f30f045e84e570f9a226cf97cf8da09">
-        <bounds x="680" y="550" width="190" height="60" />
+        <bounds x="900" y="550" width="190" height="60" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-a995e9fa2cd95082b18e284de924b4b0" targetConnections="id-3cb4b4e3ef3358b2bc0650d99d9fb55f" archimateElement="id-678ff7cb46bb581f9759d844d709f8e3">
-        <bounds x="680" y="670" width="190" height="60" />
+        <bounds x="900" y="670" width="190" height="60" />
       </child>
-      <documentation>Tác nhân, vai trò và cộng tác nghiệp vụ, bản rút gọn (Hình 2). Bốn tổ chức tiêu biểu đảm nhận bốn vai trò dùng lại ở C-03. Farm Data Owner và Processor Operator hợp thành Cross-Organization Traceability Collaboration, thực hiện quy trình truy xuất liên tổ chức; quy trình hiện thực hóa hai dịch vụ nghiệp vụ và truy cập bốn Business Object dùng lại ở C-01. Logistics, Retail và Inspection vận hành theo cùng mẫu của Processor.</documentation>
+      <documentation>B-01 (Hình 2). Năm tác nhân đảm nhiệm năm vai trò. Farm Data Owner, Processor Operator và Retail Receiver phối hợp chia sẻ, ghi sự kiện và công bố hồ sơ. Platform Administrator quản trị nền tảng. Public Traceability User tra cứu QR. Logistics và kiểm định được phân công tại Phụ lục C.1.</documentation>
     </element>
     <element xsi:type="archimate:ArchimateDiagramModel" name="C-01 Logical Data View" id="id-a8d558d6b22b5627ab4c112166e25629">
       <child xsi:type="archimate:Note" id="id-77323e26789a5720a6dfde8e84cfdbd1" font="1|DejaVu Sans|14|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">
@@ -839,9 +853,9 @@
         <bounds x="345" y="70" width="180" height="55" />
         <sourceConnection xsi:type="archimate:Connection" id="id-0270bbd705c1529687cfddab4a734503" source="id-a937b4634d615c27a9783b3c048e6803" target="id-56e241843bf451b5865ebc81758a0f41" archimateRelationship="id-65f2ac06942953f0a999f0c1d89f3bf8" />
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-de3c643e460c52a59964afd62e743c13" archimateElement="id-dc355ac3b57054cfae41b44c9a1aae5f">
+      <child xsi:type="archimate:DiagramObject" id="id-de3c643e460c52a59964afd62e743c13" archimateElement="id-a3243da071d1579e811388559c7fcdbd">
         <bounds x="660" y="70" width="180" height="55" />
-        <sourceConnection xsi:type="archimate:Connection" id="id-d849403efa3652cd850f62f1d0d06b11" source="id-de3c643e460c52a59964afd62e743c13" target="id-a80d1e28c5765773ad302a81be0277b1" archimateRelationship="id-edaa10fc80f959c4b6a43de26437445e" />
+        <sourceConnection xsi:type="archimate:Connection" id="id-d849403efa3652cd850f62f1d0d06b11" source="id-de3c643e460c52a59964afd62e743c13" target="id-a80d1e28c5765773ad302a81be0277b1" archimateRelationship="id-1758cf4744245c389c5c9f30cd71f244" />
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-4fa8b78355c1581692ca8bba3e8d2650" archimateElement="id-f268e6941ba655f8b48c50751ffab7ff">
         <bounds x="870" y="70" width="180" height="55" />
@@ -902,7 +916,7 @@
           <sourceConnection xsi:type="archimate:Connection" id="id-474ca4448bdd5183af9e20dfdaf39d7e" source="id-4a319de4a2c15ba89618cf34354fe5f8" target="id-ca17af41268059938edf87cb77f00b94" archimateRelationship="id-37a9c2eda68650299e98bf2768a4dffd" />
         </child>
       </child>
-      <documentation>Dịch vụ ứng dụng hỗ trợ quy trình nghiệp vụ, bản rút gọn (Hình 7). Bốn bước chính của quy trình liên tổ chức; mỗi bước được một hoặc hai Application Service phục vụ; Function trong component hiện thực hóa service. Role lấy từ B-01.</documentation>
+      <documentation>C-03 (Hình 7). Bốn vai trò từ B-01 thực hiện lần lượt việc chia sẻ, ghi nhận công đoạn, duyệt công bố và tra cứu. Retail Receiver dùng Verify Integrity để kiểm tra hồ sơ bàn giao trước khi công bố. Public Trace chỉ trả các trường đã duyệt.</documentation>
     </element>
     <element xsi:type="archimate:ArchimateDiagramModel" name="C-04 Authorize, Append Event &amp; Audit" id="id-6a466851ba605427bd6c90be957ae567">
       <child xsi:type="archimate:Note" id="id-618e595161015617a78bf974f31bf81e" font="1|DejaVu Sans|14|1|" textAlignment="1" fillColor="#FFFFFF" textPosition="1" borderType="2">

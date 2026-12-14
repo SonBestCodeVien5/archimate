@@ -67,18 +67,21 @@ dialog button{position:fixed;right:1vw;top:1vw;font-size:16px;background:var(--i
 <header>B-01 · Vai trò nghiệp vụ <span>LOT-2026-001</span></header>
 <h2>Ai chịu trách nhiệm cho từng bản ghi?</h2>
 <div class="row"><aside>
-<p><b>Farm A</b> quyết định chia sẻ dữ liệu nguồn của lô.</p>
-<p><b>Processor B</b> ghi sự kiện chế biến trong phạm vi được cấp.</p>
-<p><b>Người tiêu dùng</b> quét QR để xem hồ sơ đã duyệt.</p>
+<p><b>Farm A</b> cấp quyền đọc dữ liệu nguồn.</p>
+<p><b>Processor B</b> ghi sự kiện chế biến.</p>
+<p><b>Retail E</b> duyệt hồ sơ và công bố QR.</p>
+<p><b>Người tiêu dùng</b> quét QR để tra cứu.</p>
+<p><b>Platform Operator</b> quản trị tài khoản và hạ tầng.</p>
 </aside><figure><img src="../models/archimate/B-01 Business Actor Role Collaboration.png" alt="B-01 · Cộng tác giữa các vai trò"></figure></div>
 </section>
 <section>
-<header>B-02 · Luồng chính <span>LOT-2026-001</span></header>
+<header>B-02 · Luồng chính <span>4 pool BPMN · LOT-2026-001</span></header>
 <h2>Từ yêu cầu chia sẻ đến công bố QR</h2>
 <div class="row"><figure><img src="../models/bpmn/B02.png" alt="B-02 · Quy trình bốn bên"></figure>
-<aside><p><b>Farm A</b> gửi yêu cầu. Nền tảng kiểm tra và kích hoạt quyền.</p>
-<p><b>Processor B</b> đọc hồ sơ, ghi nhận chế biến và bàn giao lô.</p>
-<p><b>Retail E</b> công bố QR khi đủ dữ liệu hoặc yêu cầu bổ sung.</p></aside></div>
+<aside><p><b>Farm A</b> gửi yêu cầu chia sẻ.</p>
+<p><b>Platform</b> kiểm tra thẩm quyền và phạm vi trước khi kích hoạt quyền.</p>
+<p><b>Processor B</b> ghi sự kiện chế biến rồi bàn giao lô.</p>
+<p><b>Retail E</b> duyệt hồ sơ và công bố QR nếu đủ dữ liệu. Nếu thiếu, nhà bán lẻ yêu cầu bổ sung.</p></aside></div>
 </section>
 <section>
 <header>B-03 · Ngoại lệ <span>GR-001 · Processor B</span></header>
@@ -114,17 +117,27 @@ dialog button{position:fixed;right:1vw;top:1vw;font-size:16px;background:var(--i
 <p><b>P1</b> chuẩn hóa định danh và lô. <b>P2</b> kiểm soát chia sẻ. <b>P3</b> kiểm chứng lịch sử. <b>P4</b> công bố QR và kiểm tra khả năng vận hành.</p>
 </section>
 <section>
-<header>Minh họa · Processor B <span>LOT-2026-001 · GR-001</span></header>
+<header>Minh họa · Từ chế biến đến tra cứu <span>LOT-2026-001 · GR-001</span></header>
 <h2>Cùng một lô, hai quyết định</h2>
-<div class="demo"><p><b>ALLOW · Ghi chế biến</b>Đọc nguồn gốc, thêm sự kiện chế biến rồi đối chiếu lịch sử lô với các trường được công bố qua QR.<a href="../models/archimate/P-01.png" target="_blank" rel="noopener">Hình 12 · Luồng hợp lệ ↗</a></p>
-<p><b style="color:#aa481e">DENY · Sửa thu hoạch</b>Gửi UPDATE_HARVEST. Kiểm tra nhật ký từ chối và xác nhận số sự kiện nghiệp vụ giữ nguyên.<a href="../models/archimate/P-02.png" target="_blank" rel="noopener">Hình 13 · Ngoại lệ ↗</a></p></div>
+<div class="demo"><p><b>ALLOW · Ghi chế biến</b>Processor B đọc nguồn gốc và ghi sự kiện chế biến. Retail E duyệt hồ sơ bàn giao và công bố QR. Người tiêu dùng quét mã để tra cứu các trường đã duyệt.<a href="../models/archimate/P-01.png" target="_blank" rel="noopener">Hình 12 · Luồng hợp lệ ↗</a></p>
+<p><b style="color:#aa481e">DENY · Sửa thu hoạch</b>Processor B gửi UPDATE_HARVEST. Kiểm tra nhật ký từ chối và xác nhận số sự kiện nghiệp vụ giữ nguyên.<a href="../models/archimate/P-02.png" target="_blank" rel="noopener">Hình 13 · Ngoại lệ ↗</a></p></div>
 <a class="cta" href="../prototype/index.html" target="_blank" rel="noopener">Mở prototype ↗</a>
 </section>
 <section class="cover">
-<header>Kết luận · Nhóm 08 <span>Hỏi đáp · 5 phút</span></header>
+<header>Kết luận · Nhóm 08 <span><a href="../prototype/results.txt" target="_blank" rel="noopener">Nhật ký kiểm thử ↗</a></span></header>
 <h1>Processor B không được sửa thu hoạch của Farm A.</h1>
-<div class="demo"><p><b>Bằng chứng</b>Quyết định DENY có trong nhật ký. Bản ghi thu hoạch gốc vẫn còn. Farm A có thể đính chính bằng một sự kiện mới.</p>
-<p><b>Giới hạn</b>Prototype mô phỏng trên trình duyệt. Cần kiểm chứng xác thực, cô lập dữ liệu và độ bền của nhật ký trên hạ tầng đích.</p></div>
+<div class="demo"><p><b>9/13 ca đã chạy, cả 9 đều đạt</b>T-04 ghi nhận DENY và giữ nguyên bản gốc. T-12 xác nhận Farm A có thể đính chính bằng một sự kiện mới.</p>
+<p><b>Ai được công bố QR?</b>T-09c từ chối quản trị viên nền tảng. T-09d cho phép Retail E công bố hồ sơ đã duyệt.</p></div>
+<p>Prototype mô phỏng trên trình duyệt. Bốn ca còn lại cần kiểm tra ngữ cảnh phiên, tính toàn vẹn dữ liệu và xử lý yêu cầu trùng.</p>
+</section>
+<section>
+<header>Hỏi đáp · Nhóm 08 <span>C-03 · 5 phút</span></header>
+<h2>Vì sao quản trị viên không được duyệt hồ sơ?</h2>
+<div class="row"><aside>
+<p><b>Platform Administrator</b> quản lý tài khoản và cấu hình hệ thống.</p>
+<p><b>Retail Receiver</b> kiểm tra hồ sơ bàn giao và quyết định công bố QR.</p>
+<p><b>Người tiêu dùng</b> chỉ đọc các trường công khai đã duyệt.</p>
+</aside><figure><img src="../models/archimate/C-03 Application Usage.png" alt="C-03 · Dịch vụ hỗ trợ chia sẻ, ghi sự kiện, duyệt công bố và tra cứu"></figure></div>
 </section>
 <nav aria-label="Điều hướng">
 <span id="page" aria-live="polite"></span><span id="speaker"></span>
@@ -146,7 +159,7 @@ function show(n) {
   current = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((slide,i) => slide.classList.toggle('active', i === current));
   byId('page').textContent = String(current + 1).padStart(2, '0') + ' / ' + slides.length;
-  byId('speaker').textContent = current < 4 ? 'Trần Phương Nam' : current < 7 ? 'Nguyễn Quốc Anh' : 'Nguyễn Khánh Sơn';
+  byId('speaker').textContent = current < 4 ? 'Trần Phương Nam' : current < 7 ? 'Nguyễn Quốc Anh' : current < 10 ? 'Nguyễn Khánh Sơn' : 'Cả nhóm';
   byId('bar').style.width = (current + 1) * 100 / slides.length + '%';
   byId('zoom').hidden = !slides[current].querySelector('img');
   byId('prev').disabled = !current;

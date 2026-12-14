@@ -23,8 +23,8 @@
     <element xsi:type="archimate:BusinessRole" name="Processor Operator" id="id-e4512e165a3e5dc9804aff94985665be">
       <documentation>Business Role dùng lại từ B-01.</documentation>
     </element>
-    <element xsi:type="archimate:BusinessRole" name="Platform Administrator" id="id-dc355ac3b57054cfae41b44c9a1aae5f">
-      <documentation>Business Role dùng lại từ B-01.</documentation>
+    <element xsi:type="archimate:BusinessRole" name="Retail Receiver" id="id-a3243da071d1579e811388559c7fcdbd">
+      <documentation>Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN.</documentation>
     </element>
     <element xsi:type="archimate:BusinessRole" name="Public Traceability User" id="id-f268e6941ba655f8b48c50751ffab7ff">
       <documentation>Business Role dùng lại từ B-01.</documentation>
@@ -71,7 +71,7 @@
     <element xsi:type="archimate:TriggeringRelationship" id="id-cc6b802ba1dd5515a537518ff3d93e4e" source="id-f7ddd81edda153b0953d4a232eb7e3e5" target="id-f4c472aae80759bc842cbc4368b1a96f"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-99f7d8a0cc4e5f929628cf325e348801" source="id-574b3ceb73e75c409a7cf35b115a7960" target="id-7b93233e8efb514d978e48a9b0bcea41"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-65f2ac06942953f0a999f0c1d89f3bf8" source="id-e4512e165a3e5dc9804aff94985665be" target="id-a6ceecdd2991599c9e0d4347f713effd"/>
-    <element xsi:type="archimate:AssignmentRelationship" id="id-edaa10fc80f959c4b6a43de26437445e" source="id-dc355ac3b57054cfae41b44c9a1aae5f" target="id-f7ddd81edda153b0953d4a232eb7e3e5"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-1758cf4744245c389c5c9f30cd71f244" source="id-a3243da071d1579e811388559c7fcdbd" target="id-f7ddd81edda153b0953d4a232eb7e3e5"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-2459d45d26195d3ea721ad595dda74cc" source="id-f268e6941ba655f8b48c50751ffab7ff" target="id-f4c472aae80759bc842cbc4368b1a96f"/>
     <element xsi:type="archimate:ServingRelationship" id="id-d289545f521f577a9ed65cdb5ee7c6fc" source="id-204841560f525ce5b94e73a2681fbe82" target="id-7b93233e8efb514d978e48a9b0bcea41"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-5aebee22f99c5b27a91db453e201e5e2" source="id-df1d88ba519d5a48b9d3feb9cba4e750" target="id-204841560f525ce5b94e73a2681fbe82"/>
@@ -132,9 +132,9 @@
         <bounds x="345" y="70" width="180" height="55"/>
         <sourceConnection xsi:type="archimate:Connection" id="id-0270bbd705c1529687cfddab4a734503" source="id-a937b4634d615c27a9783b3c048e6803" target="id-56e241843bf451b5865ebc81758a0f41" archimateRelationship="id-65f2ac06942953f0a999f0c1d89f3bf8"/>
       </child>
-      <child xsi:type="archimate:DiagramObject" id="id-de3c643e460c52a59964afd62e743c13" archimateElement="id-dc355ac3b57054cfae41b44c9a1aae5f">
+      <child xsi:type="archimate:DiagramObject" id="id-de3c643e460c52a59964afd62e743c13" archimateElement="id-a3243da071d1579e811388559c7fcdbd">
         <bounds x="660" y="70" width="180" height="55"/>
-        <sourceConnection xsi:type="archimate:Connection" id="id-d849403efa3652cd850f62f1d0d06b11" source="id-de3c643e460c52a59964afd62e743c13" target="id-a80d1e28c5765773ad302a81be0277b1" archimateRelationship="id-edaa10fc80f959c4b6a43de26437445e"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d849403efa3652cd850f62f1d0d06b11" source="id-de3c643e460c52a59964afd62e743c13" target="id-a80d1e28c5765773ad302a81be0277b1" archimateRelationship="id-1758cf4744245c389c5c9f30cd71f244"/>
       </child>
       <child xsi:type="archimate:DiagramObject" id="id-4fa8b78355c1581692ca8bba3e8d2650" archimateElement="id-f268e6941ba655f8b48c50751ffab7ff">
         <bounds x="870" y="70" width="180" height="55"/>
@@ -195,7 +195,7 @@
           <sourceConnection xsi:type="archimate:Connection" id="id-474ca4448bdd5183af9e20dfdaf39d7e" source="id-4a319de4a2c15ba89618cf34354fe5f8" target="id-ca17af41268059938edf87cb77f00b94" archimateRelationship="id-37a9c2eda68650299e98bf2768a4dffd"/>
         </child>
       </child>
-      <documentation>Dịch vụ ứng dụng hỗ trợ quy trình nghiệp vụ, bản rút gọn (Hình 7). Bốn bước chính của quy trình liên tổ chức; mỗi bước được một hoặc hai Application Service phục vụ; Function trong component hiện thực hóa service. Role lấy từ B-01.</documentation>
+      <documentation>C-03 (Hình 7). Bốn vai trò từ B-01 thực hiện lần lượt việc chia sẻ, ghi nhận công đoạn, duyệt công bố và tra cứu. Retail Receiver dùng Verify Integrity để kiểm tra hồ sơ bàn giao trước khi công bố. Public Trace chỉ trả các trường đã duyệt.</documentation>
     </element>
   </folder>
 </archimate:model>

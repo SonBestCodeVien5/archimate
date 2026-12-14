@@ -22,4 +22,4 @@ node test.cjs
 
 Trong bản checkout đầy đủ, `node test.cjs --figures` chụp lại các bảng từ giao diện và cập nhật SVG, PNG của P-01 và P-02 trong models/archimate. Thời gian trên ảnh thay đổi theo lượt chạy.
 
-[Kết quả ngày 13/12/2026](results.txt) ghi các quyết định quan sát được. T-01 đến T-07, T-09 và T-12 đã được kiểm tra ở mức mô phỏng. T-08, T-10, T-11 và T-13 cần kiểm tra riêng cho ngữ cảnh phiên, tính toàn vẹn và xử lý yêu cầu trùng.
+[Nhật ký ngày 13 và 14/12/2026](results.txt) ghi các quyết định quan sát được. T-01 đến T-07, T-09 và T-12 đã được kiểm tra ở mức mô phỏng. Lượt chạy ngày 14/12 bổ sung hai bước cho T-09. Sau chế biến, Platform Administrator bị từ chối khi thử công bố hồ sơ (T-09c), còn Retail Receiver của Retail E được phép công bố (T-09d). T-06 kiểm tra riêng quyền đọc hồ sơ nguồn khi grant hết hạn. T-08, T-10, T-11 và T-13 cần kiểm tra riêng cho ngữ cảnh phiên, tính toàn vẹn và xử lý yêu cầu trùng.

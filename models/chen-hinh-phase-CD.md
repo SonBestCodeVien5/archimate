@@ -21,7 +21,7 @@ Cả sáu hình là bản rút gọn: mỗi hình chỉ giữ các phần tử m
 
 **Hình 6 (C-02).** Khung Controlled Sharing Collaboration gom bốn component cùng xử lý một yêu cầu liên tổ chức. Mỗi component có một function, function hiện thực hóa service phía trên, và API đối ngoại trỏ vào service. Authorize Action và Append Hash Chain phục vụ Batch & Traceability. Evaluate Access Policy gửi kết quả ALLOW / DENY sang Audit.
 
-**Hình 7 (C-03).** Bốn bước chính của quy trình liên tổ chức chạy từ trái sang phải. Role của B-01 thực hiện từng bước. Application Service bên dưới phục vụ bước tương ứng, và function trong component hiện thực hóa service đó.
+**Hình 7 (C-03).** Bốn vai trò từ B-01 thực hiện các bước từ trái sang phải. Farm Data Owner cấp quyền, Processor Operator ghi sự kiện, Retail Receiver duyệt hồ sơ bàn giao và công bố QR, Public Traceability User tra cứu. Verify Integrity hỗ trợ Retail Receiver kiểm tra lịch sử lô. Platform Administrator quản trị nền tảng và không mặc nhiên có quyền công bố.
 
 **Hình 8 (C-04).** Validate Event Request đọc Batch, SharingGrant và TraceEvent, rồi dùng Authorize Action để lấy quyết định. Chỉ khi ALLOW mới chuyển sang Append Event. Evaluate Access Policy chuyển kết quả ALLOW / DENY kèm reason_code sang Audit để ghi AuditRecord.
 

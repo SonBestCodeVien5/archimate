@@ -148,6 +148,11 @@
       "name": "Processor Organization"
     },
     {
+      "id": "x-ba-retail-organization",
+      "type": "BusinessActor",
+      "name": "Retail Organization"
+    },
+    {
       "id": "x-ba-platform-operator",
       "type": "BusinessActor",
       "name": "Platform Operator"
@@ -169,6 +174,12 @@
       "type": "BusinessRole",
       "name": "Processor Operator",
       "documentation": "Business Role dùng lại từ B-01."
+    },
+    {
+      "id": "br-retail-receiver",
+      "type": "BusinessRole",
+      "name": "Retail Receiver",
+      "documentation": "Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN."
     },
     {
       "id": "br-platform-admin",
@@ -816,6 +827,12 @@
       "target": "br-processor"
     },
     {
+      "id": "r-assi-x-ba-retail-organization-br-retail-receiver",
+      "type": "Assignment",
+      "source": "x-ba-retail-organization",
+      "target": "br-retail-receiver"
+    },
+    {
       "id": "r-assi-x-ba-platform-operator-br-platform-admin",
       "type": "Assignment",
       "source": "x-ba-platform-operator",
@@ -832,6 +849,12 @@
       "type": "Aggregation",
       "source": "x-bc-cross-organization-traceability-collabor",
       "target": "br-processor"
+    },
+    {
+      "id": "r-aggr-x-bc-cross-organization-traceability-collabor-br-retail-receiver",
+      "type": "Aggregation",
+      "source": "x-bc-cross-organization-traceability-collabor",
+      "target": "br-retail-receiver"
     },
     {
       "id": "r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org",
@@ -1306,9 +1329,9 @@
       "target": "bp-record"
     },
     {
-      "id": "r-assi-br-platform-admin-bp-publish",
+      "id": "r-assi-br-retail-receiver-bp-publish",
       "type": "Assignment",
-      "source": "br-platform-admin",
+      "source": "br-retail-receiver",
       "target": "bp-publish"
     },
     {
@@ -2106,7 +2129,7 @@
     {
       "id": "B-01",
       "name": "B-01 Business Actor Role Collaboration",
-      "documentation": "Tác nhân, vai trò và cộng tác nghiệp vụ, bản rút gọn (Hình 2). Bốn tổ chức tiêu biểu đảm nhận bốn vai trò dùng lại ở C-03. Farm Data Owner và Processor Operator hợp thành Cross-Organization Traceability Collaboration, thực hiện quy trình truy xuất liên tổ chức; quy trình hiện thực hóa hai dịch vụ nghiệp vụ và truy cập bốn Business Object dùng lại ở C-01. Logistics, Retail và Inspection vận hành theo cùng mẫu của Processor.",
+      "documentation": "B-01 (Hình 2). Năm tác nhân đảm nhiệm năm vai trò. Farm Data Owner, Processor Operator và Retail Receiver phối hợp chia sẻ, ghi sự kiện và công bố hồ sơ. Platform Administrator quản trị nền tảng. Public Traceability User tra cứu QR. Logistics và kiểm định được phân công tại Phụ lục C.1.",
       "nodes": [
         {
           "id": "b-01-x-ba-consumer",
@@ -2133,9 +2156,17 @@
           "h": 60
         },
         {
+          "id": "b-01-x-ba-retail-organization",
+          "element": "x-ba-retail-organization",
+          "x": 680,
+          "y": 75,
+          "w": 190,
+          "h": 60
+        },
+        {
           "id": "b-01-x-ba-platform-operator",
           "element": "x-ba-platform-operator",
-          "x": 680,
+          "x": 900,
           "y": 75,
           "w": 190,
           "h": 60
@@ -2165,9 +2196,17 @@
           "h": 60
         },
         {
+          "id": "b-01-br-retail-receiver",
+          "element": "br-retail-receiver",
+          "x": 680,
+          "y": 190,
+          "w": 190,
+          "h": 60
+        },
+        {
           "id": "b-01-br-platform-admin",
           "element": "br-platform-admin",
-          "x": 680,
+          "x": 900,
           "y": 190,
           "w": 190,
           "h": 60
@@ -2177,7 +2216,7 @@
           "element": "x-bc-cross-organization-traceability-collabor",
           "x": 240,
           "y": 310,
-          "w": 410,
+          "w": 630,
           "h": 60
         },
         {
@@ -2185,7 +2224,7 @@
           "element": "bp-cross-org",
           "x": 240,
           "y": 430,
-          "w": 410,
+          "w": 630,
           "h": 60
         },
         {
@@ -2201,7 +2240,7 @@
           "element": "x-bs-controlled-traceability-information-serv",
           "x": 240,
           "y": 550,
-          "w": 410,
+          "w": 630,
           "h": 60
         },
         {
@@ -2217,13 +2256,13 @@
           "element": "x-bi-traceability-access-portal",
           "x": 240,
           "y": 670,
-          "w": 410,
+          "w": 630,
           "h": 60
         },
         {
           "id": "b-01-bo-data-sharing-agreement",
           "element": "bo-data-sharing-agreement",
-          "x": 680,
+          "x": 900,
           "y": 310,
           "w": 190,
           "h": 60
@@ -2231,7 +2270,7 @@
         {
           "id": "b-01-bo-batch-record",
           "element": "bo-batch-record",
-          "x": 680,
+          "x": 900,
           "y": 430,
           "w": 190,
           "h": 60
@@ -2239,7 +2278,7 @@
         {
           "id": "b-01-bo-supply-chain-event",
           "element": "bo-supply-chain-event",
-          "x": 680,
+          "x": 900,
           "y": 550,
           "w": 190,
           "h": 60
@@ -2247,7 +2286,7 @@
         {
           "id": "b-01-bo-public-traceability-record",
           "element": "bo-public-traceability-record",
-          "x": 680,
+          "x": 900,
           "y": 670,
           "w": 190,
           "h": 60
@@ -2273,6 +2312,12 @@
           "target": "b-01-br-processor"
         },
         {
+          "id": "b-01-r-assi-x-ba-retail-organization-br-retail-receiver",
+          "relationship": "r-assi-x-ba-retail-organization-br-retail-receiver",
+          "source": "b-01-x-ba-retail-organization",
+          "target": "b-01-br-retail-receiver"
+        },
+        {
           "id": "b-01-r-assi-x-ba-platform-operator-br-platform-admin",
           "relationship": "r-assi-x-ba-platform-operator-br-platform-admin",
           "source": "b-01-x-ba-platform-operator",
@@ -2289,6 +2334,12 @@
           "relationship": "r-aggr-x-bc-cross-organization-traceability-collabor-br-processor",
           "source": "b-01-x-bc-cross-organization-traceability-collabor",
           "target": "b-01-br-processor"
+        },
+        {
+          "id": "b-01-r-aggr-x-bc-cross-organization-traceability-collabor-br-retail-receiver",
+          "relationship": "r-aggr-x-bc-cross-organization-traceability-collabor-br-retail-receiver",
+          "source": "b-01-x-bc-cross-organization-traceability-collabor",
+          "target": "b-01-br-retail-receiver"
         },
         {
           "id": "b-01-r-assi-x-bc-cross-organization-traceability-collabor-bp-cross-org",
@@ -2911,7 +2962,7 @@
     {
       "id": "C-03",
       "name": "C-03 Application Usage",
-      "documentation": "Dịch vụ ứng dụng hỗ trợ quy trình nghiệp vụ, bản rút gọn (Hình 7). Bốn bước chính của quy trình liên tổ chức; mỗi bước được một hoặc hai Application Service phục vụ; Function trong component hiện thực hóa service. Role lấy từ B-01.",
+      "documentation": "C-03 (Hình 7). Bốn vai trò từ B-01 thực hiện lần lượt việc chia sẻ, ghi nhận công đoạn, duyệt công bố và tra cứu. Retail Receiver dùng Verify Integrity để kiểm tra hồ sơ bàn giao trước khi công bố. Public Trace chỉ trả các trường đã duyệt.",
       "nodes": [
         {
           "id": "c-03-bp-cross-org",
@@ -2974,8 +3025,8 @@
           "h": 55
         },
         {
-          "id": "c-03-br-platform-admin",
-          "element": "br-platform-admin",
+          "id": "c-03-br-retail-receiver",
+          "element": "br-retail-receiver",
           "x": 660,
           "y": 70,
           "w": 180,
@@ -3147,9 +3198,9 @@
           "target": "c-03-bp-record"
         },
         {
-          "id": "c-03-r-assi-br-platform-admin-bp-publish",
-          "relationship": "r-assi-br-platform-admin-bp-publish",
-          "source": "c-03-br-platform-admin",
+          "id": "c-03-r-assi-br-retail-receiver-bp-publish",
+          "relationship": "r-assi-br-retail-receiver-bp-publish",
+          "source": "c-03-br-retail-receiver",
           "target": "c-03-bp-publish"
         },
         {
