@@ -14,6 +14,31 @@ SAMPLE = Path("models/archimate/variant-c.json")
 
 
 class ArchimateMcpTests(unittest.TestCase):
+    def test_exchange_uses_absolute_positions_for_nested_nodes(self):
+        spec = json.loads((mcp.ROOT / SAMPLE).read_text(encoding="utf-8"))
+        model, _ = mcp.build_model(spec)
+        nodes = {n.get("identifier"): n for n in model.iter(mcp.tag("node"))}
+        for view in spec["views"]:
+            for node in view["nodes"]:
+                if "parent" not in node:
+                    continue
+                for axis in ("x", "y"):
+                    offset = (int(nodes[node["id"]].get(axis))
+                              - int(nodes[node["parent"]].get(axis)))
+                    self.assertEqual(offset, node[axis], node["id"])
+
+    def test_views_reuse_relationships_and_separate_public_access(self):
+        spec = json.loads((mcp.ROOT / SAMPLE).read_text(encoding="utf-8"))
+        links = set()
+        for relation in spec["relationships"]:
+            key = tuple(sorted((k, v) for k, v in relation.items() if k != "id"))
+            self.assertNotIn(key, links, relation["id"])
+            links.add(key)
+        profile = {(r["source"], r["accessType"]) for r in spec["relationships"]
+                   if r["type"] == "Access" and r["target"] == "PublicTraceProfile"}
+        self.assertEqual(profile, {("af-publish", "Write"), ("ac-trace", "Write"),
+                                   ("af-public", "Read"), ("ac-qr", "Read")})
+
     def test_combined_model_matches_phases(self):
         path = mcp.ROOT / SAMPLE
         combined = json.loads(path.read_text(encoding="utf-8"))

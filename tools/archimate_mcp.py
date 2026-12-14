@@ -97,8 +97,14 @@ def build_view(diagrams, view, elements, relationships, used):
         if parent_id is not None and parent_id not in nodes:
             raise ValueError(f"{node_id}: parent {parent_id!r} must appear first in {view_id}")
         parent = diagram if parent_id is None else nodes[parent_id]
+        bounds = coordinates(record, x=0, y=0, w=1, h=1)
+        # Open Exchange uses diagram coordinates even inside nested nodes.
+        # The parent's position already includes the offsets of its ancestors.
+        if parent_id is not None:
+            for axis in ("x", "y"):
+                bounds[axis] = str(int(parent.get(axis)) + record[axis])
         nodes[node_id] = add(parent, "node", "Element", identifier=node_id,
-                             elementRef=element, **coordinates(record, x=0, y=0, w=1, h=1))
+                             elementRef=element, **bounds)
 
     for record in items(view, "connections"):
         edge_id = identifier(record, used)

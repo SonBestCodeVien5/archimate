@@ -6,131 +6,152 @@
     {
       "id": "x-s-farm-organization",
       "type": "Stakeholder",
-      "name": "Farm Organization"
+      "name": "Farm Organization",
+      "documentation": "Farm A sở hữu hồ sơ nguồn và quyết định phạm vi chia sẻ."
     },
     {
       "id": "x-s-processor",
       "type": "Stakeholder",
-      "name": "Processor"
+      "name": "Processor Organization",
+      "documentation": "Processor B cần đọc nguồn gốc và ghi công đoạn chế biến."
     },
     {
       "id": "x-s-platform-operator",
       "type": "Stakeholder",
-      "name": "Platform Operator"
+      "name": "Platform Operator",
+      "documentation": "Đơn vị vận hành cần truy vết các quyết định và kiểm tra lịch sử."
     },
     {
       "id": "x-s-consumer",
       "type": "Stakeholder",
-      "name": "Consumer"
+      "name": "Consumer",
+      "documentation": "Người tiêu dùng tra cứu thông tin được duyệt bằng QR."
     },
     {
       "id": "x-d-controlled-data-exchange",
       "type": "Driver",
-      "name": "Controlled Data Exchange"
+      "name": "Controlled Data Exchange",
+      "documentation": "Nhiều tổ chức cùng làm việc trên một lô với các quyền khác nhau."
     },
     {
       "id": "x-d-data-accountability",
       "type": "Driver",
-      "name": "Data Accountability"
+      "name": "Data Accountability",
+      "documentation": "Cần giữ bằng chứng về quyết định và thay đổi dữ liệu."
     },
     {
       "id": "x-d-trusted-traceability",
       "type": "Driver",
-      "name": "Trusted Traceability"
+      "name": "Trusted Traceability",
+      "documentation": "Người mua cần thông tin có thể kiểm chứng trong phạm vi công khai."
     },
     {
       "id": "x-g-controlled-data-sharing",
       "type": "Goal",
-      "name": "Controlled Data Sharing"
+      "name": "Controlled Data Sharing",
+      "documentation": "G-01. Quyền có phạm vi và có thể thu hồi."
     },
     {
       "id": "x-g-traceable-event-history",
       "type": "Goal",
-      "name": "Traceable Event History"
+      "name": "Traceable Event History",
+      "documentation": "G-02. Bảo toàn lịch sử sự kiện theo lô."
     },
     {
       "id": "x-g-privacy-preserving-public-trace",
       "type": "Goal",
-      "name": "Privacy-preserving Public Trace"
+      "name": "Privacy-preserving Public Trace",
+      "documentation": "G-03. Công bố đúng phạm vi được duyệt."
     },
     {
       "id": "x-p-data-ownership",
       "type": "Principle",
-      "name": "Data Ownership"
+      "name": "Data Ownership",
+      "documentation": "Mỗi dữ liệu có tổ chức chịu trách nhiệm."
     },
     {
       "id": "x-p-least-privilege",
       "type": "Principle",
-      "name": "Least Privilege"
+      "name": "Least Privilege",
+      "documentation": "Chỉ cấp quyền tối thiểu theo mục đích và thời hạn."
     },
     {
       "id": "x-p-append-only-history",
       "type": "Principle",
-      "name": "Append-only History"
+      "name": "Append-only History",
+      "documentation": "Giữ lịch sử đã xác nhận và tạo sự kiện mới khi đính chính."
     },
     {
       "id": "x-p-privacy-by-design",
       "type": "Principle",
-      "name": "Privacy by Design"
+      "name": "Privacy by Design",
+      "documentation": "Tách dữ liệu riêng và hồ sơ công khai."
     },
     {
       "id": "x-r-fr-04-sharing",
       "type": "Requirement",
-      "name": "FR-04 Sharing"
+      "name": "FR-04 Sharing",
+      "documentation": "Chia sẻ theo lô, hành động, loại dữ liệu, mục đích và thời hạn."
     },
     {
       "id": "x-r-fr-06-authorization",
       "type": "Requirement",
-      "name": "FR-06 Authorization"
+      "name": "FR-06 Authorization",
+      "documentation": "Kiểm tra Membership, vai trò, tài nguyên, trạng thái và grant."
     },
     {
       "id": "x-r-fr-08-correction",
       "type": "Requirement",
-      "name": "FR-08 Correction"
+      "name": "FR-08 Correction",
+      "documentation": "Đính chính bằng sự kiện mới tham chiếu sự kiện gốc."
     },
     {
       "id": "x-r-fr-10-qr-privacy",
       "type": "Requirement",
-      "name": "FR-10 QR Privacy"
+      "name": "FR-10 Public Trace",
+      "documentation": "Phát hành và tra cứu QR theo hồ sơ đã duyệt."
     },
     {
       "id": "ac-sharing",
       "type": "ApplicationComponent",
       "name": "Sharing Registry",
-      "documentation": "Cấp, tra cứu, thu hồi SharingGrant; quan hệ tham gia."
+      "documentation": "Quản lý các SharingGrant theo lô, bao gồm GR-PUB-001. Thu hồi có hiệu lực cho yêu cầu tiếp theo."
     },
     {
       "id": "ac-authz",
       "type": "ApplicationComponent",
       "name": "Authorization & Policy Service",
-      "documentation": "RBAC + ABAC; quyết định ALLOW/DENY, mặc định từ chối (Tab 1 §5.4)."
+      "documentation": "RBAC và ABAC theo ngữ cảnh phiên. Mặc định từ chối. Xem ADR-02 và §6.2."
     },
     {
       "id": "ac-trace",
       "type": "ApplicationComponent",
       "name": "Batch & Traceability Service",
-      "documentation": "Quản lý lô, vòng đời sự kiện và đính chính."
+      "documentation": "Quản lý lô, ghi sự kiện, đính chính và công bố phiên bản PublicTraceProfile qua giao diện đối tác."
     },
     {
       "id": "ac-qr",
       "type": "ApplicationComponent",
       "name": "QR / Public Portal",
-      "documentation": "Chỉ đọc PublicTraceProfile (D3); không truy cập bảng nội bộ."
+      "documentation": "Public Trace chỉ đọc phiên bản PublicTraceProfile đã công bố. Kênh đối tác chịu trách nhiệm ghi."
     },
     {
       "id": "x-c-mock-iot",
       "type": "Constraint",
-      "name": "Mock IoT"
+      "name": "Mock IoT",
+      "documentation": "Dùng nguồn đo giả lập cho FR-09."
     },
     {
       "id": "x-c-no-public-blockchain",
       "type": "Constraint",
-      "name": "No Public Blockchain"
+      "name": "No Public Blockchain",
+      "documentation": "ADR-03 dùng chuỗi băm và điểm neo độc lập với kho sự kiện."
     },
     {
       "id": "x-c-limited-project-scope-and-team-size",
       "type": "Constraint",
-      "name": "Limited Project Scope and Team Size"
+      "name": "Limited Project Scope and Team Size",
+      "documentation": "Ba thành viên triển khai prototype một lô và một số vai trò mẫu."
     },
     {
       "id": "x-ba-consumer",
@@ -161,31 +182,31 @@
       "id": "br-public-user",
       "type": "BusinessRole",
       "name": "Public Traceability User",
-      "documentation": "Business Role dùng lại từ B-01."
+      "documentation": "Tra cứu bản đã công bố qua QR."
     },
     {
       "id": "br-farm-owner",
       "type": "BusinessRole",
       "name": "Farm Data Owner",
-      "documentation": "Business Role dùng lại từ B-01."
+      "documentation": "Quyết định phạm vi, thời hạn và việc thu hồi quyền trên hồ sơ nguồn."
     },
     {
       "id": "br-processor",
       "type": "BusinessRole",
       "name": "Processor Operator",
-      "documentation": "Business Role dùng lại từ B-01."
+      "documentation": "Đọc dữ liệu được cấp và tạo sự kiện chế biến."
     },
     {
       "id": "br-retail-receiver",
       "type": "BusinessRole",
       "name": "Retail Receiver",
-      "documentation": "Retail E tiếp nhận lô, kiểm tra hồ sơ bàn giao và công bố các trường được phép qua QR. Quyền công bố độc lập với READ_ORIGIN."
+      "documentation": "Kiểm tra hồ sơ bàn giao. Công bố bằng GR-PUB-001, độc lập với quyền đọc nguồn gốc của GR-004."
     },
     {
       "id": "br-platform-admin",
       "type": "BusinessRole",
       "name": "Platform Administrator",
-      "documentation": "Business Role dùng lại từ B-01."
+      "documentation": "Quản trị tài khoản, cấu hình và vận hành. Chỉ đọc nhật ký khi được duyệt theo mục đích và thời hạn."
     },
     {
       "id": "x-bc-cross-organization-traceability-collabor",
@@ -222,25 +243,25 @@
       "id": "bo-data-sharing-agreement",
       "type": "BusinessObject",
       "name": "Data Sharing Agreement",
-      "documentation": "Business Object dùng lại từ B-01."
+      "documentation": "Thỏa thuận quy định quyền của đối tác theo lô."
     },
     {
       "id": "bo-batch-record",
       "type": "BusinessObject",
       "name": "Batch Record",
-      "documentation": "Business Object dùng lại từ B-01."
+      "documentation": "Hồ sơ lô và tổ chức chủ quản."
     },
     {
       "id": "bo-supply-chain-event",
       "type": "BusinessObject",
       "name": "Supply Chain Event",
-      "documentation": "Business Object dùng lại từ B-01."
+      "documentation": "Sự kiện có nguồn tạo và mốc thời gian."
     },
     {
       "id": "bo-public-traceability-record",
       "type": "BusinessObject",
       "name": "Public Traceability Record",
-      "documentation": "Business Object dùng lại từ B-01."
+      "documentation": "Phiên bản hồ sơ đã được duyệt công bố."
     },
     {
       "id": "x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh",
@@ -251,7 +272,7 @@
     {
       "id": "x-p-p1-n-n-t-ng-nh-danh-v-l",
       "type": "Plateau",
-      "name": "P1 · Nền tảng định danh và lô",
+      "name": "P1 · Định danh và lô\nWP-01, WP-02",
       "documentation": "Hoàn tất WP-01 và WP-02. Thống nhất vai trò, Membership, ngữ cảnh tenant, mô hình lô và Event Timeline."
     },
     {
@@ -269,7 +290,7 @@
     {
       "id": "x-p-p4-target-qr-v-v-n-h-nh",
       "type": "Plateau",
-      "name": "P4 · Target QR và vận hành",
+      "name": "P4 · QR và vận hành\nWP-05, WP-06",
       "documentation": "Hoàn tất WP-05 và WP-06. QR công bố trường được duyệt, rà soát grant, diễn tập sao lưu và chạy demo."
     },
     {
@@ -287,7 +308,7 @@
     {
       "id": "x-g-g-01-nh-danh-ph-n-t-n",
       "type": "Gap",
-      "name": "G-01 · Định danh phân tán",
+      "name": "GAP-01 · Định danh phân tán",
       "documentation": "Thiếu vai trò thống nhất, Membership và ngữ cảnh tenant."
     },
     {
@@ -305,7 +326,7 @@
     {
       "id": "x-g-g-02-chia-s-th-c-ng-kh-thu-h-i",
       "type": "Gap",
-      "name": "G-02 · Chia sẻ thủ công, khó thu hồi",
+      "name": "GAP-02 · Chia sẻ thủ công, khó thu hồi",
       "documentation": "Trao đổi qua file hoặc email, thiếu căn cứ cấp quyền và thu hồi theo phạm vi."
     },
     {
@@ -323,7 +344,7 @@
     {
       "id": "x-g-g-03-l-ch-s-s-a",
       "type": "Gap",
-      "name": "G-03 Lịch sử sửa đè",
+      "name": "GAP-03 · Lịch sử sửa đè",
       "documentation": "Lịch sử có thể bị ghi đè, thiếu bằng chứng kiểm toán và kiểm tra toàn vẹn."
     },
     {
@@ -341,7 +362,7 @@
     {
       "id": "x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng",
       "type": "Gap",
-      "name": "G-05 · QR chưa tách dữ liệu riêng",
+      "name": "GAP-05 · QR chưa tách dữ liệu riêng",
       "documentation": "Thiếu bộ trường công bố được phê duyệt và tách khỏi dữ liệu nội bộ."
     },
     {
@@ -360,7 +381,7 @@
       "id": "SharingGrant",
       "type": "DataObject",
       "name": "SharingGrant",
-      "documentation": "PK grant_id; grantor_org_id; grantee_org_id; resource_type; resource_id; data_scope; allowed_actions; purpose; valid_from; expires_at; allow_onward_share; status; version. Audit khi tạo, sửa, thu hồi (FR-04)."
+      "documentation": "PK grant_id. grantor_org_id, grantee_org_id, resource_type, resource_id, data_scope, allowed_actions, purpose, valid_from, expires_at, allow_onward_share, status, version. FR-04/05. GR-PUB-001 cấp riêng quyền PUBLISH_PROFILE cho Retail E trên LOT-2026-001."
     },
     {
       "id": "Batch",
@@ -372,13 +393,13 @@
       "id": "TraceEvent",
       "type": "DataObject",
       "name": "TraceEvent",
-      "documentation": "PK event_id; FK batch_id; created_by_org_id; event_type; occurred_at; recorded_at; payload; previous_hash; event_hash; status; idempotency_key. Append-only sau khi Confirmed."
+      "documentation": "PK event_id, FK batch_id, created_by_org_id, event_type, occurred_at, recorded_at, payload, previous_hash, event_hash, status, idempotency_key. Các đính chính nối cùng chuỗi băm theo lô. Không sửa bản đã xác nhận."
     },
     {
       "id": "PublicTraceProfile",
       "type": "DataObject",
       "name": "PublicTraceProfile",
-      "documentation": "PK profile_id; FK batch_id; version; approved_fields; publication_status; published_at; approved_by. Nguồn duy nhất của QR Portal, dữ liệu D3 (FR-10)."
+      "documentation": "PK profile_id, FK batch_id. UNIQUE (batch_id, version). approved_fields, publication_status, published_at, approved_by. QR chỉ đọc phiên bản D3 đã công bố."
     },
     {
       "id": "AuditRecord",
@@ -390,19 +411,19 @@
       "id": "CorrectionEvent",
       "type": "DataObject",
       "name": "CorrectionEvent",
-      "documentation": "PK correction_id; FK reference_event_id; created_by_org_id; reason; corrected_fields; recorded_at; correction_hash. Tham chiếu event gốc, không xóa event gốc (FR-08)."
+      "documentation": "PK correction_id, FK UNIQUE event_id tới TraceEvent loại CORRECTION_EVENT, FK reference_event_id tới bản gốc cùng lô. created_by_org_id, reason, corrected_fields, recorded_at. correction_hash bằng event_hash của sự kiện mới (FR-08)."
     },
     {
       "id": "acol-sharing",
       "type": "ApplicationCollaboration",
-      "name": "Controlled Sharing Collaboration",
-      "documentation": "Authorization & Policy, Sharing Registry, Audit & Monitoring và Batch & Traceability phối hợp để chỉ cho phép thao tác liên tổ chức có grant hợp lệ (Tab 1 §5.3, §5.6)."
+      "name": "Controlled Sharing",
+      "documentation": "Sharing Registry, Authorization & Policy, Audit & Monitoring và Batch & Traceability cùng xử lý yêu cầu liên tổ chức."
     },
     {
       "id": "aint-cross-org",
       "type": "ApplicationInteraction",
       "name": "Authorize & Record Cross-Org Event",
-      "documentation": "Hành vi chung: đánh giá quyền → ghi sự kiện (chỉ khi ALLOW) → ghi AuditRecord cho cả ALLOW và DENY. Chi tiết ở C-04."
+      "documentation": "Đánh giá quyền, ghi AuditRecord cho ALLOW và DENY, sau đó chỉ chuyển tiếp ALLOW. Kết quả ghi nghiệp vụ được theo dõi riêng bằng correlation_id."
     },
     {
       "id": "af-grant",
@@ -418,17 +439,20 @@
     {
       "id": "af-audit",
       "type": "ApplicationFunction",
-      "name": "Record Audit & Alerts"
+      "name": "Record Audit & Alerts",
+      "documentation": "Ghi quyết định trước khi chuyển tiếp. Nhật ký kết quả riêng ghi thành công hoặc lỗi thực thi, liên kết bằng correlation_id."
     },
     {
       "id": "af-evaluate",
       "type": "ApplicationFunction",
-      "name": "Evaluate Access Policy"
+      "name": "Evaluate Access Policy",
+      "documentation": "Đối chiếu ngữ cảnh Membership, vai trò, phạm vi, hành động, mục đích và hiệu lực của grant. Trả reason_code và chờ ghi nhật ký quyết định trước khi chuyển tiếp."
     },
     {
       "id": "af-event",
       "type": "ApplicationFunction",
-      "name": "Manage Event Timeline"
+      "name": "Manage Event Timeline",
+      "documentation": "Điều phối Validate Event Request và Append Trace Event. Kiểm tra khóa chống trùng trước khi ghi."
     },
     {
       "id": "ac-integrity",
@@ -439,7 +463,8 @@
     {
       "id": "af-hash",
       "type": "ApplicationFunction",
-      "name": "Hash-chain & Verify"
+      "name": "Hash-chain & Verify",
+      "documentation": "Tính mã băm khi ghi và xác minh lại chuỗi theo lô. Hai dịch vụ Append Hash Chain và Verify Integrity cùng dùng hàm này."
     },
     {
       "id": "af-public",
@@ -455,7 +480,8 @@
     {
       "id": "as-authorize",
       "type": "ApplicationService",
-      "name": "Authorize Action"
+      "name": "Authorize Action",
+      "documentation": "Quyết định theo lô, tổ chức và mục đích. Ghi quyết định trước khi trả ALLOW hoặc DENY."
     },
     {
       "id": "as-append",
@@ -467,7 +493,7 @@
       "id": "as-hash",
       "type": "ApplicationService",
       "name": "Append Hash Chain",
-      "documentation": "Dịch vụ nội bộ: tính event_hash = SHA-256(payload || previous_hash || metadata) khi append."
+      "documentation": "SHA-256(canonical_payload || previous_hash || metadata). Đính chính nằm trong cùng chuỗi theo lô."
     },
     {
       "id": "as-public",
@@ -493,46 +519,49 @@
       "id": "bp-grant",
       "type": "BusinessProcess",
       "name": "Grant / Revoke Data Sharing",
-      "documentation": "Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6."
+      "documentation": "Farm A cấp, điều chỉnh hoặc thu hồi từng grant. Mọi thay đổi đều có nhật ký."
     },
     {
       "id": "bp-record",
       "type": "BusinessProcess",
       "name": "Read Shared Data & Record Stage Event",
-      "documentation": "Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6."
+      "documentation": "Processor B đọc hồ sơ nguồn theo grant rồi ghi sự kiện thuộc công đoạn được cấp."
     },
     {
       "id": "bp-publish",
       "type": "BusinessProcess",
       "name": "Verify & Publish Public Trace",
-      "documentation": "Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6."
+      "documentation": "Retail E kiểm chứng hồ sơ và công bố với GR-PUB-001. Quyền PUBLISH_PROFILE không cấp READ_ORIGIN."
     },
     {
       "id": "bp-view",
       "type": "BusinessProcess",
       "name": "Scan QR & View Public Trace",
-      "documentation": "Quy trình con, căn cứ B-02/B-03 và Tab 1 §5.6."
+      "documentation": "Người tiêu dùng quét QR để xem trường đã được duyệt."
     },
     {
       "id": "as-verify",
       "type": "ApplicationService",
-      "name": "Verify Integrity"
+      "name": "Verify Integrity",
+      "documentation": "Xác minh chuỗi băm theo lô trong phạm vi cho phép. Kết quả xác minh không để lộ dữ liệu riêng."
     },
     {
       "id": "Membership",
       "type": "DataObject",
       "name": "Membership",
-      "documentation": "PK membership_id; FK user_id; FK organization_id; role_code; status; valid_from; valid_to. Tổ chức quản lý thành viên của mình."
+      "documentation": "PK membership_id. user_id, organization_id, role_code, status, valid_from, valid_to. tenant_id là organization_id của Membership đang hoạt động trong phiên."
     },
     {
       "id": "af-validate",
       "type": "ApplicationFunction",
-      "name": "Validate Event Request"
+      "name": "Validate Event Request",
+      "documentation": "Đối chiếu lô, trạng thái, grant và lịch sử. Từ chối ghi đè sự kiện đã xác nhận."
     },
     {
       "id": "af-append",
       "type": "ApplicationFunction",
-      "name": "Append Event"
+      "name": "Append Trace Event",
+      "documentation": "Ghi sự kiện sau ALLOW đã được lưu vết. Ghi nhận kết quả thực thi riêng để tránh đồng nhất ALLOW với ghi thành công."
     },
     {
       "id": "dev-partner",
@@ -571,7 +600,8 @@
     {
       "id": "sw-gateway",
       "type": "SystemSoftware",
-      "name": "API Gateway / Reverse Proxy"
+      "name": "API Gateway / Reverse Proxy",
+      "documentation": "Phần mềm reverse proxy trên Edge thực thi TLS, giới hạn lưu lượng và định tuyến. D-02 mô tả trách nhiệm ứng dụng của Gateway."
     },
     {
       "id": "tf-edge",
@@ -599,13 +629,13 @@
       "id": "sw-container",
       "type": "SystemSoftware",
       "name": "Container Runtime",
-      "documentation": "[CẦN XÁC NHẬN] Công nghệ runtime thực tế của prototype."
+      "documentation": "Runtime chạy một image dịch vụ trong phương án đích. Không phụ thuộc nhà cung cấp cụ thể."
     },
     {
       "id": "art-services",
       "type": "Artifact",
       "name": "traceability-services image",
-      "documentation": "Gói triển khai các component C-02: Identity, Authorization, Sharing, Batch & Traceability, Integrity, IoT Ingestion, Certificate, Audit, QR Portal."
+      "documentation": "Container triển khai Identity, Sharing, Authorization, Batch & Traceability, Integrity, IoT Ingestion, Certificate, Audit và QR Portal. D-01 là kiến trúc đích. Prototype chạy ngoại tuyến trong trình duyệt."
     },
     {
       "id": "node-db",
@@ -621,13 +651,14 @@
     {
       "id": "art-schema",
       "type": "Artifact",
-      "name": "relational schema (tenant, grant, batch, metadata)"
+      "name": "relational schema (tenant, grant, batch, metadata)",
+      "documentation": "Tổ chức, Membership, grant, lô, hồ sơ công bố và metadata. Tenant được suy ra từ Membership, quyền theo từng bản ghi."
     },
     {
       "id": "art-eventstore",
       "type": "Artifact",
       "name": "append-only event table + hash chain",
-      "documentation": "Event/Integrity Store. [CẦN XÁC NHẬN] Đặt cùng DBMS hay tách kho riêng."
+      "documentation": "Bảng sự kiện chỉ ghi thêm trên PostgreSQL. Từng lô có chuỗi băm riêng, kể cả các đính chính. Điểm neo kiểm chứng được giữ tách quyền."
     },
     {
       "id": "path-internal",
@@ -666,7 +697,7 @@
       "id": "zone-app",
       "type": "Grouping",
       "name": "Application Zone",
-      "documentation": "Organization, Sharing, Authorization, Batch/Event, Integrity, Audit. Mỗi request mang organization context; quyền liên tenant chỉ qua SharingGrant, mặc định từ chối. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6)."
+      "documentation": "D-02 tập trung vào xử lý yêu cầu qua Identity, Authorization, Batch & Traceability và Audit. Các dịch vụ hỗ trợ triển khai tại Application Runtime theo D-01."
     },
     {
       "id": "zone-data",
@@ -684,13 +715,145 @@
       "id": "ac-gateway",
       "type": "ApplicationComponent",
       "name": "API Gateway",
-      "documentation": "Xác thực token, lấy organization context phía server, gắn correlation_id, định tuyến (Tab 1 §5.3, §5.5)."
+      "documentation": "Thành phần ứng dụng điều phối xác thực và ủy quyền tại Edge, dùng API Routing Service của D-01. Trả 401 nếu phiên không hợp lệ và 403 nếu đã xác thực nhưng trái quyền."
     },
     {
       "id": "ac-identity",
       "type": "ApplicationComponent",
       "name": "Organization & Identity Service",
       "documentation": "Tổ chức, người dùng, membership, token."
+    },
+    {
+      "id": "stake-retail",
+      "type": "Stakeholder",
+      "name": "Retail Organization",
+      "documentation": "Retail E cần công bố đúng tập trường mà chủ lô cho phép."
+    },
+    {
+      "id": "goal-audit",
+      "type": "Goal",
+      "name": "Accountable Access",
+      "documentation": "G-04. Mỗi quyết định được truy về chủ thể, tổ chức, hành động và tài nguyên."
+    },
+    {
+      "id": "principle-audit",
+      "type": "Principle",
+      "name": "Auditability",
+      "documentation": "Ghi cả quyết định cho phép và từ chối trước khi thực thi."
+    },
+    {
+      "id": "req-audit",
+      "type": "Requirement",
+      "name": "FR-07 Deny & Audit",
+      "documentation": "Từ chối và ghi vết hành động trái quyền. NFR-03 quy định trường nhật ký."
+    },
+    {
+      "id": "req-integrity",
+      "type": "Requirement",
+      "name": "FR-11 Verify History",
+      "documentation": "Xác minh chuỗi băm theo lô, bao gồm sự kiện đính chính. NFR-02 yêu cầu phát hiện thay đổi."
+    },
+    {
+      "id": "req-iot",
+      "type": "Requirement",
+      "name": "FR-09 Ingest IoT",
+      "documentation": "Nhận bản đo mô phỏng, phân loại chất lượng và loại bản tin gửi lặp."
+    },
+    {
+      "id": "req-privacy",
+      "type": "Requirement",
+      "name": "NFR-04 QR Privacy",
+      "documentation": "Chỉ trả trường đã duyệt từ PublicTraceProfile."
+    },
+    {
+      "id": "ac-iot",
+      "type": "ApplicationComponent",
+      "name": "IoT Ingestion Service",
+      "documentation": "Nhận bản đo theo (device_id, message_id), lưu nguồn và kiểm tra chất lượng."
+    },
+    {
+      "id": "ac-cert",
+      "type": "ApplicationComponent",
+      "name": "Certificate Service",
+      "documentation": "Quản lý trạng thái, phiên bản và tổ chức phát hành chứng chỉ."
+    },
+    {
+      "id": "IoTReading",
+      "type": "DataObject",
+      "name": "IoTReading",
+      "documentation": "PK reading_id, FK batch_id. UNIQUE (device_id, message_id). Lưu metric, value, unit, observed_at, received_at, quality_status và source_signature."
+    },
+    {
+      "id": "Certificate",
+      "type": "DataObject",
+      "name": "Certificate",
+      "documentation": "PK certificate_id, FK batch_id, issuer_org_id. Lưu phiên bản phát hành, hiệu lực và trạng thái."
+    },
+    {
+      "id": "bp-admin",
+      "type": "BusinessProcess",
+      "name": "Administer Accounts & Platform",
+      "documentation": "Quản trị tài khoản và hạ tầng. Truy cập hỗ trợ phải có phê duyệt còn hiệu lực."
+    },
+    {
+      "id": "as-publish",
+      "type": "ApplicationService",
+      "name": "Publish Public Trace",
+      "documentation": "POST /v1/batches/{batchId}/public-profile. Yêu cầu Retail Receiver và quyền PUBLISH_PROFILE trên lô."
+    },
+    {
+      "id": "af-publish",
+      "type": "ApplicationFunction",
+      "name": "Approve & Publish Profile",
+      "documentation": "Kiểm tra hồ sơ bàn giao và phạm vi D3. Tạo phiên bản mới sau khi có ALLOW và đã ghi nhật ký quyết định."
+    },
+    {
+      "id": "ai-publish",
+      "type": "ApplicationInterface",
+      "name": "Partner Publishing API",
+      "documentation": "Giao diện công bố dành cho đối tác đã xác thực, tách khỏi GET /v1/public/qr/{token}."
+    },
+    {
+      "id": "gap-04",
+      "type": "Gap",
+      "name": "GAP-04 · Chất lượng IoT",
+      "documentation": "Thiếu khóa chống trùng và phân loại chất lượng bản đo."
+    },
+    {
+      "id": "gap-06",
+      "type": "Gap",
+      "name": "GAP-06 · Thiếu kiểm toán",
+      "documentation": "Thiếu nhật ký cả hai kết quả quyết định."
+    },
+    {
+      "id": "gap-07",
+      "type": "Gap",
+      "name": "GAP-07 · Chưa diễn tập",
+      "documentation": "Chưa đối chiếu quyền và diễn tập sao lưu."
+    },
+    {
+      "id": "wp-02",
+      "type": "WorkPackage",
+      "name": "WP-02 · Quản lý lô và sự kiện",
+      "documentation": "Bảng 10. Batch API và Event Timeline. Kiểm tra gửi lặp không sinh sự kiện trùng."
+    },
+    {
+      "id": "wp-06",
+      "type": "WorkPackage",
+      "name": "WP-06 · Sẵn sàng vận hành",
+      "documentation": "Bảng 10. Rà soát grant, diễn tập sao lưu, đối chiếu QR và chạy demo."
+    },
+    {
+      "id": "deliver-batch",
+      "type": "Deliverable",
+      "name": "Batch API và Event Timeline",
+      "documentation": "Quản lý lô, nguồn dữ liệu và khóa chống trùng."
+    },
+    {
+      "id": "deliver-ops",
+      "type": "Deliverable",
+      "name": "Biên bản kiểm tra vận hành",
+      "documentation": "Đối chiếu QR, kiểm tra thu hồi, sao lưu và chạy demo."
     }
   ],
   "relationships": [
@@ -1057,7 +1220,7 @@
       "type": "Association",
       "source": "Organization",
       "target": "SharingGrant",
-      "name": "grantor / grantee",
+      "name": "1 : N mỗi vai",
       "documentation": "SharingGrant.grantor_org_id"
     },
     {
@@ -1065,7 +1228,7 @@
       "type": "Association",
       "source": "SharingGrant",
       "target": "Batch",
-      "name": "resource scope",
+      "name": "N : 1 lô",
       "documentation": "resource_type = BATCH, resource_id = batch_id. Grant theo lô, không theo toàn tenant."
     },
     {
@@ -1080,7 +1243,7 @@
       "type": "Association",
       "source": "TraceEvent",
       "target": "CorrectionEvent",
-      "name": "1 : 0..N",
+      "name": "Bản gốc 1 : 0..N",
       "documentation": "CorrectionEvent.reference_event_id"
     },
     {
@@ -1096,7 +1259,7 @@
       "type": "Association",
       "source": "Organization",
       "target": "Batch",
-      "name": "owner / tham gia (Participation)",
+      "name": "Chủ lô 1 : N · Tham gia N : N qua Participation",
       "documentation": "Một Organization sở hữu nhiều Batch (1 : N); nhiều Organization tham gia một Batch qua SupplyChainParticipation (N : M, chi tiết ở ERD)."
     },
     {
@@ -1104,7 +1267,7 @@
       "type": "Association",
       "source": "Batch",
       "target": "PublicTraceProfile",
-      "name": "1 : N (phiên bản)"
+      "name": "1 : N phiên bản"
     },
     {
       "id": "r-assi-acol-sharing-aint-cross-org",
@@ -1224,13 +1387,13 @@
       "id": "r-serv-as-authorize-ac-trace",
       "type": "Serving",
       "source": "as-authorize",
-      "target": "ac-trace"
+      "target": "af-event"
     },
     {
       "id": "r-serv-as-hash-ac-trace",
       "type": "Serving",
       "source": "as-hash",
-      "target": "ac-trace"
+      "target": "af-event"
     },
     {
       "id": "r-flow-af-evaluate-af-audit",
@@ -1347,34 +1510,10 @@
       "target": "bp-grant"
     },
     {
-      "id": "r-assi-ac-sharing-af-grant-2",
-      "type": "Assignment",
-      "source": "ac-sharing",
-      "target": "af-grant"
-    },
-    {
-      "id": "r-real-af-grant-as-grant-2",
-      "type": "Realization",
-      "source": "af-grant",
-      "target": "as-grant"
-    },
-    {
       "id": "r-serv-as-authorize-bp-record",
       "type": "Serving",
       "source": "as-authorize",
       "target": "bp-record"
-    },
-    {
-      "id": "r-assi-ac-authz-af-evaluate-2",
-      "type": "Assignment",
-      "source": "ac-authz",
-      "target": "af-evaluate"
-    },
-    {
-      "id": "r-real-af-evaluate-as-authorize-2",
-      "type": "Realization",
-      "source": "af-evaluate",
-      "target": "as-authorize"
     },
     {
       "id": "r-serv-as-append-bp-record",
@@ -1383,28 +1522,10 @@
       "target": "bp-record"
     },
     {
-      "id": "r-assi-ac-trace-af-event-2",
-      "type": "Assignment",
-      "source": "ac-trace",
-      "target": "af-event"
-    },
-    {
-      "id": "r-real-af-event-as-append-2",
-      "type": "Realization",
-      "source": "af-event",
-      "target": "as-append"
-    },
-    {
       "id": "r-serv-as-verify-bp-publish",
       "type": "Serving",
       "source": "as-verify",
       "target": "bp-publish"
-    },
-    {
-      "id": "r-assi-ac-integrity-af-hash-2",
-      "type": "Assignment",
-      "source": "ac-integrity",
-      "target": "af-hash"
     },
     {
       "id": "r-real-af-hash-as-verify",
@@ -1419,36 +1540,6 @@
       "target": "bp-view"
     },
     {
-      "id": "r-assi-ac-qr-af-public-2",
-      "type": "Assignment",
-      "source": "ac-qr",
-      "target": "af-public"
-    },
-    {
-      "id": "r-real-af-public-as-public-2",
-      "type": "Realization",
-      "source": "af-public",
-      "target": "as-public"
-    },
-    {
-      "id": "r-assi-ac-authz-af-evaluate-3",
-      "type": "Assignment",
-      "source": "ac-authz",
-      "target": "af-evaluate"
-    },
-    {
-      "id": "r-assi-ac-audit-af-audit-2",
-      "type": "Assignment",
-      "source": "ac-audit",
-      "target": "af-audit"
-    },
-    {
-      "id": "r-assi-ac-integrity-af-hash-3",
-      "type": "Assignment",
-      "source": "ac-integrity",
-      "target": "af-hash"
-    },
-    {
       "id": "r-assi-ac-trace-af-validate",
       "type": "Assignment",
       "source": "ac-trace",
@@ -1459,18 +1550,6 @@
       "type": "Assignment",
       "source": "ac-trace",
       "target": "af-append"
-    },
-    {
-      "id": "r-real-af-evaluate-as-authorize-3",
-      "type": "Realization",
-      "source": "af-evaluate",
-      "target": "as-authorize"
-    },
-    {
-      "id": "r-real-af-hash-as-hash-2",
-      "type": "Realization",
-      "source": "af-hash",
-      "target": "as-hash"
     },
     {
       "id": "r-serv-as-authorize-af-validate",
@@ -1496,7 +1575,7 @@
       "type": "Triggering",
       "source": "af-validate",
       "target": "af-append",
-      "name": "ALLOW"
+      "name": "ALLOW sau khi ghi audit"
     },
     {
       "id": "r-acce-af-evaluate-Membership",
@@ -1538,13 +1617,6 @@
       "type": "Access",
       "source": "af-append",
       "target": "TraceEvent",
-      "accessType": "Write"
-    },
-    {
-      "id": "r-acce-af-audit-AuditRecord-2",
-      "type": "Access",
-      "source": "af-audit",
-      "target": "AuditRecord",
       "accessType": "Write"
     },
     {
@@ -1739,14 +1811,14 @@
       "type": "Flow",
       "source": "ac-webui",
       "target": "ac-gateway",
-      "name": "1. HTTPS + token"
+      "name": "1. HTTPS"
     },
     {
       "id": "r-serv-ac-identity-ac-gateway",
       "type": "Serving",
       "source": "ac-identity",
       "target": "ac-gateway",
-      "name": "2. token + org context"
+      "name": "2. Phiên"
     },
     {
       "id": "r-serv-ac-authz-ac-gateway",
@@ -1799,13 +1871,439 @@
       "target": "PublicTraceProfile",
       "name": "chỉ trường D3 đã duyệt",
       "accessType": "Read"
+    },
+    {
+      "id": "r-asso-stake-retail-x-d-trusted-traceability",
+      "type": "Association",
+      "source": "stake-retail",
+      "target": "x-d-trusted-traceability"
+    },
+    {
+      "id": "r-infl-x-d-data-accountability-goal-audit",
+      "type": "Influence",
+      "source": "x-d-data-accountability",
+      "target": "goal-audit"
+    },
+    {
+      "id": "r-real-principle-audit-goal-audit",
+      "type": "Realization",
+      "source": "principle-audit",
+      "target": "goal-audit"
+    },
+    {
+      "id": "r-infl-principle-audit-req-audit",
+      "type": "Influence",
+      "source": "principle-audit",
+      "target": "req-audit"
+    },
+    {
+      "id": "r-infl-x-p-append-only-history-req-integrity",
+      "type": "Influence",
+      "source": "x-p-append-only-history",
+      "target": "req-integrity"
+    },
+    {
+      "id": "r-real-ac-audit-req-audit",
+      "type": "Realization",
+      "source": "ac-audit",
+      "target": "req-audit"
+    },
+    {
+      "id": "r-real-ac-integrity-req-integrity",
+      "type": "Realization",
+      "source": "ac-integrity",
+      "target": "req-integrity"
+    },
+    {
+      "id": "r-real-ac-iot-req-iot",
+      "type": "Realization",
+      "source": "ac-iot",
+      "target": "req-iot"
+    },
+    {
+      "id": "r-real-ac-qr-req-privacy",
+      "type": "Realization",
+      "source": "ac-qr",
+      "target": "req-privacy"
+    },
+    {
+      "id": "r-real-ac-trace-x-r-fr-10-qr-privacy",
+      "type": "Realization",
+      "source": "ac-trace",
+      "target": "x-r-fr-10-qr-privacy"
+    },
+    {
+      "id": "r-infl-x-c-mock-iot-req-iot",
+      "type": "Influence",
+      "source": "x-c-mock-iot",
+      "target": "req-iot"
+    },
+    {
+      "id": "r-infl-x-c-no-public-blockchain-req-integrity",
+      "type": "Influence",
+      "source": "x-c-no-public-blockchain",
+      "target": "req-integrity"
+    },
+    {
+      "id": "r-asso-x-c-limited-project-scope-and-team-size-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "type": "Association",
+      "source": "x-c-limited-project-scope-and-team-size",
+      "target": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t"
+    },
+    {
+      "id": "r-infl-x-p-privacy-by-design-req-privacy",
+      "type": "Influence",
+      "source": "x-p-privacy-by-design",
+      "target": "req-privacy"
+    },
+    {
+      "id": "r-assi-br-platform-admin-bp-admin",
+      "type": "Assignment",
+      "source": "br-platform-admin",
+      "target": "bp-admin"
+    },
+    {
+      "id": "r-asso-TraceEvent-CorrectionEvent-new",
+      "type": "Association",
+      "source": "TraceEvent",
+      "target": "CorrectionEvent",
+      "name": "Sự kiện mới 1 : 0..1"
+    },
+    {
+      "id": "r-comp-af-event-af-append",
+      "type": "Composition",
+      "source": "af-event",
+      "target": "af-append"
+    },
+    {
+      "id": "r-comp-af-event-af-validate",
+      "type": "Composition",
+      "source": "af-event",
+      "target": "af-validate"
+    },
+    {
+      "id": "r-acce-ac-iot-IoTReading",
+      "type": "Access",
+      "source": "ac-iot",
+      "target": "IoTReading",
+      "accessType": "Write"
+    },
+    {
+      "id": "r-acce-ac-cert-Certificate",
+      "type": "Access",
+      "source": "ac-cert",
+      "target": "Certificate",
+      "accessType": "Write"
+    },
+    {
+      "id": "r-asso-Batch-IoTReading",
+      "type": "Association",
+      "source": "Batch",
+      "target": "IoTReading"
+    },
+    {
+      "id": "r-asso-Batch-Certificate",
+      "type": "Association",
+      "source": "Batch",
+      "target": "Certificate"
+    },
+    {
+      "id": "r-asso-aint-cross-org-af-evaluate",
+      "type": "Association",
+      "source": "aint-cross-org",
+      "target": "af-evaluate"
+    },
+    {
+      "id": "r-assi-ac-trace-af-publish",
+      "type": "Assignment",
+      "source": "ac-trace",
+      "target": "af-publish"
+    },
+    {
+      "id": "r-real-af-publish-as-publish",
+      "type": "Realization",
+      "source": "af-publish",
+      "target": "as-publish"
+    },
+    {
+      "id": "r-assi-ai-publish-as-publish",
+      "type": "Assignment",
+      "source": "ai-publish",
+      "target": "as-publish"
+    },
+    {
+      "id": "r-acce-af-publish-PublicTraceProfile",
+      "type": "Access",
+      "source": "af-publish",
+      "target": "PublicTraceProfile",
+      "accessType": "Write"
+    },
+    {
+      "id": "r-serv-as-authorize-bp-publish",
+      "type": "Serving",
+      "source": "as-authorize",
+      "target": "bp-publish"
+    },
+    {
+      "id": "r-serv-as-publish-bp-publish",
+      "type": "Serving",
+      "source": "as-publish",
+      "target": "bp-publish"
+    },
+    {
+      "id": "r-real-art-services-ac-identity",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-identity"
+    },
+    {
+      "id": "r-real-art-services-ac-sharing",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-sharing"
+    },
+    {
+      "id": "r-real-art-services-ac-authz",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-authz"
+    },
+    {
+      "id": "r-real-art-services-ac-trace",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-trace"
+    },
+    {
+      "id": "r-real-art-services-ac-integrity",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-integrity"
+    },
+    {
+      "id": "r-real-art-services-ac-iot",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-iot"
+    },
+    {
+      "id": "r-real-art-services-ac-cert",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-cert"
+    },
+    {
+      "id": "r-real-art-services-ac-audit",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-audit"
+    },
+    {
+      "id": "r-real-art-services-ac-qr",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-qr"
+    },
+    {
+      "id": "r-serv-ts-api-ac-gateway",
+      "type": "Serving",
+      "source": "ts-api",
+      "target": "ac-gateway"
+    },
+    {
+      "id": "r-acce-ac-trace-PublicTraceProfile",
+      "type": "Access",
+      "source": "ac-trace",
+      "target": "PublicTraceProfile",
+      "name": "Công bố D3",
+      "accessType": "Write"
+    },
+    {
+      "id": "r-trig-x-wp-p1-wp-01-n-n-t-ng-nh-danh-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy",
+      "type": "Triggering",
+      "source": "x-wp-p1-wp-01-n-n-t-ng-nh-danh",
+      "target": "x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy"
+    },
+    {
+      "id": "r-trig-wp-02-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy",
+      "type": "Triggering",
+      "source": "wp-02",
+      "target": "x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy"
+    },
+    {
+      "id": "r-trig-wp-02-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "type": "Triggering",
+      "source": "wp-02",
+      "target": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t"
+    },
+    {
+      "id": "r-trig-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "type": "Triggering",
+      "source": "x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy",
+      "target": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t"
+    },
+    {
+      "id": "r-trig-wp-02-x-wp-p4-wp-05-c-ng-b-truy-xu-t",
+      "type": "Triggering",
+      "source": "wp-02",
+      "target": "x-wp-p4-wp-05-c-ng-b-truy-xu-t"
+    },
+    {
+      "id": "r-trig-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t-x-wp-p4-wp-05-c-ng-b-truy-xu-t",
+      "type": "Triggering",
+      "source": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "target": "x-wp-p4-wp-05-c-ng-b-truy-xu-t"
+    },
+    {
+      "id": "r-trig-x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy-wp-06",
+      "type": "Triggering",
+      "source": "x-wp-p2-wp-03-c-p-quy-n-v-ki-m-tra-policy",
+      "target": "wp-06"
+    },
+    {
+      "id": "r-trig-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t-wp-06",
+      "type": "Triggering",
+      "source": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "target": "wp-06"
+    },
+    {
+      "id": "r-trig-x-wp-p4-wp-05-c-ng-b-truy-xu-t-wp-06",
+      "type": "Triggering",
+      "source": "x-wp-p4-wp-05-c-ng-b-truy-xu-t",
+      "target": "wp-06"
+    },
+    {
+      "id": "r-asso-gap-04-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "type": "Association",
+      "source": "gap-04",
+      "target": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t"
+    },
+    {
+      "id": "r-asso-gap-06-x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t",
+      "type": "Association",
+      "source": "gap-06",
+      "target": "x-wp-p3-wp-04-ki-m-ch-ng-v-ghi-v-t"
+    },
+    {
+      "id": "r-asso-gap-07-wp-06",
+      "type": "Association",
+      "source": "gap-07",
+      "target": "wp-06"
+    },
+    {
+      "id": "r-real-wp-02-deliver-batch",
+      "type": "Realization",
+      "source": "wp-02",
+      "target": "deliver-batch"
+    },
+    {
+      "id": "r-real-deliver-batch-x-p-p1-n-n-t-ng-nh-danh-v-l",
+      "type": "Realization",
+      "source": "deliver-batch",
+      "target": "x-p-p1-n-n-t-ng-nh-danh-v-l"
+    },
+    {
+      "id": "r-real-wp-06-deliver-ops",
+      "type": "Realization",
+      "source": "wp-06",
+      "target": "deliver-ops"
+    },
+    {
+      "id": "r-real-deliver-ops-x-p-p4-target-qr-v-v-n-h-nh",
+      "type": "Realization",
+      "source": "deliver-ops",
+      "target": "x-p-p4-target-qr-v-v-n-h-nh"
+    },
+    {
+      "id": "r-asso-x-g-g-01-nh-danh-ph-n-t-n-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh",
+      "type": "Association",
+      "source": "x-g-g-01-nh-danh-ph-n-t-n",
+      "target": "x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh"
+    },
+    {
+      "id": "r-asso-x-g-g-01-nh-danh-ph-n-t-n-x-p-p1-n-n-t-ng-nh-danh-v-l",
+      "type": "Association",
+      "source": "x-g-g-01-nh-danh-ph-n-t-n",
+      "target": "x-p-p1-n-n-t-ng-nh-danh-v-l"
+    },
+    {
+      "id": "r-asso-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i-x-p-p1-n-n-t-ng-nh-danh-v-l",
+      "type": "Association",
+      "source": "x-g-g-02-chia-s-th-c-ng-kh-thu-h-i",
+      "target": "x-p-p1-n-n-t-ng-nh-danh-v-l"
+    },
+    {
+      "id": "r-asso-x-g-g-02-chia-s-th-c-ng-kh-thu-h-i-x-p-p2-chia-s-c-ki-m-so-t",
+      "type": "Association",
+      "source": "x-g-g-02-chia-s-th-c-ng-kh-thu-h-i",
+      "target": "x-p-p2-chia-s-c-ki-m-so-t"
+    },
+    {
+      "id": "r-asso-x-g-g-03-l-ch-s-s-a-x-p-p2-chia-s-c-ki-m-so-t",
+      "type": "Association",
+      "source": "x-g-g-03-l-ch-s-s-a",
+      "target": "x-p-p2-chia-s-c-ki-m-so-t"
+    },
+    {
+      "id": "r-asso-x-g-g-03-l-ch-s-s-a-x-p-p3-truy-xu-t-c-ki-m-ch-ng",
+      "type": "Association",
+      "source": "x-g-g-03-l-ch-s-s-a",
+      "target": "x-p-p3-truy-xu-t-c-ki-m-ch-ng"
+    },
+    {
+      "id": "r-asso-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng-x-p-p3-truy-xu-t-c-ki-m-ch-ng",
+      "type": "Association",
+      "source": "x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng",
+      "target": "x-p-p3-truy-xu-t-c-ki-m-ch-ng"
+    },
+    {
+      "id": "r-asso-x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng-x-p-p4-target-qr-v-v-n-h-nh",
+      "type": "Association",
+      "source": "x-g-g-05-qr-ch-a-t-ch-d-li-u-ri-ng",
+      "target": "x-p-p4-target-qr-v-v-n-h-nh"
+    },
+    {
+      "id": "r-asso-gap-04-x-p-p2-chia-s-c-ki-m-so-t",
+      "type": "Association",
+      "source": "gap-04",
+      "target": "x-p-p2-chia-s-c-ki-m-so-t"
+    },
+    {
+      "id": "r-asso-gap-04-x-p-p3-truy-xu-t-c-ki-m-ch-ng",
+      "type": "Association",
+      "source": "gap-04",
+      "target": "x-p-p3-truy-xu-t-c-ki-m-ch-ng"
+    },
+    {
+      "id": "r-asso-gap-06-x-p-p2-chia-s-c-ki-m-so-t",
+      "type": "Association",
+      "source": "gap-06",
+      "target": "x-p-p2-chia-s-c-ki-m-so-t"
+    },
+    {
+      "id": "r-asso-gap-06-x-p-p3-truy-xu-t-c-ki-m-ch-ng",
+      "type": "Association",
+      "source": "gap-06",
+      "target": "x-p-p3-truy-xu-t-c-ki-m-ch-ng"
+    },
+    {
+      "id": "r-asso-gap-07-x-p-p3-truy-xu-t-c-ki-m-ch-ng",
+      "type": "Association",
+      "source": "gap-07",
+      "target": "x-p-p3-truy-xu-t-c-ki-m-ch-ng"
+    },
+    {
+      "id": "r-asso-gap-07-x-p-p4-target-qr-v-v-n-h-nh",
+      "type": "Association",
+      "source": "gap-07",
+      "target": "x-p-p4-target-qr-v-v-n-h-nh"
     }
   ],
   "views": [
     {
       "id": "A-01",
       "name": "A-01 Motivation & Solution Concept",
-      "documentation": "Động lực và ý tưởng giải pháp, bản rút gọn (Hình 1). Mỗi cột đọc từ trên xuống: bên liên quan → động lực → mục tiêu → nguyên tắc → yêu cầu → thành phần ứng dụng hiện thực hóa. Tên component theo Tab 1 §5.1, trùng C-02. Ràng buộc dự án ở cột phải.",
+      "documentation": "Năm bên liên quan, bốn mục tiêu G-01…G-04. Sáu yêu cầu nối tới thành phần thực hiện. FR-09 và NFR-04 cùng các ràng buộc được giải thích trong mô hình và Bảng 11.",
       "nodes": [
         {
           "id": "a-01-x-s-farm-organization",
@@ -1826,7 +2324,7 @@
         {
           "id": "a-01-x-s-platform-operator",
           "element": "x-s-platform-operator",
-          "x": 440,
+          "x": 650,
           "y": 75,
           "w": 180,
           "h": 60
@@ -1834,7 +2332,7 @@
         {
           "id": "a-01-x-s-consumer",
           "element": "x-s-consumer",
-          "x": 650,
+          "x": 1280,
           "y": 75,
           "w": 180,
           "h": 60
@@ -1852,15 +2350,15 @@
           "element": "x-d-data-accountability",
           "x": 440,
           "y": 195,
-          "w": 180,
+          "w": 600,
           "h": 60
         },
         {
           "id": "a-01-x-d-trusted-traceability",
           "element": "x-d-trusted-traceability",
-          "x": 650,
+          "x": 1070,
           "y": 195,
-          "w": 180,
+          "w": 390,
           "h": 60
         },
         {
@@ -1876,15 +2374,15 @@
           "element": "x-g-traceable-event-history",
           "x": 440,
           "y": 315,
-          "w": 180,
+          "w": 390,
           "h": 60
         },
         {
           "id": "a-01-x-g-privacy-preserving-public-trace",
           "element": "x-g-privacy-preserving-public-trace",
-          "x": 650,
+          "x": 1070,
           "y": 315,
-          "w": 180,
+          "w": 390,
           "h": 60
         },
         {
@@ -1908,15 +2406,15 @@
           "element": "x-p-append-only-history",
           "x": 440,
           "y": 435,
-          "w": 180,
+          "w": 390,
           "h": 60
         },
         {
           "id": "a-01-x-p-privacy-by-design",
           "element": "x-p-privacy-by-design",
-          "x": 650,
+          "x": 1070,
           "y": 435,
-          "w": 180,
+          "w": 390,
           "h": 60
         },
         {
@@ -1946,7 +2444,7 @@
         {
           "id": "a-01-x-r-fr-10-qr-privacy",
           "element": "x-r-fr-10-qr-privacy",
-          "x": 650,
+          "x": 1175,
           "y": 555,
           "w": 180,
           "h": 60
@@ -1978,7 +2476,7 @@
         {
           "id": "a-01-ac-qr",
           "element": "ac-qr",
-          "x": 650,
+          "x": 1175,
           "y": 675,
           "w": 180,
           "h": 60
@@ -1986,23 +2484,79 @@
         {
           "id": "a-01-x-c-mock-iot",
           "element": "x-c-mock-iot",
-          "x": 890,
+          "x": 20,
+          "y": 810,
+          "w": 460,
+          "h": 50
+        },
+        {
+          "id": "a-01-x-c-no-public-blockchain",
+          "element": "x-c-no-public-blockchain",
+          "x": 510,
+          "y": 810,
+          "w": 460,
+          "h": 50
+        },
+        {
+          "id": "a-01-x-c-limited-project-scope-and-team-size",
+          "element": "x-c-limited-project-scope-and-team-size",
+          "x": 1000,
+          "y": 810,
+          "w": 460,
+          "h": 50
+        },
+        {
+          "id": "a-01-stake-retail",
+          "element": "stake-retail",
+          "x": 1070,
+          "y": 75,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "a-01-goal-audit",
+          "element": "goal-audit",
+          "x": 860,
+          "y": 315,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "a-01-principle-audit",
+          "element": "principle-audit",
+          "x": 860,
           "y": 435,
           "w": 180,
           "h": 60
         },
         {
-          "id": "a-01-x-c-no-public-blockchain",
-          "element": "x-c-no-public-blockchain",
-          "x": 890,
+          "id": "a-01-req-integrity",
+          "element": "req-integrity",
+          "x": 650,
           "y": 555,
           "w": 180,
           "h": 60
         },
         {
-          "id": "a-01-x-c-limited-project-scope-and-team-size",
-          "element": "x-c-limited-project-scope-and-team-size",
-          "x": 890,
+          "id": "a-01-req-audit",
+          "element": "req-audit",
+          "x": 860,
+          "y": 555,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "a-01-ac-integrity",
+          "element": "ac-integrity",
+          "x": 650,
+          "y": 675,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "a-01-ac-audit",
+          "element": "ac-audit",
+          "x": 860,
           "y": 675,
           "w": 180,
           "h": 60
@@ -2122,6 +2676,48 @@
           "relationship": "r-real-ac-qr-x-r-fr-10-qr-privacy",
           "source": "a-01-ac-qr",
           "target": "a-01-x-r-fr-10-qr-privacy"
+        },
+        {
+          "id": "a-01-r-asso-stake-retail-x-d-trusted-traceability",
+          "relationship": "r-asso-stake-retail-x-d-trusted-traceability",
+          "source": "a-01-stake-retail",
+          "target": "a-01-x-d-trusted-traceability"
+        },
+        {
+          "id": "a-01-r-infl-x-d-data-accountability-goal-audit",
+          "relationship": "r-infl-x-d-data-accountability-goal-audit",
+          "source": "a-01-x-d-data-accountability",
+          "target": "a-01-goal-audit"
+        },
+        {
+          "id": "a-01-r-real-principle-audit-goal-audit",
+          "relationship": "r-real-principle-audit-goal-audit",
+          "source": "a-01-principle-audit",
+          "target": "a-01-goal-audit"
+        },
+        {
+          "id": "a-01-r-infl-principle-audit-req-audit",
+          "relationship": "r-infl-principle-audit-req-audit",
+          "source": "a-01-principle-audit",
+          "target": "a-01-req-audit"
+        },
+        {
+          "id": "a-01-r-infl-x-p-append-only-history-req-integrity",
+          "relationship": "r-infl-x-p-append-only-history-req-integrity",
+          "source": "a-01-x-p-append-only-history",
+          "target": "a-01-req-integrity"
+        },
+        {
+          "id": "a-01-r-real-ac-audit-req-audit",
+          "relationship": "r-real-ac-audit-req-audit",
+          "source": "a-01-ac-audit",
+          "target": "a-01-req-audit"
+        },
+        {
+          "id": "a-01-r-real-ac-integrity-req-integrity",
+          "relationship": "r-real-ac-integrity-req-integrity",
+          "source": "a-01-ac-integrity",
+          "target": "a-01-req-integrity"
         }
       ],
       "title": "A-01 — Động lực và ý tưởng giải pháp"
@@ -2136,159 +2732,167 @@
           "element": "x-ba-consumer",
           "x": 20,
           "y": 75,
-          "w": 190,
-          "h": 60
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-x-ba-farm-organization",
           "element": "x-ba-farm-organization",
-          "x": 240,
+          "x": 255,
           "y": 75,
-          "w": 190,
-          "h": 60
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-x-ba-processor-organization",
           "element": "x-ba-processor-organization",
-          "x": 460,
+          "x": 490,
           "y": 75,
-          "w": 190,
-          "h": 60
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-x-ba-retail-organization",
           "element": "x-ba-retail-organization",
-          "x": 680,
+          "x": 725,
           "y": 75,
-          "w": 190,
-          "h": 60
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-x-ba-platform-operator",
           "element": "x-ba-platform-operator",
-          "x": 900,
+          "x": 960,
           "y": 75,
-          "w": 190,
-          "h": 60
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-br-public-user",
           "element": "br-public-user",
           "x": 20,
-          "y": 190,
-          "w": 190,
-          "h": 60
+          "y": 185,
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-br-farm-owner",
           "element": "br-farm-owner",
-          "x": 240,
-          "y": 190,
-          "w": 190,
-          "h": 60
+          "x": 255,
+          "y": 185,
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-br-processor",
           "element": "br-processor",
-          "x": 460,
-          "y": 190,
-          "w": 190,
-          "h": 60
+          "x": 490,
+          "y": 185,
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-br-retail-receiver",
           "element": "br-retail-receiver",
-          "x": 680,
-          "y": 190,
-          "w": 190,
-          "h": 60
+          "x": 725,
+          "y": 185,
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-br-platform-admin",
           "element": "br-platform-admin",
-          "x": 900,
-          "y": 190,
-          "w": 190,
-          "h": 60
+          "x": 960,
+          "y": 185,
+          "w": 205,
+          "h": 58
         },
         {
           "id": "b-01-x-bc-cross-organization-traceability-collabor",
           "element": "x-bc-cross-organization-traceability-collabor",
-          "x": 240,
-          "y": 310,
-          "w": 630,
+          "x": 255,
+          "y": 295,
+          "w": 675,
           "h": 60
         },
         {
           "id": "b-01-bp-cross-org",
           "element": "bp-cross-org",
-          "x": 240,
-          "y": 430,
-          "w": 630,
+          "x": 255,
+          "y": 445,
+          "w": 675,
           "h": 60
         },
         {
           "id": "b-01-x-bs-public-traceability-information-service",
           "element": "x-bs-public-traceability-information-service",
           "x": 20,
-          "y": 550,
+          "y": 445,
           "w": 190,
           "h": 60
         },
         {
           "id": "b-01-x-bs-controlled-traceability-information-serv",
           "element": "x-bs-controlled-traceability-information-serv",
-          "x": 240,
-          "y": 550,
-          "w": 630,
+          "x": 975,
+          "y": 445,
+          "w": 190,
           "h": 60
         },
         {
           "id": "b-01-x-bi-public-qr-access-interface",
           "element": "x-bi-public-qr-access-interface",
           "x": 20,
-          "y": 670,
+          "y": 555,
           "w": 190,
           "h": 60
         },
         {
           "id": "b-01-x-bi-traceability-access-portal",
           "element": "x-bi-traceability-access-portal",
-          "x": 240,
-          "y": 670,
-          "w": 630,
+          "x": 975,
+          "y": 555,
+          "w": 190,
           "h": 60
         },
         {
           "id": "b-01-bo-data-sharing-agreement",
           "element": "bo-data-sharing-agreement",
-          "x": 900,
-          "y": 310,
-          "w": 190,
+          "x": 206,
+          "y": 675,
+          "w": 184,
           "h": 60
         },
         {
           "id": "b-01-bo-batch-record",
           "element": "bo-batch-record",
-          "x": 900,
-          "y": 430,
-          "w": 190,
+          "x": 407,
+          "y": 675,
+          "w": 184,
           "h": 60
         },
         {
           "id": "b-01-bo-supply-chain-event",
           "element": "bo-supply-chain-event",
-          "x": 900,
-          "y": 550,
-          "w": 190,
+          "x": 608,
+          "y": 675,
+          "w": 184,
           "h": 60
         },
         {
           "id": "b-01-bo-public-traceability-record",
           "element": "bo-public-traceability-record",
-          "x": 900,
-          "y": 670,
-          "w": 190,
+          "x": 809,
+          "y": 675,
+          "w": 184,
+          "h": 60
+        },
+        {
+          "id": "b-01-bp-admin",
+          "element": "bp-admin",
+          "x": 960,
+          "y": 295,
+          "w": 205,
           "h": 60
         }
       ],
@@ -2372,12 +2976,12 @@
           "target": "b-01-x-bc-cross-organization-traceability-collabor",
           "bendpoints": [
             {
-              "x": 225,
-              "y": 580
+              "x": 1010,
+              "y": 398
             },
             {
-              "x": 225,
-              "y": 340
+              "x": 840,
+              "y": 398
             }
           ]
         },
@@ -2397,25 +3001,55 @@
           "id": "b-01-r-acce-bp-cross-org-bo-data-sharing-agreement",
           "relationship": "r-acce-bp-cross-org-bo-data-sharing-agreement",
           "source": "b-01-bp-cross-org",
-          "target": "b-01-bo-data-sharing-agreement"
+          "target": "b-01-bo-data-sharing-agreement",
+          "bendpoints": [
+            {
+              "x": 300,
+              "y": 600
+            }
+          ]
         },
         {
           "id": "b-01-r-acce-bp-cross-org-bo-batch-record",
           "relationship": "r-acce-bp-cross-org-bo-batch-record",
           "source": "b-01-bp-cross-org",
-          "target": "b-01-bo-batch-record"
+          "target": "b-01-bo-batch-record",
+          "bendpoints": [
+            {
+              "x": 500,
+              "y": 600
+            }
+          ]
         },
         {
           "id": "b-01-r-acce-bp-cross-org-bo-supply-chain-event",
           "relationship": "r-acce-bp-cross-org-bo-supply-chain-event",
           "source": "b-01-bp-cross-org",
-          "target": "b-01-bo-supply-chain-event"
+          "target": "b-01-bo-supply-chain-event",
+          "bendpoints": [
+            {
+              "x": 700,
+              "y": 600
+            }
+          ]
         },
         {
           "id": "b-01-r-acce-bp-cross-org-bo-public-traceability-record",
           "relationship": "r-acce-bp-cross-org-bo-public-traceability-record",
           "source": "b-01-bp-cross-org",
-          "target": "b-01-bo-public-traceability-record"
+          "target": "b-01-bo-public-traceability-record",
+          "bendpoints": [
+            {
+              "x": 900,
+              "y": 600
+            }
+          ]
+        },
+        {
+          "id": "b-01-r-assi-br-platform-admin-bp-admin",
+          "relationship": "r-assi-br-platform-admin-bp-admin",
+          "source": "b-01-br-platform-admin",
+          "target": "b-01-bp-admin"
         }
       ],
       "title": "B-01 — Tác nhân, vai trò và cộng tác nghiệp vụ"
@@ -2423,7 +3057,7 @@
     {
       "id": "C-01",
       "name": "C-01 Logical Data View",
-      "documentation": "Mô hình dữ liệu logic rút gọn (Hình 5): 7 Data Object cốt lõi và 4 Business Object của B-01 mà chúng hiện thực hóa. Membership, SupplyChainParticipation, IoTReading, Certificate cùng khóa và cardinality chi tiết nằm ở ERD bổ trợ (models/erd/C-01-ERD.md).",
+      "documentation": "Mỗi grant gắn một lô, một bên cấp và một bên nhận. Mỗi tổ chức cấp hoặc nhận nhiều grant. Ownership và Participation là hai quan hệ khác nhau. CorrectionEvent có liên kết riêng tới sự kiện mới và tới bản gốc. Xem ERD bổ trợ C-01.",
       "nodes": [
         {
           "id": "c-01-bo-data-sharing-agreement",
@@ -2607,226 +3241,257 @@
     {
       "id": "C-02",
       "name": "C-02 Application Cooperation",
-      "documentation": "Hợp tác giữa các thành phần ứng dụng, bản rút gọn (Hình 6). Khung Controlled Sharing Collaboration gom 4 component cùng xử lý một yêu cầu liên tổ chức; Integrity/Ledger và QR/Public Portal là hai component hỗ trợ trực tiếp. Mỗi component một function; chỉ vẽ service và API đối ngoại chính. Organization & Identity, Certificate, IoT Ingestion và API Gateway được giữ trong mô hình, xem D-02/C-04.",
+      "documentation": "C-02. Bốn thành phần phối hợp cấp quyền, kiểm tra, ghi audit và xử lý lô. Integrity hỗ trợ cả nối chuỗi lẫn xác minh. Kênh công bố của đối tác ghi PublicTraceProfile. Kênh QR chỉ đọc. D-02 bổ sung Identity và Gateway. IoT Ingestion và Certificate thuộc gói triển khai D-01 và được mô tả ở Phụ lục C.",
       "nodes": [
         {
           "id": "c-02-acol-sharing",
           "element": "acol-sharing",
           "x": 20,
-          "y": 335,
-          "w": 870,
-          "h": 215
+          "y": 325,
+          "w": 985,
+          "h": 270
         },
         {
           "id": "c-02-aint-cross-org",
           "element": "aint-cross-org",
-          "x": 10,
-          "y": 55,
-          "w": 150,
-          "h": 65,
+          "x": 194,
+          "y": 7,
+          "w": 184,
+          "h": 50,
           "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-ac-sharing",
           "element": "ac-sharing",
-          "x": 180,
-          "y": 35,
-          "w": 150,
-          "h": 130,
+          "x": 18,
+          "y": 180,
+          "w": 168,
+          "h": 60,
           "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-af-grant",
           "element": "af-grant",
-          "x": 10,
-          "y": 57,
-          "w": 130,
+          "x": 18,
+          "y": 70,
+          "w": 168,
           "h": 60,
-          "parent": "c-02-ac-sharing"
+          "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-ac-audit",
           "element": "ac-audit",
-          "x": 355,
-          "y": 35,
-          "w": 150,
-          "h": 130,
+          "x": 208,
+          "y": 180,
+          "w": 168,
+          "h": 60,
           "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-af-audit",
           "element": "af-audit",
-          "x": 10,
-          "y": 57,
-          "w": 130,
+          "x": 208,
+          "y": 70,
+          "w": 168,
           "h": 60,
-          "parent": "c-02-ac-audit"
+          "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-ac-authz",
           "element": "ac-authz",
-          "x": 530,
-          "y": 35,
-          "w": 150,
-          "h": 130,
+          "x": 398,
+          "y": 180,
+          "w": 168,
+          "h": 60,
           "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-af-evaluate",
           "element": "af-evaluate",
-          "x": 10,
-          "y": 57,
-          "w": 130,
+          "x": 398,
+          "y": 70,
+          "w": 168,
           "h": 60,
-          "parent": "c-02-ac-authz"
+          "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-ac-trace",
           "element": "ac-trace",
-          "x": 705,
-          "y": 35,
-          "w": 150,
-          "h": 130,
+          "x": 588,
+          "y": 180,
+          "w": 378,
+          "h": 60,
           "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-af-event",
           "element": "af-event",
-          "x": 10,
-          "y": 57,
-          "w": 130,
+          "x": 588,
+          "y": 70,
+          "w": 168,
           "h": 60,
-          "parent": "c-02-ac-trace"
+          "parent": "c-02-acol-sharing"
+        },
+        {
+          "id": "c-02-af-publish",
+          "element": "af-publish",
+          "x": 798,
+          "y": 70,
+          "w": 168,
+          "h": 60,
+          "parent": "c-02-acol-sharing"
         },
         {
           "id": "c-02-ac-integrity",
           "element": "ac-integrity",
-          "x": 915,
-          "y": 370,
-          "w": 150,
-          "h": 130
+          "x": 1030,
+          "y": 505,
+          "w": 210,
+          "h": 60
         },
         {
           "id": "c-02-af-hash",
           "element": "af-hash",
-          "x": 10,
-          "y": 57,
-          "w": 130,
-          "h": 60,
-          "parent": "c-02-ac-integrity"
+          "x": 1030,
+          "y": 395,
+          "w": 210,
+          "h": 60
         },
         {
           "id": "c-02-ac-qr",
           "element": "ac-qr",
-          "x": 1090,
-          "y": 370,
-          "w": 150,
-          "h": 130
+          "x": 1270,
+          "y": 505,
+          "w": 174,
+          "h": 60
         },
         {
           "id": "c-02-af-public",
           "element": "af-public",
-          "x": 10,
-          "y": 57,
-          "w": 130,
-          "h": 60,
-          "parent": "c-02-ac-qr"
+          "x": 1270,
+          "y": 395,
+          "w": 174,
+          "h": 60
         },
         {
           "id": "c-02-as-grant",
           "element": "as-grant",
-          "x": 200,
-          "y": 195,
-          "w": 150,
-          "h": 55
+          "x": 38,
+          "y": 188,
+          "w": 168,
+          "h": 62
         },
         {
           "id": "c-02-as-authorize",
           "element": "as-authorize",
-          "x": 550,
-          "y": 195,
-          "w": 150,
-          "h": 55
+          "x": 418,
+          "y": 188,
+          "w": 168,
+          "h": 62
         },
         {
           "id": "c-02-as-append",
           "element": "as-append",
-          "x": 725,
-          "y": 195,
-          "w": 150,
-          "h": 55
+          "x": 608,
+          "y": 188,
+          "w": 168,
+          "h": 62
+        },
+        {
+          "id": "c-02-as-publish",
+          "element": "as-publish",
+          "x": 818,
+          "y": 188,
+          "w": 168,
+          "h": 62
         },
         {
           "id": "c-02-as-hash",
           "element": "as-hash",
-          "x": 915,
-          "y": 195,
-          "w": 150,
-          "h": 55
+          "x": 1015,
+          "y": 188,
+          "w": 125,
+          "h": 62
+        },
+        {
+          "id": "c-02-as-verify",
+          "element": "as-verify",
+          "x": 1150,
+          "y": 188,
+          "w": 110,
+          "h": 62
         },
         {
           "id": "c-02-as-public",
           "element": "as-public",
-          "x": 1090,
-          "y": 195,
-          "w": 150,
-          "h": 55
+          "x": 1270,
+          "y": 188,
+          "w": 174,
+          "h": 62
         },
         {
           "id": "c-02-ai-sharing",
           "element": "ai-sharing",
-          "x": 200,
-          "y": 85,
-          "w": 150,
-          "h": 45
+          "x": 38,
+          "y": 75,
+          "w": 168,
+          "h": 55
         },
         {
           "id": "c-02-ai-batch",
           "element": "ai-batch",
-          "x": 725,
-          "y": 85,
-          "w": 150,
-          "h": 45
+          "x": 608,
+          "y": 75,
+          "w": 168,
+          "h": 55
+        },
+        {
+          "id": "c-02-ai-publish",
+          "element": "ai-publish",
+          "x": 818,
+          "y": 75,
+          "w": 168,
+          "h": 55
         },
         {
           "id": "c-02-ai-public",
           "element": "ai-public",
-          "x": 1090,
-          "y": 85,
-          "w": 150,
-          "h": 45
+          "x": 1270,
+          "y": 75,
+          "w": 174,
+          "h": 55
         },
         {
           "id": "c-02-SharingGrant",
           "element": "SharingGrant",
-          "x": 200,
-          "y": 610,
-          "w": 150,
-          "h": 55
+          "x": 38,
+          "y": 675,
+          "w": 185,
+          "h": 60
         },
         {
           "id": "c-02-AuditRecord",
           "element": "AuditRecord",
-          "x": 375,
-          "y": 610,
-          "w": 150,
-          "h": 55
+          "x": 228,
+          "y": 675,
+          "w": 185,
+          "h": 60
         },
         {
           "id": "c-02-TraceEvent",
           "element": "TraceEvent",
-          "x": 725,
-          "y": 610,
-          "w": 150,
-          "h": 55
+          "x": 608,
+          "y": 675,
+          "w": 185,
+          "h": 60
         },
         {
           "id": "c-02-PublicTraceProfile",
           "element": "PublicTraceProfile",
-          "x": 1090,
-          "y": 610,
-          "w": 150,
-          "h": 55
+          "x": 1135,
+          "y": 675,
+          "w": 185,
+          "h": 60
         }
       ],
       "connections": [
@@ -2834,7 +3499,17 @@
           "id": "c-02-r-real-af-grant-as-grant",
           "relationship": "r-real-af-grant-as-grant",
           "source": "c-02-af-grant",
-          "target": "c-02-as-grant"
+          "target": "c-02-as-grant",
+          "bendpoints": [
+            {
+              "x": 175,
+              "y": 360
+            },
+            {
+              "x": 175,
+              "y": 282
+            }
+          ]
         },
         {
           "id": "c-02-r-real-af-evaluate-as-authorize",
@@ -2882,15 +3557,15 @@
           "id": "c-02-r-serv-as-authorize-ac-trace",
           "relationship": "r-serv-as-authorize-ac-trace",
           "source": "c-02-as-authorize",
-          "target": "c-02-ac-trace",
+          "target": "c-02-af-event",
           "bendpoints": [
             {
-              "x": 640,
-              "y": 300
+              "x": 530,
+              "y": 286
             },
             {
-              "x": 765,
-              "y": 300
+              "x": 660,
+              "y": 286
             }
           ]
         },
@@ -2898,15 +3573,15 @@
           "id": "c-02-r-serv-as-hash-ac-trace",
           "relationship": "r-serv-as-hash-ac-trace",
           "source": "c-02-as-hash",
-          "target": "c-02-ac-trace",
+          "target": "c-02-af-event",
           "bendpoints": [
             {
-              "x": 960,
-              "y": 315
+              "x": 1078,
+              "y": 305
             },
             {
-              "x": 845,
-              "y": 315
+              "x": 738,
+              "y": 305
             }
           ]
         },
@@ -2917,12 +3592,12 @@
           "target": "c-02-af-audit",
           "bendpoints": [
             {
-              "x": 625,
-              "y": 527
+              "x": 451,
+              "y": 479
             },
             {
-              "x": 470,
-              "y": 527
+              "x": 357,
+              "y": 479
             }
           ]
         },
@@ -2930,31 +3605,181 @@
           "id": "c-02-r-acce-af-grant-SharingGrant",
           "relationship": "r-acce-af-grant-SharingGrant",
           "source": "c-02-af-grant",
-          "target": "c-02-SharingGrant"
+          "target": "c-02-SharingGrant",
+          "bendpoints": [
+            {
+              "x": 28,
+              "y": 440
+            },
+            {
+              "x": 28,
+              "y": 620
+            },
+            {
+              "x": 120,
+              "y": 620
+            }
+          ]
         },
         {
           "id": "c-02-r-acce-af-audit-AuditRecord",
           "relationship": "r-acce-af-audit-AuditRecord",
           "source": "c-02-af-audit",
-          "target": "c-02-AuditRecord"
+          "target": "c-02-AuditRecord",
+          "bendpoints": [
+            {
+              "x": 217,
+              "y": 440
+            },
+            {
+              "x": 217,
+              "y": 619
+            },
+            {
+              "x": 315,
+              "y": 619
+            }
+          ]
         },
         {
           "id": "c-02-r-acce-af-event-TraceEvent",
           "relationship": "r-acce-af-event-TraceEvent",
           "source": "c-02-af-event",
-          "target": "c-02-TraceEvent"
+          "target": "c-02-TraceEvent",
+          "bendpoints": [
+            {
+              "x": 598,
+              "y": 440
+            },
+            {
+              "x": 598,
+              "y": 646
+            },
+            {
+              "x": 675,
+              "y": 646
+            }
+          ]
         },
         {
           "id": "c-02-r-acce-af-hash-TraceEvent",
           "relationship": "r-acce-af-hash-TraceEvent",
           "source": "c-02-af-hash",
-          "target": "c-02-TraceEvent"
+          "target": "c-02-TraceEvent",
+          "bendpoints": [
+            {
+              "x": 1020,
+              "y": 440
+            },
+            {
+              "x": 1020,
+              "y": 610
+            },
+            {
+              "x": 745,
+              "y": 610
+            }
+          ]
         },
         {
           "id": "c-02-r-acce-af-public-PublicTraceProfile",
           "relationship": "r-acce-af-public-PublicTraceProfile",
           "source": "c-02-af-public",
-          "target": "c-02-PublicTraceProfile"
+          "target": "c-02-PublicTraceProfile",
+          "bendpoints": [
+            {
+              "x": 1458,
+              "y": 440
+            },
+            {
+              "x": 1458,
+              "y": 646
+            },
+            {
+              "x": 1285,
+              "y": 646
+            }
+          ]
+        },
+        {
+          "id": "c-02-r-real-af-publish-as-publish",
+          "relationship": "r-real-af-publish-as-publish",
+          "source": "c-02-af-publish",
+          "target": "c-02-as-publish"
+        },
+        {
+          "id": "c-02-r-assi-ai-publish-as-publish",
+          "relationship": "r-assi-ai-publish-as-publish",
+          "source": "c-02-ai-publish",
+          "target": "c-02-as-publish"
+        },
+        {
+          "id": "c-02-r-acce-af-publish-PublicTraceProfile",
+          "relationship": "r-acce-af-publish-PublicTraceProfile",
+          "source": "c-02-af-publish",
+          "target": "c-02-PublicTraceProfile",
+          "bendpoints": [
+            {
+              "x": 996,
+              "y": 440
+            },
+            {
+              "x": 996,
+              "y": 646
+            },
+            {
+              "x": 1180,
+              "y": 646
+            }
+          ]
+        },
+        {
+          "id": "c-02-r-real-af-hash-as-verify",
+          "relationship": "r-real-af-hash-as-verify",
+          "source": "c-02-af-hash",
+          "target": "c-02-as-verify"
+        },
+        {
+          "id": "c-02-r-assi-ac-sharing-af-grant",
+          "relationship": "r-assi-ac-sharing-af-grant",
+          "source": "c-02-ac-sharing",
+          "target": "c-02-af-grant"
+        },
+        {
+          "id": "c-02-r-assi-ac-audit-af-audit",
+          "relationship": "r-assi-ac-audit-af-audit",
+          "source": "c-02-ac-audit",
+          "target": "c-02-af-audit"
+        },
+        {
+          "id": "c-02-r-assi-ac-authz-af-evaluate",
+          "relationship": "r-assi-ac-authz-af-evaluate",
+          "source": "c-02-ac-authz",
+          "target": "c-02-af-evaluate"
+        },
+        {
+          "id": "c-02-r-assi-ac-trace-af-event",
+          "relationship": "r-assi-ac-trace-af-event",
+          "source": "c-02-ac-trace",
+          "target": "c-02-af-event"
+        },
+        {
+          "id": "c-02-r-assi-ac-trace-af-publish",
+          "relationship": "r-assi-ac-trace-af-publish",
+          "source": "c-02-ac-trace",
+          "target": "c-02-af-publish"
+        },
+        {
+          "id": "c-02-r-assi-ac-integrity-af-hash",
+          "relationship": "r-assi-ac-integrity-af-hash",
+          "source": "c-02-ac-integrity",
+          "target": "c-02-af-hash"
+        },
+        {
+          "id": "c-02-r-assi-ac-qr-af-public",
+          "relationship": "r-assi-ac-qr-af-public",
+          "source": "c-02-ac-qr",
+          "target": "c-02-af-public"
         }
       ],
       "title": "C-02 — Hợp tác giữa các thành phần ứng dụng"
@@ -2962,56 +3787,56 @@
     {
       "id": "C-03",
       "name": "C-03 Application Usage",
-      "documentation": "C-03 (Hình 7). Bốn vai trò từ B-01 thực hiện lần lượt việc chia sẻ, ghi nhận công đoạn, duyệt công bố và tra cứu. Retail Receiver dùng Verify Integrity để kiểm tra hồ sơ bàn giao trước khi công bố. Public Trace chỉ trả các trường đã duyệt.",
+      "documentation": "C-03. Authorize Action phục vụ ghi công đoạn và công bố. Retail Receiver kiểm chứng hồ sơ qua Verify Integrity rồi dùng Publish Public Trace theo GR-PUB-001. Người tiêu dùng dùng Public Trace.",
       "nodes": [
         {
           "id": "c-03-bp-cross-org",
           "element": "bp-cross-org",
           "x": 20,
-          "y": 175,
-          "w": 1040,
-          "h": 115
+          "y": 170,
+          "w": 1250,
+          "h": 120
         },
         {
           "id": "c-03-bp-grant",
           "element": "bp-grant",
-          "x": 20,
-          "y": 42,
+          "x": 15,
+          "y": 45,
           "w": 180,
-          "h": 58,
+          "h": 60,
           "parent": "c-03-bp-cross-org"
         },
         {
           "id": "c-03-bp-record",
           "element": "bp-record",
-          "x": 230,
-          "y": 42,
-          "w": 390,
-          "h": 58,
+          "x": 225,
+          "y": 45,
+          "w": 280,
+          "h": 60,
           "parent": "c-03-bp-cross-org"
         },
         {
           "id": "c-03-bp-publish",
           "element": "bp-publish",
-          "x": 650,
-          "y": 42,
-          "w": 180,
-          "h": 58,
+          "x": 555,
+          "y": 45,
+          "w": 465,
+          "h": 60,
           "parent": "c-03-bp-cross-org"
         },
         {
           "id": "c-03-bp-view",
           "element": "bp-view",
-          "x": 860,
-          "y": 42,
+          "x": 1055,
+          "y": 45,
           "w": 180,
-          "h": 58,
+          "h": 60,
           "parent": "c-03-bp-cross-org"
         },
         {
           "id": "c-03-br-farm-owner",
           "element": "br-farm-owner",
-          "x": 30,
+          "x": 35,
           "y": 70,
           "w": 180,
           "h": 55
@@ -3019,7 +3844,7 @@
         {
           "id": "c-03-br-processor",
           "element": "br-processor",
-          "x": 345,
+          "x": 295,
           "y": 70,
           "w": 180,
           "h": 55
@@ -3027,7 +3852,7 @@
         {
           "id": "c-03-br-retail-receiver",
           "element": "br-retail-receiver",
-          "x": 660,
+          "x": 717,
           "y": 70,
           "w": 180,
           "h": 55
@@ -3035,7 +3860,7 @@
         {
           "id": "c-03-br-public-user",
           "element": "br-public-user",
-          "x": 870,
+          "x": 1075,
           "y": 70,
           "w": 180,
           "h": 55
@@ -3043,127 +3868,138 @@
         {
           "id": "c-03-as-grant",
           "element": "as-grant",
-          "x": 30,
-          "y": 345,
+          "x": 35,
+          "y": 360,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-as-append",
+          "element": "as-append",
+          "x": 243,
+          "y": 360,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-as-authorize",
+          "element": "as-authorize",
+          "x": 451,
+          "y": 360,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-as-publish",
+          "element": "as-publish",
+          "x": 659,
+          "y": 360,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-as-verify",
+          "element": "as-verify",
+          "x": 867,
+          "y": 360,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-as-public",
+          "element": "as-public",
+          "x": 1075,
+          "y": 360,
           "w": 180,
           "h": 55
         },
         {
           "id": "c-03-ac-sharing",
           "element": "ac-sharing",
-          "x": 30,
-          "y": 455,
+          "x": 35,
+          "y": 555,
           "w": 180,
-          "h": 120
-        },
-        {
-          "id": "c-03-af-grant",
-          "element": "af-grant",
-          "x": 10,
-          "y": 45,
-          "w": 160,
-          "h": 60,
-          "parent": "c-03-ac-sharing"
-        },
-        {
-          "id": "c-03-as-authorize",
-          "element": "as-authorize",
-          "x": 240,
-          "y": 345,
-          "w": 180,
-          "h": 55
+          "h": 62
         },
         {
           "id": "c-03-ac-authz",
           "element": "ac-authz",
-          "x": 240,
-          "y": 455,
+          "x": 451,
+          "y": 555,
           "w": 180,
-          "h": 120
+          "h": 62
+        },
+        {
+          "id": "c-03-ac-integrity",
+          "element": "ac-integrity",
+          "x": 867,
+          "y": 555,
+          "w": 180,
+          "h": 62
+        },
+        {
+          "id": "c-03-ac-qr",
+          "element": "ac-qr",
+          "x": 1075,
+          "y": 555,
+          "w": 180,
+          "h": 62
+        },
+        {
+          "id": "c-03-af-grant",
+          "element": "af-grant",
+          "x": 35,
+          "y": 460,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-af-event",
+          "element": "af-event",
+          "x": 243,
+          "y": 460,
+          "w": 180,
+          "h": 55
         },
         {
           "id": "c-03-af-evaluate",
           "element": "af-evaluate",
-          "x": 10,
-          "y": 45,
-          "w": 160,
-          "h": 60,
-          "parent": "c-03-ac-authz"
+          "x": 451,
+          "y": 460,
+          "w": 180,
+          "h": 55
         },
         {
-          "id": "c-03-as-append",
-          "element": "as-append",
-          "x": 450,
-          "y": 345,
+          "id": "c-03-af-publish",
+          "element": "af-publish",
+          "x": 659,
+          "y": 460,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-af-hash",
+          "element": "af-hash",
+          "x": 867,
+          "y": 460,
+          "w": 180,
+          "h": 55
+        },
+        {
+          "id": "c-03-af-public",
+          "element": "af-public",
+          "x": 1075,
+          "y": 460,
           "w": 180,
           "h": 55
         },
         {
           "id": "c-03-ac-trace",
           "element": "ac-trace",
-          "x": 450,
-          "y": 455,
-          "w": 180,
-          "h": 120
-        },
-        {
-          "id": "c-03-af-event",
-          "element": "af-event",
-          "x": 10,
-          "y": 45,
-          "w": 160,
-          "h": 60,
-          "parent": "c-03-ac-trace"
-        },
-        {
-          "id": "c-03-as-verify",
-          "element": "as-verify",
-          "x": 660,
-          "y": 345,
-          "w": 180,
-          "h": 55
-        },
-        {
-          "id": "c-03-ac-integrity",
-          "element": "ac-integrity",
-          "x": 660,
-          "y": 455,
-          "w": 180,
-          "h": 120
-        },
-        {
-          "id": "c-03-af-hash",
-          "element": "af-hash",
-          "x": 10,
-          "y": 45,
-          "w": 160,
-          "h": 60,
-          "parent": "c-03-ac-integrity"
-        },
-        {
-          "id": "c-03-as-public",
-          "element": "as-public",
-          "x": 870,
-          "y": 345,
-          "w": 180,
-          "h": 55
-        },
-        {
-          "id": "c-03-ac-qr",
-          "element": "ac-qr",
-          "x": 870,
-          "y": 455,
-          "w": 180,
-          "h": 120
-        },
-        {
-          "id": "c-03-af-public",
-          "element": "af-public",
-          "x": 10,
-          "y": 45,
-          "w": 160,
-          "h": 60,
-          "parent": "c-03-ac-qr"
+          "x": 243,
+          "y": 670,
+          "w": 596,
+          "h": 60
         }
       ],
       "connections": [
@@ -3217,7 +4053,7 @@
         },
         {
           "id": "c-03-r-real-af-grant-as-grant-2",
-          "relationship": "r-real-af-grant-as-grant-2",
+          "relationship": "r-real-af-grant-as-grant",
           "source": "c-03-af-grant",
           "target": "c-03-as-grant"
         },
@@ -3225,11 +4061,21 @@
           "id": "c-03-r-serv-as-authorize-bp-record",
           "relationship": "r-serv-as-authorize-bp-record",
           "source": "c-03-as-authorize",
-          "target": "c-03-bp-record"
+          "target": "c-03-bp-record",
+          "bendpoints": [
+            {
+              "x": 475,
+              "y": 325
+            },
+            {
+              "x": 460,
+              "y": 325
+            }
+          ]
         },
         {
           "id": "c-03-r-real-af-evaluate-as-authorize-2",
-          "relationship": "r-real-af-evaluate-as-authorize-2",
+          "relationship": "r-real-af-evaluate-as-authorize",
           "source": "c-03-af-evaluate",
           "target": "c-03-as-authorize"
         },
@@ -3241,7 +4087,7 @@
         },
         {
           "id": "c-03-r-real-af-event-as-append-2",
-          "relationship": "r-real-af-event-as-append-2",
+          "relationship": "r-real-af-event-as-append",
           "source": "c-03-af-event",
           "target": "c-03-as-append"
         },
@@ -3265,9 +4111,85 @@
         },
         {
           "id": "c-03-r-real-af-public-as-public-2",
-          "relationship": "r-real-af-public-as-public-2",
+          "relationship": "r-real-af-public-as-public",
           "source": "c-03-af-public",
           "target": "c-03-as-public"
+        },
+        {
+          "id": "c-03-r-real-af-publish-as-publish",
+          "relationship": "r-real-af-publish-as-publish",
+          "source": "c-03-af-publish",
+          "target": "c-03-as-publish"
+        },
+        {
+          "id": "c-03-r-serv-as-authorize-bp-publish",
+          "relationship": "r-serv-as-authorize-bp-publish",
+          "source": "c-03-as-authorize",
+          "target": "c-03-bp-publish",
+          "bendpoints": [
+            {
+              "x": 595,
+              "y": 325
+            },
+            {
+              "x": 625,
+              "y": 325
+            }
+          ]
+        },
+        {
+          "id": "c-03-r-serv-as-publish-bp-publish",
+          "relationship": "r-serv-as-publish-bp-publish",
+          "source": "c-03-as-publish",
+          "target": "c-03-bp-publish"
+        },
+        {
+          "id": "c-03-r-assi-ac-sharing-af-grant",
+          "relationship": "r-assi-ac-sharing-af-grant",
+          "source": "c-03-ac-sharing",
+          "target": "c-03-af-grant"
+        },
+        {
+          "id": "c-03-r-assi-ac-trace-af-event",
+          "relationship": "r-assi-ac-trace-af-event",
+          "source": "c-03-ac-trace",
+          "target": "c-03-af-event",
+          "bendpoints": [
+            {
+              "x": 335,
+              "y": 628
+            }
+          ]
+        },
+        {
+          "id": "c-03-r-assi-ac-authz-af-evaluate",
+          "relationship": "r-assi-ac-authz-af-evaluate",
+          "source": "c-03-ac-authz",
+          "target": "c-03-af-evaluate"
+        },
+        {
+          "id": "c-03-r-assi-ac-trace-af-publish",
+          "relationship": "r-assi-ac-trace-af-publish",
+          "source": "c-03-ac-trace",
+          "target": "c-03-af-publish",
+          "bendpoints": [
+            {
+              "x": 749,
+              "y": 628
+            }
+          ]
+        },
+        {
+          "id": "c-03-r-assi-ac-integrity-af-hash",
+          "relationship": "r-assi-ac-integrity-af-hash",
+          "source": "c-03-ac-integrity",
+          "target": "c-03-af-hash"
+        },
+        {
+          "id": "c-03-r-assi-ac-qr-af-public",
+          "relationship": "r-assi-ac-qr-af-public",
+          "source": "c-03-ac-qr",
+          "target": "c-03-af-public"
         }
       ],
       "title": "C-03 — Ứng dụng hỗ trợ quy trình nghiệp vụ"
@@ -3275,7 +4197,7 @@
     {
       "id": "C-04",
       "name": "C-04 Authorize, Append Event & Audit",
-      "documentation": "Zoom vào một chức năng hẹp: đánh giá quyền và append event (Hình 8), theo cẩm nang K8. Validate Event Request đọc Batch, SharingGrant, TraceEvent; Authorize Action (do Evaluate Access Policy hiện thực hóa) phục vụ Validate; chỉ khi ALLOW mới Append Event; Evaluate gửi kết quả ALLOW/DENY sang Audit để ghi AuditRecord.",
+      "documentation": "C-04. Validate Event Request dùng Authorize Action. Mọi quyết định phải được ghi trước khi trả kết quả. Sau ALLOW, Append Trace Event nối chuỗi và ghi đúng một sự kiện cho mỗi khóa chống trùng. Kết quả thực thi và quyết định có cùng correlation_id.",
       "nodes": [
         {
           "id": "c-04-ac-authz",
@@ -3414,13 +4336,13 @@
       "connections": [
         {
           "id": "c-04-r-real-af-evaluate-as-authorize-3",
-          "relationship": "r-real-af-evaluate-as-authorize-3",
+          "relationship": "r-real-af-evaluate-as-authorize",
           "source": "c-04-af-evaluate",
           "target": "c-04-as-authorize"
         },
         {
           "id": "c-04-r-real-af-hash-as-hash-2",
-          "relationship": "r-real-af-hash-as-hash-2",
+          "relationship": "r-real-af-hash-as-hash",
           "source": "c-04-af-hash",
           "target": "c-04-as-hash"
         },
@@ -3496,7 +4418,7 @@
         },
         {
           "id": "c-04-r-acce-af-audit-AuditRecord-2",
-          "relationship": "r-acce-af-audit-AuditRecord-2",
+          "relationship": "r-acce-af-audit-AuditRecord",
           "source": "c-04-af-audit",
           "target": "c-04-AuditRecord"
         }
@@ -3759,22 +4681,22 @@
     {
       "id": "D-02",
       "name": "D-02 Security & Authorization Zones",
-      "documentation": "Phân vùng bảo mật và kiểm soát ủy quyền, bản rút gọn (Hình 10). Luồng 1→4: Client → API Gateway → xác thực token → Authorization (RBAC + ABAC, mặc định từ chối, tra SharingGrant) → chỉ khi ALLOW mới gọi Batch & Traceability. Audit nhận cả ALLOW và DENY. QR chỉ đọc PublicTraceProfile. Grouping chỉ là vùng logic, không tự tạo cơ chế bảo mật.",
+      "documentation": "D-02. (1) HTTPS kèm token. (2) Identity xác minh phiên, lấy tổ chức từ Membership. (3) Policy đánh giá quyền và ghi ALLOW/DENY trước khi phản hồi. (4) Chỉ ALLOW mới chuyển tiếp. PUBLISH_PROFILE ghi bản D3 qua kênh đối tác, QR chỉ đọc. Grouping là phân vùng logic.",
       "nodes": [
         {
           "id": "d-02-zone-public",
           "element": "zone-public",
           "x": 20,
           "y": 65,
-          "w": 220,
+          "w": 287,
           "h": 470
         },
         {
           "id": "d-02-zone-edge",
           "element": "zone-edge",
-          "x": 260,
+          "x": 324,
           "y": 65,
-          "w": 220,
+          "w": 156,
           "h": 470
         },
         {
@@ -3796,9 +4718,9 @@
         {
           "id": "d-02-ac-webui",
           "element": "ac-webui",
-          "x": 15,
+          "x": 12,
           "y": 220,
-          "w": 150,
+          "w": 126,
           "h": 60,
           "parent": "d-02-zone-public"
         },
@@ -3814,9 +4736,9 @@
         {
           "id": "d-02-ac-gateway",
           "element": "ac-gateway",
-          "x": 50,
+          "x": 16,
           "y": 220,
-          "w": 150,
+          "w": 124,
           "h": 60,
           "parent": "d-02-zone-edge"
         },
@@ -3850,8 +4772,8 @@
         {
           "id": "d-02-ac-identity",
           "element": "ac-identity",
-          "x": 20,
-          "y": 340,
+          "x": 98,
+          "y": 325,
           "w": 190,
           "h": 60,
           "parent": "d-02-zone-app"
@@ -3904,7 +4826,13 @@
           "id": "d-02-r-serv-ac-identity-ac-gateway",
           "relationship": "r-serv-ac-identity-ac-gateway",
           "source": "d-02-ac-identity",
-          "target": "d-02-ac-gateway"
+          "target": "d-02-ac-gateway",
+          "bendpoints": [
+            {
+              "x": 402,
+              "y": 420
+            }
+          ]
         },
         {
           "id": "d-02-r-serv-ac-authz-ac-gateway",
@@ -3957,6 +4885,22 @@
           "relationship": "r-acce-ac-qr-PublicTraceProfile",
           "source": "d-02-ac-qr",
           "target": "d-02-PublicTraceProfile"
+        },
+        {
+          "id": "d-02-r-acce-ac-trace-PublicTraceProfile",
+          "relationship": "r-acce-ac-trace-PublicTraceProfile",
+          "source": "d-02-ac-trace",
+          "target": "d-02-PublicTraceProfile",
+          "bendpoints": [
+            {
+              "x": 834,
+              "y": 384
+            },
+            {
+              "x": 1265,
+              "y": 384
+            }
+          ]
         }
       ],
       "title": "D-02 — Phân vùng bảo mật và kiểm soát ủy quyền"
@@ -3964,7 +4908,7 @@
     {
       "id": "E-01",
       "name": "E-01 Implementation & Migration",
-      "documentation": "Lộ trình chuyển đổi Baseline → Target, bản rút gọn (Hình 11). Hàng trên là năm Plateau P0–P4. Mỗi cột bên dưới đọc từ dưới lên: Gap cần đóng → Work Package giải quyết → Deliverable bàn giao → Plateau đạt được. Sự kiện cuối kích hoạt trạng thái đích P4. WP-02 và WP-06 cùng các gap G-04, G-06, G-07 được gộp vào cột tương ứng, chi tiết ở Bảng 10.",
+      "documentation": "GAP-01 đến GAP-07 là các khoảng trống, tách biệt các mục tiêu G-01 đến G-04. WP-02 bổ sung nền tảng dữ liệu tại P1. WP-04 xử lý GAP-03, GAP-04 và GAP-06. WP-06 hoàn thành GAP-07 tại P4. Xem §8.2, Bảng 10.",
       "nodes": [
         {
           "id": "e-01-x-p-p0-baseline-qu-n-l-r-i-r-c-gi-nh",

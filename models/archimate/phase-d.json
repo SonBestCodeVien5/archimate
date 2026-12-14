@@ -4,6 +4,66 @@
   "documentation": "Phase D (Technology Architecture), bản rút gọn D-01, D-02. Nguồn: docs.txt, Tab 1 §6; cẩm nang D9–D10, K9–K10.",
   "elements": [
     {
+      "id": "ac-sharing",
+      "type": "ApplicationComponent",
+      "name": "Sharing Registry",
+      "documentation": "Quản lý các SharingGrant theo lô, bao gồm GR-PUB-001. Thu hồi có hiệu lực cho yêu cầu tiếp theo."
+    },
+    {
+      "id": "ac-authz",
+      "type": "ApplicationComponent",
+      "name": "Authorization & Policy Service",
+      "documentation": "RBAC và ABAC theo ngữ cảnh phiên. Mặc định từ chối. Xem ADR-02 và §6.2."
+    },
+    {
+      "id": "ac-trace",
+      "type": "ApplicationComponent",
+      "name": "Batch & Traceability Service",
+      "documentation": "Quản lý lô, ghi sự kiện, đính chính và công bố phiên bản PublicTraceProfile qua giao diện đối tác."
+    },
+    {
+      "id": "ac-qr",
+      "type": "ApplicationComponent",
+      "name": "QR / Public Portal",
+      "documentation": "Public Trace chỉ đọc phiên bản PublicTraceProfile đã công bố. Kênh đối tác chịu trách nhiệm ghi."
+    },
+    {
+      "id": "SharingGrant",
+      "type": "DataObject",
+      "name": "SharingGrant",
+      "documentation": "PK grant_id. grantor_org_id, grantee_org_id, resource_type, resource_id, data_scope, allowed_actions, purpose, valid_from, expires_at, allow_onward_share, status, version. FR-04/05. GR-PUB-001 cấp riêng quyền PUBLISH_PROFILE cho Retail E trên LOT-2026-001."
+    },
+    {
+      "id": "TraceEvent",
+      "type": "DataObject",
+      "name": "TraceEvent",
+      "documentation": "PK event_id, FK batch_id, created_by_org_id, event_type, occurred_at, recorded_at, payload, previous_hash, event_hash, status, idempotency_key. Các đính chính nối cùng chuỗi băm theo lô. Không sửa bản đã xác nhận."
+    },
+    {
+      "id": "PublicTraceProfile",
+      "type": "DataObject",
+      "name": "PublicTraceProfile",
+      "documentation": "PK profile_id, FK batch_id. UNIQUE (batch_id, version). approved_fields, publication_status, published_at, approved_by. QR chỉ đọc phiên bản D3 đã công bố."
+    },
+    {
+      "id": "AuditRecord",
+      "type": "DataObject",
+      "name": "AuditRecord",
+      "documentation": "PK audit_id; actor_id; organization_id; action; resource_type; resource_id; decision; reason_code; timestamp; correlation_id. Ghi cả ALLOW và DENY; hạn chế sửa/xóa."
+    },
+    {
+      "id": "ac-audit",
+      "type": "ApplicationComponent",
+      "name": "Audit & Monitoring Service",
+      "documentation": "Ghi AuditRecord cho cả ALLOW/DENY và thay đổi grant; cảnh báo truy cập bất thường."
+    },
+    {
+      "id": "ac-integrity",
+      "type": "ApplicationComponent",
+      "name": "Integrity / Ledger Service",
+      "documentation": "Hash-chain theo lô, xác minh chuỗi, append-only."
+    },
+    {
       "id": "dev-partner",
       "type": "Device",
       "name": "Partner Browser",
@@ -40,7 +100,8 @@
     {
       "id": "sw-gateway",
       "type": "SystemSoftware",
-      "name": "API Gateway / Reverse Proxy"
+      "name": "API Gateway / Reverse Proxy",
+      "documentation": "Phần mềm reverse proxy trên Edge thực thi TLS, giới hạn lưu lượng và định tuyến. D-02 mô tả trách nhiệm ứng dụng của Gateway."
     },
     {
       "id": "tf-edge",
@@ -68,13 +129,13 @@
       "id": "sw-container",
       "type": "SystemSoftware",
       "name": "Container Runtime",
-      "documentation": "[CẦN XÁC NHẬN] Công nghệ runtime thực tế của prototype."
+      "documentation": "Runtime chạy một image dịch vụ trong phương án đích. Không phụ thuộc nhà cung cấp cụ thể."
     },
     {
       "id": "art-services",
       "type": "Artifact",
       "name": "traceability-services image",
-      "documentation": "Gói triển khai các component C-02: Identity, Authorization, Sharing, Batch & Traceability, Integrity, IoT Ingestion, Certificate, Audit, QR Portal."
+      "documentation": "Container triển khai Identity, Sharing, Authorization, Batch & Traceability, Integrity, IoT Ingestion, Certificate, Audit và QR Portal. D-01 là kiến trúc đích. Prototype chạy ngoại tuyến trong trình duyệt."
     },
     {
       "id": "node-db",
@@ -90,13 +151,14 @@
     {
       "id": "art-schema",
       "type": "Artifact",
-      "name": "relational schema (tenant, grant, batch, metadata)"
+      "name": "relational schema (tenant, grant, batch, metadata)",
+      "documentation": "Tổ chức, Membership, grant, lô, hồ sơ công bố và metadata. Tenant được suy ra từ Membership, quyền theo từng bản ghi."
     },
     {
       "id": "art-eventstore",
       "type": "Artifact",
       "name": "append-only event table + hash chain",
-      "documentation": "Event/Integrity Store. [CẦN XÁC NHẬN] Đặt cùng DBMS hay tách kho riêng."
+      "documentation": "Bảng sự kiện chỉ ghi thêm trên PostgreSQL. Từng lô có chuỗi băm riêng, kể cả các đính chính. Điểm neo kiểm chứng được giữ tách quyền."
     },
     {
       "id": "path-internal",
@@ -135,7 +197,7 @@
       "id": "zone-app",
       "type": "Grouping",
       "name": "Application Zone",
-      "documentation": "Organization, Sharing, Authorization, Batch/Event, Integrity, Audit. Mỗi request mang organization context; quyền liên tenant chỉ qua SharingGrant, mặc định từ chối. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6)."
+      "documentation": "D-02 tập trung vào xử lý yêu cầu qua Identity, Authorization, Batch & Traceability và Audit. Các dịch vụ hỗ trợ triển khai tại Application Runtime theo D-01."
     },
     {
       "id": "zone-data",
@@ -150,34 +212,10 @@
       "documentation": "Giao diện của tổ chức đối tác. Ẩn nút trên UI không phải biện pháp bảo vệ; quyền kiểm tra ở server-side (Tab 1 §4.2)."
     },
     {
-      "id": "ac-qr",
-      "type": "ApplicationComponent",
-      "name": "QR / Public Portal",
-      "documentation": "Chỉ đọc PublicTraceProfile (D3); không truy cập bảng nội bộ."
-    },
-    {
       "id": "ac-gateway",
       "type": "ApplicationComponent",
       "name": "API Gateway",
-      "documentation": "Xác thực token, lấy organization context phía server, gắn correlation_id, định tuyến (Tab 1 §5.3, §5.5)."
-    },
-    {
-      "id": "ac-authz",
-      "type": "ApplicationComponent",
-      "name": "Authorization & Policy Service",
-      "documentation": "RBAC + ABAC; quyết định ALLOW/DENY, mặc định từ chối (Tab 1 §5.4)."
-    },
-    {
-      "id": "ac-audit",
-      "type": "ApplicationComponent",
-      "name": "Audit & Monitoring Service",
-      "documentation": "Ghi AuditRecord cho cả ALLOW/DENY và thay đổi grant; cảnh báo truy cập bất thường."
-    },
-    {
-      "id": "ac-trace",
-      "type": "ApplicationComponent",
-      "name": "Batch & Traceability Service",
-      "documentation": "Quản lý lô, vòng đời sự kiện và đính chính."
+      "documentation": "Thành phần ứng dụng điều phối xác thực và ủy quyền tại Edge, dùng API Routing Service của D-01. Trả 401 nếu phiên không hợp lệ và 403 nếu đã xác thực nhưng trái quyền."
     },
     {
       "id": "ac-identity",
@@ -186,28 +224,16 @@
       "documentation": "Tổ chức, người dùng, membership, token."
     },
     {
-      "id": "AuditRecord",
-      "type": "DataObject",
-      "name": "AuditRecord",
-      "documentation": "PK audit_id; actor_id; organization_id; action; resource_type; resource_id; decision; reason_code; timestamp; correlation_id. Ghi cả ALLOW và DENY; hạn chế sửa/xóa."
+      "id": "ac-iot",
+      "type": "ApplicationComponent",
+      "name": "IoT Ingestion Service",
+      "documentation": "Nhận bản đo theo (device_id, message_id), lưu nguồn và kiểm tra chất lượng."
     },
     {
-      "id": "SharingGrant",
-      "type": "DataObject",
-      "name": "SharingGrant",
-      "documentation": "PK grant_id; grantor_org_id; grantee_org_id; resource_type; resource_id; data_scope; allowed_actions; purpose; valid_from; expires_at; allow_onward_share; status; version. Audit khi tạo, sửa, thu hồi (FR-04)."
-    },
-    {
-      "id": "TraceEvent",
-      "type": "DataObject",
-      "name": "TraceEvent",
-      "documentation": "PK event_id; FK batch_id; created_by_org_id; event_type; occurred_at; recorded_at; payload; previous_hash; event_hash; status; idempotency_key. Append-only sau khi Confirmed."
-    },
-    {
-      "id": "PublicTraceProfile",
-      "type": "DataObject",
-      "name": "PublicTraceProfile",
-      "documentation": "PK profile_id; FK batch_id; version; approved_fields; publication_status; published_at; approved_by. Nguồn duy nhất của QR Portal, dữ liệu D3 (FR-10)."
+      "id": "ac-cert",
+      "type": "ApplicationComponent",
+      "name": "Certificate Service",
+      "documentation": "Quản lý trạng thái, phiên bản và tổ chức phát hành chứng chỉ."
     }
   ],
   "relationships": [
@@ -403,14 +429,14 @@
       "type": "Flow",
       "source": "ac-webui",
       "target": "ac-gateway",
-      "name": "1. HTTPS + token"
+      "name": "1. HTTPS"
     },
     {
       "id": "r-serv-ac-identity-ac-gateway",
       "type": "Serving",
       "source": "ac-identity",
       "target": "ac-gateway",
-      "name": "2. token + org context"
+      "name": "2. Phiên"
     },
     {
       "id": "r-serv-ac-authz-ac-gateway",
@@ -463,6 +489,74 @@
       "target": "PublicTraceProfile",
       "name": "chỉ trường D3 đã duyệt",
       "accessType": "Read"
+    },
+    {
+      "id": "r-real-art-services-ac-identity",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-identity"
+    },
+    {
+      "id": "r-real-art-services-ac-sharing",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-sharing"
+    },
+    {
+      "id": "r-real-art-services-ac-authz",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-authz"
+    },
+    {
+      "id": "r-real-art-services-ac-trace",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-trace"
+    },
+    {
+      "id": "r-real-art-services-ac-integrity",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-integrity"
+    },
+    {
+      "id": "r-real-art-services-ac-iot",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-iot"
+    },
+    {
+      "id": "r-real-art-services-ac-cert",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-cert"
+    },
+    {
+      "id": "r-real-art-services-ac-audit",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-audit"
+    },
+    {
+      "id": "r-real-art-services-ac-qr",
+      "type": "Realization",
+      "source": "art-services",
+      "target": "ac-qr"
+    },
+    {
+      "id": "r-serv-ts-api-ac-gateway",
+      "type": "Serving",
+      "source": "ts-api",
+      "target": "ac-gateway"
+    },
+    {
+      "id": "r-acce-ac-trace-PublicTraceProfile",
+      "type": "Access",
+      "source": "ac-trace",
+      "target": "PublicTraceProfile",
+      "name": "Công bố D3",
+      "accessType": "Write"
     }
   ],
   "views": [
@@ -722,22 +816,22 @@
     {
       "id": "D-02",
       "name": "D-02 Security & Authorization Zones",
-      "documentation": "Phân vùng bảo mật và kiểm soát ủy quyền, bản rút gọn (Hình 10). Luồng 1→4: Client → API Gateway → xác thực token → Authorization (RBAC + ABAC, mặc định từ chối, tra SharingGrant) → chỉ khi ALLOW mới gọi Batch & Traceability. Audit nhận cả ALLOW và DENY. QR chỉ đọc PublicTraceProfile. Grouping chỉ là vùng logic, không tự tạo cơ chế bảo mật.",
+      "documentation": "D-02. (1) HTTPS kèm token. (2) Identity xác minh phiên, lấy tổ chức từ Membership. (3) Policy đánh giá quyền và ghi ALLOW/DENY trước khi phản hồi. (4) Chỉ ALLOW mới chuyển tiếp. PUBLISH_PROFILE ghi bản D3 qua kênh đối tác, QR chỉ đọc. Grouping là phân vùng logic.",
       "nodes": [
         {
           "id": "d-02-zone-public",
           "element": "zone-public",
           "x": 20,
           "y": 65,
-          "w": 220,
+          "w": 287,
           "h": 470
         },
         {
           "id": "d-02-zone-edge",
           "element": "zone-edge",
-          "x": 260,
+          "x": 324,
           "y": 65,
-          "w": 220,
+          "w": 156,
           "h": 470
         },
         {
@@ -759,9 +853,9 @@
         {
           "id": "d-02-ac-webui",
           "element": "ac-webui",
-          "x": 15,
+          "x": 12,
           "y": 220,
-          "w": 150,
+          "w": 126,
           "h": 60,
           "parent": "d-02-zone-public"
         },
@@ -777,9 +871,9 @@
         {
           "id": "d-02-ac-gateway",
           "element": "ac-gateway",
-          "x": 50,
+          "x": 16,
           "y": 220,
-          "w": 150,
+          "w": 124,
           "h": 60,
           "parent": "d-02-zone-edge"
         },
@@ -813,8 +907,8 @@
         {
           "id": "d-02-ac-identity",
           "element": "ac-identity",
-          "x": 20,
-          "y": 340,
+          "x": 98,
+          "y": 325,
           "w": 190,
           "h": 60,
           "parent": "d-02-zone-app"
@@ -867,7 +961,13 @@
           "id": "d-02-r-serv-ac-identity-ac-gateway",
           "relationship": "r-serv-ac-identity-ac-gateway",
           "source": "d-02-ac-identity",
-          "target": "d-02-ac-gateway"
+          "target": "d-02-ac-gateway",
+          "bendpoints": [
+            {
+              "x": 402,
+              "y": 420
+            }
+          ]
         },
         {
           "id": "d-02-r-serv-ac-authz-ac-gateway",
@@ -920,6 +1020,22 @@
           "relationship": "r-acce-ac-qr-PublicTraceProfile",
           "source": "d-02-ac-qr",
           "target": "d-02-PublicTraceProfile"
+        },
+        {
+          "id": "d-02-r-acce-ac-trace-PublicTraceProfile",
+          "relationship": "r-acce-ac-trace-PublicTraceProfile",
+          "source": "d-02-ac-trace",
+          "target": "d-02-PublicTraceProfile",
+          "bendpoints": [
+            {
+              "x": 834,
+              "y": 384
+            },
+            {
+              "x": 1265,
+              "y": 384
+            }
+          ]
         }
       ],
       "title": "D-02 — Phân vùng bảo mật và kiểm soát ủy quyền"

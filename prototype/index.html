@@ -54,6 +54,13 @@ footer{max-width:1180px;margin:18px auto 30px;padding:0 16px;color:var(--muted);
 .card,.field,.grid>*{min-width:0}
 .card{overflow:auto}
 td,th{overflow-wrap:anywhere}
+#grantTable :is(th,td):is(:nth-child(1),:nth-child(2),:nth-child(5)),
+#grantTable button,#eventTable :is(th,td):nth-child(3){white-space:nowrap}
+#grantTable td:is(:nth-child(3),:nth-child(4)),#eventTable td:nth-child(-n+4){overflow-wrap:normal}
+#grantTable button{padding:8px}
+#grantTable td,#eventTable td{padding:8px 5px}
+#eventTable td:last-child{min-width:106px}
+#auditTable td:nth-child(2){max-width:150px}
 
 select,input{max-width:100%}
 .bar,.tabs,header{flex-wrap:wrap}
@@ -195,6 +202,7 @@ button{white-space:normal}
 <option>SHIPPING</option>
 <option>INSPECTION</option>
 <option>BATCH_SUMMARY</option>
+<option>PUBLIC_PROFILE</option>
 </select>
 </div>
 <div class="field">
@@ -205,6 +213,7 @@ button{white-space:normal}
 <option>CREATE_SHIPMENT_EVENT</option>
 <option>CREATE_INSPECTION_EVENT</option>
 <option>CREATE_RECEIPT_EVENT</option>
+<option>PUBLISH_PROFILE</option>
 </select>
 </div>
 <div class="field">
@@ -223,6 +232,10 @@ button{white-space:normal}
 </div>
 <div id="grantMsg" class="small muted">
 </div>
+</div>
+<div class="card span-12">
+<h2>Quyền công bố riêng</h2>
+<p class="small">GR-PUB-001 cấp cho Retail E trên LOT-2026-001 quyền PUBLIC_PROFILE / PUBLISH_PROFILE với mục đích PUBLISH_TRACE. Grant này độc lập GR-004 và có thể thu hồi.</p>
 </div>
 </div>
 </section>
@@ -257,10 +270,15 @@ button{white-space:normal}
 <label>Mục đích</label>
 <input id="requestPurpose" value="Thực hiện công đoạn được phân công">
 </div>
+<div class="field">
+<label>Tổ chức khai trong payload (không xác thực)</label>
+<input id="bodyOrg" value="PROCESSOR-B">
+</div>
 <div class="actions">
 <button onclick="authorize()">Đánh giá policy</button>
 <button class="alt" onclick="runDenied()">Thử Processor sửa Harvest</button>
 </div>
+<p id="contextNotice" class="small muted"></p>
 <div id="authResult">
 </div>
 </div>
@@ -303,6 +321,7 @@ Mọi trường hợp khác: DENY</pre>
 <label>Mô tả</label>
 <input id="newNote" value="Sự kiện demo do tổ chức hiện tại ghi nhận">
 </div>
+<div class="field"><label for="idempotencyKey">idempotency_key (tùy chọn)</label><input id="idempotencyKey" value=""></div>
 <button onclick="appendEvent()">Thêm sự kiện</button>
 <div id="eventMsg" role="status" class="small muted">
 </div>
@@ -314,6 +333,11 @@ Mọi trường hợp khác: DENY</pre>
 <input id="correctionReason" value="Nhập nhầm số lượng khi ghi nhận">
 </div>
 <button class="alt" onclick="correctEvent()">Đính chính sự kiện gốc</button></div>
+<div id="iotPanel"><hr><h3>Đo IoT giả lập</h3>
+<div class="field"><label for="deviceId">device_id</label><input id="deviceId" value="IOT-01"></div>
+<div class="field"><label for="messageId">message_id</label><input id="messageId" value="MSG-001"></div>
+<div class="field"><label for="temperature">Nhiệt độ (°C)</label><input id="temperature" type="number" value="4.2"></div>
+<button class="alt" onclick="ingestMeasurement()">Nhận phép đo</button></div>
 </div>
 </div>
 </section>
@@ -323,6 +347,14 @@ Mọi trường hợp khác: DENY</pre>
 <table id="auditTable">
 </table>
 <p class="small muted">Audit log chỉ lưu trong bộ nhớ trình duyệt; bản triển khai thật cần lưu tập trung và hạn chế sửa/xóa.</p>
+<div id="auditApproval" class="notice">
+<b>Mô phỏng phê duyệt từ người phụ trách kiểm toán</b>
+<div class="field"><label for="auditPurpose">Mục đích</label><input id="auditPurpose" value="AUDIT_REVIEW"></div>
+<div class="field"><label for="auditExpiry">Thời hạn (phút)</label><input id="auditExpiry" type="number" min="1" value="15"></div>
+<button onclick="approveAuditRead()">Phê duyệt đọc audit</button>
+<button class="alt" onclick="clearAuditApproval()">Thu hồi phê duyệt</button>
+<span id="auditApprovalMsg" class="small"></span><div id="auditReadMsg" role="status"></div>
+</div>
 </div>
 </section>
 <section id="qr" class="panel hidden">
@@ -365,12 +397,13 @@ Mọi trường hợp khác: DENY</pre>
 </div>
 </section>
 </main>
-<footer>IT4350 · Chủ đề XII · Biến thể C. Dữ liệu và tổ chức là giả lập; không có backend, database, xác thực thật, chữ ký số hoặc hash-chain thật.</footer>
+<footer>IT4350 · Chủ đề XII · Biến thể C. Dữ liệu và tổ chức là giả lập; SHA-256 và chuỗi đính chính chỉ được tính trong trình duyệt, không có backend, database, xác thực thật hoặc chữ ký số.</footer>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const lot = 'LOT-2026-001', harvest = 'HARVEST-EVENT-001';
 const purpose = $('purpose').defaultValue;
+const publishPurpose='PUBLISH_TRACE';
 const roles = {
   'FARM-A':'Farm Data Owner', 'PROCESSOR-B':'Processor Operator',
   'LOGISTICS-C':'Logistics Operator', 'INSPECTOR-D':'Inspector',
@@ -384,36 +417,76 @@ const stages = {
   'INSPECTOR-D':['INSPECTION_PASSED','CREATE_INSPECTION_EVENT','INSPECTION','Kiểm định'],
   'RETAIL-E':['RETAIL_RECEIVED','CREATE_RECEIPT_EVENT','BATCH_SUMMARY','Tiếp nhận']
 };
-let grants, timeline, audit, profile;
+let grants, timeline, audit, profile, auditApproval, measurements, pendingWrites, pendingMeasurements, traceWriteQueue;
 const actor = () => $('org').value;
 const active = g => g.status === 'ACTIVE';
+function newCorrelationId(){return 'CORR-'+crypto.randomUUID()}
 function resetDemo(){
+  window.demoReady=Promise.resolve(traceWriteQueue).then(resetDemoState);
+  return window.demoReady;
+}
+async function resetDemoState(){
   document.querySelectorAll('select').forEach(el => el.selectedIndex=0);
   document.querySelectorAll('input').forEach(el => el.value=el.defaultValue);
   grants = Object.entries(stages).map(([to,[,action,scope]],i) => ({
     id:'GR-00'+(i+1), to, purpose, resource:lot, scope:['ORIGIN',scope],
     actions:['READ_ORIGIN',action], status:to==='RETAIL-E'?'EXPIRED':'ACTIVE'
   }));
-  timeline = [{id:harvest,type:'HARVEST_RECORDED',org:'FARM-A',quantityKg:100,note:'Thu hoạch tại Farm A · 100 kg'}];
+  grants.push({id:'GR-PUB-001',to:'RETAIL-E',resource:lot,purpose:publishPurpose,
+    scope:['PUBLIC_PROFILE'],actions:['PUBLISH_PROFILE'],status:'ACTIVE'});
+  timeline = [];
   audit=[];
   profile=null;
+  auditApproval=null;
+  $('auditApprovalMsg').textContent='';
+  $('auditReadMsg').textContent='';
+  measurements=new Map();
+  pendingWrites=new Set();
+  pendingMeasurements=new Set();
+  traceWriteQueue=Promise.resolve();
+  await appendTraceEvent({id:harvest,event_id:harvest,type:'HARVEST_RECORDED',org:'FARM-A',
+    payload:{quantityKg:100},quantityKg:100,note:'Thu hoạch tại Farm A · 100 kg'},newCorrelationId());
   switchTo('FARM-A','overview');
 }
-function log(action,res,ok,reason){
-  audit.unshift({time:new Date().toLocaleTimeString('vi-VN'),org:actor(),action,res,
+function log(action,res,ok,reason,correlationId=newCorrelationId()){
+  const request=audit.find(entry=>entry.correlation_id===correlationId);
+  audit.unshift({time:new Date().toLocaleTimeString('vi-VN'),correlation_id:correlationId,org:request?.org||actor(),action,res,
     decision:ok?'ALLOW':'DENY',reason});
   render();
   return ok;
 }
 function decide(action,res,p){
   const org=actor();
+  if(action==='PUBLISH_PROFILE'){
+    if(org!=='RETAIL-E') return 'NOT_REVIEWER';
+    const grant=grants.find(g=>g.to===org&&g.resource===res&&
+      active(g)&&g.scope.includes('PUBLIC_PROFILE')&&g.actions.includes(action)&&g.purpose===p.trim());
+    return grant?null:'NO_ACTIVE_GRANT';
+  }
   if(action==='READ_PUBLIC_PROFILE'){
     if(res!=='PUBLIC-PROFILE') return 'RESOURCE_MISMATCH';
     return profile ? null : 'PROFILE_NOT_PUBLISHED';
   }
-  if(action==='READ_AUDIT_LOG') return org==='PLATFORM'&&res==='AuditRecord'?null:'AUDIT_PRIVATE';
+  if(action==='READ_AUDIT_LOG'){
+    if(org!=='PLATFORM'||res!=='AuditRecord') return 'AUDIT_PRIVATE';
+    return auditApproval&&auditApproval.expiresAt>Date.now()&&auditApproval.purpose===p.trim()?null:'AUDIT_APPROVAL_REQUIRED';
+  }
   if(org==='CONSUMER'||org==='PLATFORM') return 'NO_BUSINESS_ACCESS';
-  if(action==='UPDATE_HARVEST') return org==='FARM-A'?'USE_CORRECTION_EVENT':'ACTION_OUT_OF_SCOPE';
+  if(action==='CREATE_CORRECTION') return org==='FARM-A'&&res===harvest?null:'NOT_EVENT_OWNER';
+  if(action==='UPDATE_HARVEST'){
+    if(org==='FARM-A') return 'USE_CORRECTION_EVENT';
+    if(res!==harvest) return 'RESOURCE_MISMATCH';
+    const grantResource=lot;
+    const candidates=grants.filter(g=>g.to===org&&g.resource===grantResource);
+    if(!candidates.some(active)) return 'NO_ACTIVE_GRANT';
+    if(!candidates.some(g=>active(g)&&g.purpose===p.trim())) return 'PURPOSE_MISMATCH';
+    const actionCandidates=candidates.filter(g=>g.actions.includes(action)&&g.scope.includes('ORIGIN'));
+    if(!actionCandidates.some(active)) return 'ACTION_OUT_OF_SCOPE';
+    if(!actionCandidates.some(g=>active(g)&&g.purpose===p.trim())) return 'PURPOSE_MISMATCH';
+    const target=timeline.find(e=>e.id===res||e.event_id===res);
+    if(target?.confirmed) return 'RECORD_IMMUTABLE';
+    return 'ACTION_OUT_OF_SCOPE';
+  }
   if(res!==lot) return 'RESOURCE_MISMATCH';
   if(org==='FARM-A' && action==='READ_ORIGIN') return null;
   const stage=stages[org];
@@ -430,6 +503,9 @@ function result(id,reason,detail){
 }
 function authorize(){
   const action=$('requestedAction').value, res=$('resource').value;
+  const declared=$('bodyOrg').value.trim();
+  $('contextNotice').textContent=declared&&declared!==actor()
+    ? 'Bỏ qua tổ chức tự khai '+declared+'. Phiên hiện tại thuộc '+actor()+'.' : '';
   const reason=decide(action,res,$('requestPurpose').value);
   const detail=action==='READ_ORIGIN'?'Nông sản X · Farm A':action;
   result('authResult',reason,detail);
@@ -438,76 +514,197 @@ function authorize(){
 function createGrant(){
   const to=$('grantee').value, action=$('action').value, scope=$('scope').value;
   const p=$('purpose').value.trim(), [,allowed,required]=stages[to];
+  const correlationId=newCorrelationId();
   let reason;
   if(actor()!=='FARM-A') reason='NOT_GRANTOR';
   else if(!p) reason='PURPOSE_REQUIRED';
+  else if(action==='PUBLISH_PROFILE'){
+    if(to!=='RETAIL-E'||scope!=='PUBLIC_PROFILE') reason='ROLE_OR_SCOPE_MISMATCH';
+    else if(p!==publishPurpose) reason='PURPOSE_MISMATCH';
+  }
   else if(action==='READ_ORIGIN'?scope!=='ORIGIN':action!==allowed||scope!==required)
     reason='ROLE_OR_SCOPE_MISMATCH';
   if(reason){
     result('grantMsg',reason);
-    return log('CREATE_GRANT',lot,false,reason);
+    return log('CREATE_GRANT',lot,false,reason,correlationId);
   }
   const id='GR-'+String(grants.length+1).padStart(3,'0');
+  log('CREATE_GRANT',lot,true,'POLICY_MATCH',correlationId);
   grants.push({id,to,resource:lot,purpose:p,scope:[scope],actions:[action],
     status:$('expiry').value==='active'?'ACTIVE':'EXPIRED'});
   result('grantMsg',null,'Đã tạo '+id);
-  log('CREATE_GRANT',id,true,'GRANT_CREATED');
+  log('WRITE_RESULT',id,true,'GRANT_CREATED',correlationId);
 }
 function revokeGrant(g){
-  if(actor()!=='FARM-A'||!active(g)) return log('REVOKE_GRANT',g.id,false,'NOT_ALLOWED');
+  const correlationId=newCorrelationId();
+  if(actor()!=='FARM-A'||!active(g)) return log('REVOKE_GRANT',g.id,false,'NOT_ALLOWED',correlationId);
+  log('REVOKE_GRANT',g.id,true,'POLICY_MATCH',correlationId);
   g.status='REVOKED';
   result('grantMsg',null,'Đã thu hồi '+g.id);
-  log('REVOKE_GRANT',g.id,true,'REVOKED_BY_OWNER');
+  log('WRITE_RESULT',g.id,true,'REVOKED_BY_OWNER',correlationId);
 }
-function appendEvent(){
+async function appendEvent(){
   const type=$('newType').value;
   const [,action]=Object.values(stages).find(s=>s[0]===type);
-  const reason=decide(action,lot,purpose);
+  const correlationId=newCorrelationId(), key=$('idempotencyKey').value.trim();
+  const reason=decide(action,lot,$('requestPurpose').value);
+  log(action,lot,!reason,reason||'POLICY_MATCH',correlationId);
   if(reason){
     result('eventMsg',reason);
-    return log(action,lot,false,reason);
+    return false;
   }
-  const id='EVT-'+String(timeline.length+1).padStart(3,'0');
-  timeline.push({id,type,org:actor(),note:$('newNote').value});
+  if(key&&(timeline.some(e=>e.idempotency_key===key)||pendingWrites.has(key))){
+    result('eventMsg',null,'Yêu cầu đã ghi trước đó; bỏ qua lần thử lại.');
+    log('WRITE_RESULT',key,true,'IDEMPOTENT_REPLAY',correlationId);
+    return false;
+  }
+  if(key)pendingWrites.add(key);
+  let event;
+  try{
+    event=await appendTraceEvent({prefix:'EVT',type,org:actor(),batch_id:lot,idempotency_key:key||null,
+      payload:{note:$('newNote').value},note:$('newNote').value},correlationId);
+  } finally {if(key)pendingWrites.delete(key)}
   profile=null;
-  result('eventMsg',null,'Đã ghi '+id);
-  log(action,id,true,'EVENT_APPENDED');
+  result('eventMsg',null,'Đã ghi '+event.id);
+  log('WRITE_RESULT',event.id,true,'EVENT_APPENDED',correlationId);
+  return true;
 }
-function correctEvent(){
+function canonical(value){
+  if(Array.isArray(value)) return '['+value.map(canonical).join(',')+']';
+  if(value&&typeof value==='object') return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}';
+  return JSON.stringify(value);
+}
+async function sha256(text){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function tracePayload(e){return {event_id:e.event_id,trace_event_id:e.id,type:e.type,org:e.org,batch_id:e.batch_id,
+  reference_event_id:e.reference_event_id||null,payload:e.payload||{},reason:e.reason||null,
+  note:e.note,quantityKg:e.quantityKg??null,confirmed:e.confirmed,correlation_id:e.correlation_id,
+  idempotency_key:e.idempotency_key||null,previous_hash:e.previous_hash};}
+async function appendTraceEvent(fields,correlationId){
+  const task=traceWriteQueue.then(async()=>{
+    // Allocate IDs inside the queue so concurrent submissions cannot collide.
+    if(fields.prefix){
+      const prefix=fields.prefix+'-';
+      fields.id=prefix+String(1+timeline.filter(e=>e.id.startsWith(prefix)).length).padStart(3,'0');
+      delete fields.prefix;
+    }
+    const prior=timeline.at(-1), event={...fields,event_id:fields.event_id||'TRACE-'+fields.id,
+      batch_id:fields.batch_id||lot,confirmed:true,correlation_id:correlationId,
+      previous_hash:prior?.hash||'GENESIS'};
+    if(timeline.some(e=>e.event_id===event.event_id))throw new Error('DUPLICATE_TRACE_EVENT_ID');
+    event.hash=await sha256(canonical(tracePayload(event)));
+    timeline.push(event);
+    render();
+    return event;
+  });
+  traceWriteQueue=task.catch(()=>{});
+  return task;
+}
+async function verifyTraceChain(){
+  let previous='GENESIS';
+  for(const e of timeline){
+    if(e.previous_hash!==previous||e.hash!==await sha256(canonical(tracePayload(e)))) return false;
+    if(e.type==='CORRECTION_EVENT'&&!timeline.slice(0,timeline.indexOf(e)).some(x=>x.event_id===e.reference_event_id))return false;
+    previous=e.hash;
+  }
+  return true;
+}
+async function correctEvent(){
   const reason=$('correctionReason').value.trim();
   const quantityKg=$('quantity').valueAsNumber;
-  if(actor()!=='FARM-A'||!reason||!(quantityKg>0)){
-    const error=actor()!=='FARM-A'?'NOT_EVENT_OWNER':!reason?'REASON_REQUIRED':'INVALID_QUANTITY';
-    result('eventMsg',error);
-    return log('CREATE_CORRECTION',harvest,false,error);
-  }
-  const id='CORR-'+String(timeline.length+1).padStart(3,'0');
-  timeline.push({id,type:'CORRECTION_EVENT',org:actor(),reference_event_id:harvest,reason,
-    quantityKg,note:harvest+' · '+quantityKg+' kg · '+reason});
+  const correlationId=newCorrelationId();
+  let denial=decide('CREATE_CORRECTION',harvest,$('requestPurpose').value);
+  if(!denial&&!reason)denial='REASON_REQUIRED';
+  if(!denial&&!(quantityKg>0))denial='INVALID_QUANTITY';
+  log('CREATE_CORRECTION',harvest,!denial,denial||'POLICY_MATCH',correlationId);
+  if(denial){result('eventMsg',denial);return false;}
+  const {id}=await appendTraceEvent({prefix:'CORR',type:'CORRECTION_EVENT',org:actor(),batch_id:lot,
+    reference_event_id:harvest,payload:{quantityKg,reason},reason,quantityKg,
+    note:harvest+' · '+quantityKg+' kg · '+reason},correlationId);
   profile=null;
   result('eventMsg',null,'Đã đính chính bằng '+id+'. Giữ nguyên bản gốc.');
-  log('CREATE_CORRECTION',id,true,'ORIGINAL_EVENT_PRESERVED');
+  log('WRITE_RESULT',id,true,'ORIGINAL_EVENT_PRESERVED',correlationId);
+  return true;
 }
 // Retail E duyệt hồ sơ đã bàn giao theo B-02. Quyền đọc hồ sơ nguồn là quyền riêng.
-function publish(){
-  const reason=actor()!=='RETAIL-E'?'NOT_REVIEWER':
-    !timeline.some(e=>e.type==='PROCESSING_COMPLETED')?'MISSING_PROCESSING_EVENT':null;
+async function publish(){
+  let reason=decide('PUBLISH_PROFILE',lot,publishPurpose);
+  if(!reason&&!timeline.some(e=>e.type==='PROCESSING_COMPLETED'))reason='MISSING_PROCESSING_EVENT';
+  if(!reason&&!await verifyTraceChain()) reason='INTEGRITY_FAILED';
+  if(!reason) reason=decide('PUBLISH_PROFILE',lot,publishPurpose);
+  const correlationId=newCorrelationId();
+  log('PUBLISH_PROFILE',lot,!reason,reason||'POLICY_MATCH',correlationId);
   if(!reason){
     const names=['Thu hoạch'];
     for(const [type,,,label] of Object.values(stages)){
       if(timeline.some(e=>e.type===type)) names.push(label);
     }
     profile=names.join(' → ');
+    log('PUBLISH_RESULT',lot,true,'PROFILE_PUBLISHED',correlationId);
   }
   result('reviewMsg',reason,'Đã duyệt hồ sơ công khai. Chọn Consumer để xem QR.');
-  log('PUBLISH_PROFILE',lot,!reason,reason||'APPROVED');
+}
+async function ingestMeasurement(){
+  const device_id=$('deviceId').value.trim(), message_id=$('messageId').value.trim();
+  const celsius=$('temperature').valueAsNumber, key=device_id+'::'+message_id, correlationId=newCorrelationId();
+  const reason=actor()!=='FARM-A'?'NOT_SENSOR_OPERATOR':!device_id||!message_id?'DEVICE_AND_MESSAGE_REQUIRED':!Number.isFinite(celsius)?'INVALID_MEASUREMENT':null;
+  log('INGEST_IOT',key,!reason,reason||'POLICY_MATCH',correlationId);
+  if(reason){result('eventMsg',reason);return false;}
+  if(measurements.has(key)||pendingMeasurements.has(key)){
+    result('eventMsg',null,'Phép đo trùng; đã bỏ qua.');
+    log('WRITE_RESULT',key,true,'IDEMPOTENT_REPLAY',correlationId);
+    return false;
+  }
+  pendingMeasurements.add(key);
+  const message={device_id,message_id,celsius};
+  let event;
+  try{event=await appendTraceEvent({prefix:'IOT',type:'IOT_MEASUREMENT',
+    org:'IOT:'+device_id,batch_id:lot,idempotency_key:key,payload:message,note:device_id+' · '+message_id+' · '+celsius+' °C'},correlationId)}
+  finally{pendingMeasurements.delete(key)}
+  measurements.set(key,event);
+  profile=null;
+  log('WRITE_RESULT',event.id,true,'MEASUREMENT_SAVED',correlationId);
+  result('eventMsg',null,'Đã nhận phép đo '+event.id);
+  return true;
 }
 function qrCheck(){
   const reason=decide('READ_PUBLIC_PROFILE','PUBLIC-PROFILE','Public');
   result('qrResult',reason,'Chỉ trả trường đã duyệt');
   log('READ_PUBLIC_PROFILE','PUBLIC-PROFILE',!reason,reason||'PUBLIC_FIELDS_ONLY');
 }
+function approveAuditRead(){
+  const minutes=Number($('auditExpiry').value), p=$('auditPurpose').value.trim();
+  if(actor()!=='PLATFORM'||!p||!(minutes>0)){
+    $('auditApprovalMsg').textContent='Chỉ Platform Admin có thể duyệt với mục đích và thời hạn hợp lệ.';
+    return log('APPROVE_AUDIT_READ','AuditRecord',false,'INVALID_APPROVAL');
+  }
+  const correlationId=newCorrelationId();
+  log('APPROVE_AUDIT_READ','AuditRecord',true,'POLICY_MATCH',correlationId);
+  auditApproval={purpose:p,expiresAt:Date.now()+minutes*60000};
+  $('auditApprovalMsg').textContent='Đã duyệt đến '+new Date(auditApproval.expiresAt).toLocaleTimeString('vi-VN');
+  log('WRITE_RESULT','AUDIT_APPROVAL',true,'APPROVED',correlationId);
+  readAuditLog();
+}
+function clearAuditApproval(){
+  const correlationId=newCorrelationId();
+  if(actor()!=='PLATFORM')return log('REVOKE_AUDIT_APPROVAL','AuditRecord',false,'NOT_ALLOWED',correlationId);
+  log('REVOKE_AUDIT_APPROVAL','AuditRecord',true,'POLICY_MATCH',correlationId);
+  auditApproval=null;
+  $('auditApprovalMsg').textContent='Đã thu hồi phê duyệt.';
+  log('WRITE_RESULT','AUDIT_APPROVAL',true,'REVOKED',correlationId);
+  readAuditLog();
+}
+function readAuditLog(){
+  const p=$('auditPurpose').value;
+  const reason=decide('READ_AUDIT_LOG','AuditRecord',p);
+  result('auditReadMsg',reason,'Phê duyệt còn hiệu lực cho mục đích '+p);
+  log('READ_AUDIT_LOG','AuditRecord',!reason,reason||'APPROVED_PURPOSE_AND_EXPIRY');
+  return !reason;
+}
 function tryAudit(){
+  if(actor()==='PLATFORM'){showTab('audit');return;}
   const reason=decide('READ_AUDIT_LOG','AuditRecord','Public');
   result('qrResult',reason,'Xem nhật ký trong thẻ Audit log');
   log('READ_AUDIT_LOG','AuditRecord',!reason,reason||'PLATFORM_ADMIN');
@@ -541,10 +738,13 @@ function render(){
     return [g.id,g.to,g.scope.join(', ')+' · '+g.actions.join(', '),g.purpose,g.status,
       owner&&active(g)?button:'—'];
   }));
-  table('eventTable',['ID','Loại','Tổ chức','Mô tả'],records.map(e=>[e.id,e.type,e.org,e.note]));
-  const logs=audit.filter(a=>org!=='CONSUMER'&&(admin||a.org===org));
-  table('auditTable',['Giờ','Tổ chức','Hành động','Tài nguyên','Kết quả','Lý do'],
-    logs.map(a=>[a.time,a.org,a.action,a.res,a.decision,a.reason]));
+  table('eventTable',['TraceEvent ID','Loại','Tổ chức','Tham chiếu','Hash / prev','Mô tả'],records.map(e=>[
+    e.event_id||e.id,e.type,e.org,e.reference_event_id||'—',e.hash?e.hash.slice(0,16)+'… / '+e.previous_hash.slice(0,12)+'…':'—',e.note
+  ]));
+  const canReadAdminAudit=admin&&!decide('READ_AUDIT_LOG','AuditRecord',$('auditPurpose').value);
+  const logs=audit.filter(a=>org!=='CONSUMER'&&(admin?canReadAdminAudit:a.org===org));
+  table('auditTable',['Giờ','Correlation ID','Tổ chức','Hành động','Tài nguyên','Kết quả','Lý do'],
+    logs.map(a=>[a.time,a.correlation_id,a.org,a.action,a.res,a.decision,a.reason]));
   $('profile').hidden=!profile;
   $('publicEvents').textContent=profile||'';
 }
@@ -556,6 +756,8 @@ function showTab(name){
     b.classList.toggle('active',b.dataset.tab===name);
     $(b.dataset.tab).classList.toggle('hidden',b.dataset.tab!==name);
   });
+  if(actor()==='PLATFORM'&&name==='audit') readAuditLog();
+  if(name==='qr') qrCheck();
 }
 function switchTo(org,tab){
   $('org').value=org;
@@ -565,6 +767,11 @@ function switchTo(org,tab){
   $('requestedAction').selectedIndex=0;
   $('resource').selectedIndex=0;
   $('newNote').value=$('newNote').defaultValue;
+  $('bodyOrg').value=org;
+  $('contextNotice').textContent='';
+  $('idempotencyKey').value='';
+  $('auditApproval').hidden=org!=='PLATFORM';
+  $('iotPanel').hidden=org!=='FARM-A';
   $('quantity').value=$('quantity').defaultValue;
   $('correctionReason').value=$('correctionReason').defaultValue;
   $('correctPanel').hidden=org!=='FARM-A';
@@ -580,6 +787,7 @@ function switchTo(org,tab){
   if(stages[org]) $('newType').value=stages[org][0];
   showTab(tab);
   render();
+
 }
 function readOrigin(){
   switchTo('PROCESSOR-B','authorize');
@@ -595,11 +803,26 @@ function runDenied(){
   $('requestPurpose').value=purpose;
   authorize();
 }
-function processLot(){switchTo('PROCESSOR-B','events');appendEvent()}
-function reviewLot(){switchTo('RETAIL-E','events');publish()}
-function publicView(){switchTo('CONSUMER','qr');qrCheck()}
+function processLot(){switchTo('PROCESSOR-B','events');return appendEvent()}
+function reviewLot(){switchTo('RETAIL-E','events');return publish()}
+function publicView(){switchTo('CONSUMER','qr')}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $('org').onchange=()=>switchTo(actor(),actor()==='CONSUMER'?'qr':'overview');
+document.addEventListener('input',event=>{
+  if(event.target.id==='auditPurpose'&&actor()==='PLATFORM') {
+    $('auditReadMsg').textContent='';
+    if(auditApproval?.purpose===event.target.value.trim()) readAuditLog();
+    else render();
+  }
+});
+setInterval(()=>{
+  if(auditApproval&&Date.now()>=auditApproval.expiresAt){
+    auditApproval=null;
+    $('auditApprovalMsg').textContent='Phê duyệt đã hết hạn.';
+    $('auditReadMsg').textContent='';
+    render();
+  }
+},1000);
 resetDemo();
 </script>
 </body>

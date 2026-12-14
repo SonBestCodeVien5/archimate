@@ -3,6 +3,46 @@
   <name>Traceability_MultiEnterprise_VariantC</name>
   <documentation>Phase D (Technology Architecture), bản rút gọn D-01, D-02. Nguồn: docs.txt, Tab 1 §6; cẩm nang D9–D10, K9–K10.</documentation>
   <elements>
+    <element identifier="ac-sharing" xsi:type="ApplicationComponent">
+      <name>Sharing Registry</name>
+      <documentation>Quản lý các SharingGrant theo lô, bao gồm GR-PUB-001. Thu hồi có hiệu lực cho yêu cầu tiếp theo.</documentation>
+    </element>
+    <element identifier="ac-authz" xsi:type="ApplicationComponent">
+      <name>Authorization &amp; Policy Service</name>
+      <documentation>RBAC và ABAC theo ngữ cảnh phiên. Mặc định từ chối. Xem ADR-02 và §6.2.</documentation>
+    </element>
+    <element identifier="ac-trace" xsi:type="ApplicationComponent">
+      <name>Batch &amp; Traceability Service</name>
+      <documentation>Quản lý lô, ghi sự kiện, đính chính và công bố phiên bản PublicTraceProfile qua giao diện đối tác.</documentation>
+    </element>
+    <element identifier="ac-qr" xsi:type="ApplicationComponent">
+      <name>QR / Public Portal</name>
+      <documentation>Public Trace chỉ đọc phiên bản PublicTraceProfile đã công bố. Kênh đối tác chịu trách nhiệm ghi.</documentation>
+    </element>
+    <element identifier="SharingGrant" xsi:type="DataObject">
+      <name>SharingGrant</name>
+      <documentation>PK grant_id. grantor_org_id, grantee_org_id, resource_type, resource_id, data_scope, allowed_actions, purpose, valid_from, expires_at, allow_onward_share, status, version. FR-04/05. GR-PUB-001 cấp riêng quyền PUBLISH_PROFILE cho Retail E trên LOT-2026-001.</documentation>
+    </element>
+    <element identifier="TraceEvent" xsi:type="DataObject">
+      <name>TraceEvent</name>
+      <documentation>PK event_id, FK batch_id, created_by_org_id, event_type, occurred_at, recorded_at, payload, previous_hash, event_hash, status, idempotency_key. Các đính chính nối cùng chuỗi băm theo lô. Không sửa bản đã xác nhận.</documentation>
+    </element>
+    <element identifier="PublicTraceProfile" xsi:type="DataObject">
+      <name>PublicTraceProfile</name>
+      <documentation>PK profile_id, FK batch_id. UNIQUE (batch_id, version). approved_fields, publication_status, published_at, approved_by. QR chỉ đọc phiên bản D3 đã công bố.</documentation>
+    </element>
+    <element identifier="AuditRecord" xsi:type="DataObject">
+      <name>AuditRecord</name>
+      <documentation>PK audit_id; actor_id; organization_id; action; resource_type; resource_id; decision; reason_code; timestamp; correlation_id. Ghi cả ALLOW và DENY; hạn chế sửa/xóa.</documentation>
+    </element>
+    <element identifier="ac-audit" xsi:type="ApplicationComponent">
+      <name>Audit &amp; Monitoring Service</name>
+      <documentation>Ghi AuditRecord cho cả ALLOW/DENY và thay đổi grant; cảnh báo truy cập bất thường.</documentation>
+    </element>
+    <element identifier="ac-integrity" xsi:type="ApplicationComponent">
+      <name>Integrity / Ledger Service</name>
+      <documentation>Hash-chain theo lô, xác minh chuỗi, append-only.</documentation>
+    </element>
     <element identifier="dev-partner" xsi:type="Device">
       <name>Partner Browser</name>
       <documentation>Trình duyệt của tổ chức đối tác: Web UI quản lý lô, grant và sự kiện.</documentation>
@@ -27,6 +67,7 @@
     </element>
     <element identifier="sw-gateway" xsi:type="SystemSoftware">
       <name>API Gateway / Reverse Proxy</name>
+      <documentation>Phần mềm reverse proxy trên Edge thực thi TLS, giới hạn lưu lượng và định tuyến. D-02 mô tả trách nhiệm ứng dụng của Gateway.</documentation>
     </element>
     <element identifier="tf-edge" xsi:type="TechnologyFunction">
       <name>TLS Termination, Token Check, Rate Limit &amp; Routing</name>
@@ -44,11 +85,11 @@
     </element>
     <element identifier="sw-container" xsi:type="SystemSoftware">
       <name>Container Runtime</name>
-      <documentation>[CẦN XÁC NHẬN] Công nghệ runtime thực tế của prototype.</documentation>
+      <documentation>Runtime chạy một image dịch vụ trong phương án đích. Không phụ thuộc nhà cung cấp cụ thể.</documentation>
     </element>
     <element identifier="art-services" xsi:type="Artifact">
       <name>traceability-services image</name>
-      <documentation>Gói triển khai các component C-02: Identity, Authorization, Sharing, Batch &amp; Traceability, Integrity, IoT Ingestion, Certificate, Audit, QR Portal.</documentation>
+      <documentation>Container triển khai Identity, Sharing, Authorization, Batch &amp; Traceability, Integrity, IoT Ingestion, Certificate, Audit và QR Portal. D-01 là kiến trúc đích. Prototype chạy ngoại tuyến trong trình duyệt.</documentation>
     </element>
     <element identifier="node-db" xsi:type="Node">
       <name>Database Node</name>
@@ -59,10 +100,11 @@
     </element>
     <element identifier="art-schema" xsi:type="Artifact">
       <name>relational schema (tenant, grant, batch, metadata)</name>
+      <documentation>Tổ chức, Membership, grant, lô, hồ sơ công bố và metadata. Tenant được suy ra từ Membership, quyền theo từng bản ghi.</documentation>
     </element>
     <element identifier="art-eventstore" xsi:type="Artifact">
       <name>append-only event table + hash chain</name>
-      <documentation>Event/Integrity Store. [CẦN XÁC NHẬN] Đặt cùng DBMS hay tách kho riêng.</documentation>
+      <documentation>Bảng sự kiện chỉ ghi thêm trên PostgreSQL. Từng lô có chuỗi băm riêng, kể cả các đính chính. Điểm neo kiểm chứng được giữ tách quyền.</documentation>
     </element>
     <element identifier="path-internal" xsi:type="Path">
       <name>Internal Service Path</name>
@@ -87,7 +129,7 @@
     </element>
     <element identifier="zone-app" xsi:type="Grouping">
       <name>Application Zone</name>
-      <documentation>Organization, Sharing, Authorization, Batch/Event, Integrity, Audit. Mỗi request mang organization context; quyền liên tenant chỉ qua SharingGrant, mặc định từ chối. Grouping chỉ là phân vùng logic, không tự tạo firewall hay tenant isolation (Tab 1 §6.6).</documentation>
+      <documentation>D-02 tập trung vào xử lý yêu cầu qua Identity, Authorization, Batch &amp; Traceability và Audit. Các dịch vụ hỗ trợ triển khai tại Application Runtime theo D-01.</documentation>
     </element>
     <element identifier="zone-data" xsi:type="Grouping">
       <name>Data Zone</name>
@@ -97,45 +139,21 @@
       <name>Partner Web UI</name>
       <documentation>Giao diện của tổ chức đối tác. Ẩn nút trên UI không phải biện pháp bảo vệ; quyền kiểm tra ở server-side (Tab 1 §4.2).</documentation>
     </element>
-    <element identifier="ac-qr" xsi:type="ApplicationComponent">
-      <name>QR / Public Portal</name>
-      <documentation>Chỉ đọc PublicTraceProfile (D3); không truy cập bảng nội bộ.</documentation>
-    </element>
     <element identifier="ac-gateway" xsi:type="ApplicationComponent">
       <name>API Gateway</name>
-      <documentation>Xác thực token, lấy organization context phía server, gắn correlation_id, định tuyến (Tab 1 §5.3, §5.5).</documentation>
-    </element>
-    <element identifier="ac-authz" xsi:type="ApplicationComponent">
-      <name>Authorization &amp; Policy Service</name>
-      <documentation>RBAC + ABAC; quyết định ALLOW/DENY, mặc định từ chối (Tab 1 §5.4).</documentation>
-    </element>
-    <element identifier="ac-audit" xsi:type="ApplicationComponent">
-      <name>Audit &amp; Monitoring Service</name>
-      <documentation>Ghi AuditRecord cho cả ALLOW/DENY và thay đổi grant; cảnh báo truy cập bất thường.</documentation>
-    </element>
-    <element identifier="ac-trace" xsi:type="ApplicationComponent">
-      <name>Batch &amp; Traceability Service</name>
-      <documentation>Quản lý lô, vòng đời sự kiện và đính chính.</documentation>
+      <documentation>Thành phần ứng dụng điều phối xác thực và ủy quyền tại Edge, dùng API Routing Service của D-01. Trả 401 nếu phiên không hợp lệ và 403 nếu đã xác thực nhưng trái quyền.</documentation>
     </element>
     <element identifier="ac-identity" xsi:type="ApplicationComponent">
       <name>Organization &amp; Identity Service</name>
       <documentation>Tổ chức, người dùng, membership, token.</documentation>
     </element>
-    <element identifier="AuditRecord" xsi:type="DataObject">
-      <name>AuditRecord</name>
-      <documentation>PK audit_id; actor_id; organization_id; action; resource_type; resource_id; decision; reason_code; timestamp; correlation_id. Ghi cả ALLOW và DENY; hạn chế sửa/xóa.</documentation>
+    <element identifier="ac-iot" xsi:type="ApplicationComponent">
+      <name>IoT Ingestion Service</name>
+      <documentation>Nhận bản đo theo (device_id, message_id), lưu nguồn và kiểm tra chất lượng.</documentation>
     </element>
-    <element identifier="SharingGrant" xsi:type="DataObject">
-      <name>SharingGrant</name>
-      <documentation>PK grant_id; grantor_org_id; grantee_org_id; resource_type; resource_id; data_scope; allowed_actions; purpose; valid_from; expires_at; allow_onward_share; status; version. Audit khi tạo, sửa, thu hồi (FR-04).</documentation>
-    </element>
-    <element identifier="TraceEvent" xsi:type="DataObject">
-      <name>TraceEvent</name>
-      <documentation>PK event_id; FK batch_id; created_by_org_id; event_type; occurred_at; recorded_at; payload; previous_hash; event_hash; status; idempotency_key. Append-only sau khi Confirmed.</documentation>
-    </element>
-    <element identifier="PublicTraceProfile" xsi:type="DataObject">
-      <name>PublicTraceProfile</name>
-      <documentation>PK profile_id; FK batch_id; version; approved_fields; publication_status; published_at; approved_by. Nguồn duy nhất của QR Portal, dữ liệu D3 (FR-10).</documentation>
+    <element identifier="ac-cert" xsi:type="ApplicationComponent">
+      <name>Certificate Service</name>
+      <documentation>Quản lý trạng thái, phiên bản và tổ chức phát hành chứng chỉ.</documentation>
     </element>
   </elements>
   <relationships>
@@ -173,10 +191,10 @@
     <relationship identifier="r-aggr-zone-data-TraceEvent" source="zone-data" target="TraceEvent" xsi:type="Aggregation" />
     <relationship identifier="r-aggr-zone-data-PublicTraceProfile" source="zone-data" target="PublicTraceProfile" xsi:type="Aggregation" />
     <relationship identifier="r-flow-ac-webui-ac-gateway" source="ac-webui" target="ac-gateway" xsi:type="Flow">
-      <name>1. HTTPS + token</name>
+      <name>1. HTTPS</name>
     </relationship>
     <relationship identifier="r-serv-ac-identity-ac-gateway" source="ac-identity" target="ac-gateway" xsi:type="Serving">
-      <name>2. token + org context</name>
+      <name>2. Phiên</name>
     </relationship>
     <relationship identifier="r-serv-ac-authz-ac-gateway" source="ac-authz" target="ac-gateway" xsi:type="Serving">
       <name>3. ALLOW / DENY</name>
@@ -197,6 +215,19 @@
     <relationship identifier="r-acce-ac-qr-PublicTraceProfile" source="ac-qr" target="PublicTraceProfile" xsi:type="Access" accessType="Read">
       <name>chỉ trường D3 đã duyệt</name>
     </relationship>
+    <relationship identifier="r-real-art-services-ac-identity" source="art-services" target="ac-identity" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-sharing" source="art-services" target="ac-sharing" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-authz" source="art-services" target="ac-authz" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-trace" source="art-services" target="ac-trace" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-integrity" source="art-services" target="ac-integrity" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-iot" source="art-services" target="ac-iot" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-cert" source="art-services" target="ac-cert" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-audit" source="art-services" target="ac-audit" xsi:type="Realization" />
+    <relationship identifier="r-real-art-services-ac-qr" source="art-services" target="ac-qr" xsi:type="Realization" />
+    <relationship identifier="r-serv-ts-api-ac-gateway" source="ts-api" target="ac-gateway" xsi:type="Serving" />
+    <relationship identifier="r-acce-ac-trace-PublicTraceProfile" source="ac-trace" target="PublicTraceProfile" xsi:type="Access" accessType="Write">
+      <name>Công bố D3</name>
+    </relationship>
   </relationships>
   <views>
     <diagrams>
@@ -206,29 +237,29 @@
         <node identifier="d-01-dev-partner" elementRef="dev-partner" x="30" y="75" w="170" h="60" xsi:type="Element" />
         <node identifier="d-01-dev-consumer" elementRef="dev-consumer" x="240" y="75" w="170" h="60" xsi:type="Element" />
         <node identifier="d-01-node-iot" elementRef="node-iot" x="450" y="65" w="260" h="110" xsi:type="Element">
-          <node identifier="d-01-art-sensor" elementRef="art-sensor" x="15" y="40" w="230" h="55" xsi:type="Element" />
+          <node identifier="d-01-art-sensor" elementRef="art-sensor" x="465" y="105" w="230" h="55" xsi:type="Element" />
         </node>
         <node identifier="d-01-net-internet" elementRef="net-internet" x="30" y="235" w="680" h="55" xsi:type="Element" />
         <node identifier="d-01-node-gateway" elementRef="node-gateway" x="30" y="365" w="300" h="185" xsi:type="Element">
-          <node identifier="d-01-sw-gateway" elementRef="sw-gateway" x="15" y="40" w="270" h="50" xsi:type="Element" />
-          <node identifier="d-01-tf-edge" elementRef="tf-edge" x="15" y="105" w="270" h="60" xsi:type="Element" />
+          <node identifier="d-01-sw-gateway" elementRef="sw-gateway" x="45" y="405" w="270" h="50" xsi:type="Element" />
+          <node identifier="d-01-tf-edge" elementRef="tf-edge" x="45" y="470" w="270" h="60" xsi:type="Element" />
         </node>
         <node identifier="d-01-ti-https" elementRef="ti-https" x="370" y="365" w="190" h="55" xsi:type="Element" />
         <node identifier="d-01-ts-api" elementRef="ts-api" x="370" y="480" w="190" h="55" xsi:type="Element" />
         <node identifier="d-01-node-app" elementRef="node-app" x="600" y="365" w="300" h="185" xsi:type="Element">
-          <node identifier="d-01-sw-container" elementRef="sw-container" x="15" y="40" w="270" h="125" xsi:type="Element">
-            <node identifier="d-01-art-services" elementRef="art-services" x="15" y="45" w="240" h="60" xsi:type="Element" />
+          <node identifier="d-01-sw-container" elementRef="sw-container" x="615" y="405" w="270" h="125" xsi:type="Element">
+            <node identifier="d-01-art-services" elementRef="art-services" x="630" y="450" w="240" h="60" xsi:type="Element" />
           </node>
         </node>
         <node identifier="d-01-node-db" elementRef="node-db" x="940" y="365" w="420" h="185" xsi:type="Element">
-          <node identifier="d-01-sw-postgres" elementRef="sw-postgres" x="15" y="40" w="390" h="125" xsi:type="Element">
-            <node identifier="d-01-art-schema" elementRef="art-schema" x="15" y="45" w="175" h="70" xsi:type="Element" />
-            <node identifier="d-01-art-eventstore" elementRef="art-eventstore" x="200" y="45" w="175" h="70" xsi:type="Element" />
+          <node identifier="d-01-sw-postgres" elementRef="sw-postgres" x="955" y="405" w="390" h="125" xsi:type="Element">
+            <node identifier="d-01-art-schema" elementRef="art-schema" x="970" y="450" w="175" h="70" xsi:type="Element" />
+            <node identifier="d-01-art-eventstore" elementRef="art-eventstore" x="1155" y="450" w="175" h="70" xsi:type="Element" />
           </node>
         </node>
         <node identifier="d-01-path-internal" elementRef="path-internal" x="30" y="615" w="1330" h="50" xsi:type="Element" />
         <node identifier="d-01-node-audit" elementRef="node-audit" x="600" y="725" w="300" h="110" xsi:type="Element">
-          <node identifier="d-01-art-auditstore" elementRef="art-auditstore" x="15" y="40" w="270" h="55" xsi:type="Element" />
+          <node identifier="d-01-art-auditstore" elementRef="art-auditstore" x="615" y="765" w="270" h="55" xsi:type="Element" />
         </node>
         <node identifier="d-01-net-private" elementRef="net-private" x="30" y="735" w="300" h="55" xsi:type="Element" />
         <connection identifier="d-01-r-asso-dev-partner-net-internet" source="d-01-dev-partner" target="d-01-net-internet" relationshipRef="r-asso-dev-partner-net-internet" xsi:type="Relationship" />
@@ -245,28 +276,30 @@
       </view>
       <view identifier="D-02" xsi:type="Diagram">
         <name>D-02 Security &amp; Authorization Zones</name>
-        <documentation>Phân vùng bảo mật và kiểm soát ủy quyền, bản rút gọn (Hình 10). Luồng 1→4: Client → API Gateway → xác thực token → Authorization (RBAC + ABAC, mặc định từ chối, tra SharingGrant) → chỉ khi ALLOW mới gọi Batch &amp; Traceability. Audit nhận cả ALLOW và DENY. QR chỉ đọc PublicTraceProfile. Grouping chỉ là vùng logic, không tự tạo cơ chế bảo mật.</documentation>
-        <node identifier="d-02-zone-public" elementRef="zone-public" x="20" y="65" w="220" h="470" xsi:type="Element">
-          <node identifier="d-02-ac-webui" elementRef="ac-webui" x="15" y="220" w="150" h="60" xsi:type="Element" />
-          <node identifier="d-02-ac-qr" elementRef="ac-qr" x="25" y="380" w="170" h="60" xsi:type="Element" />
+        <documentation>D-02. (1) HTTPS kèm token. (2) Identity xác minh phiên, lấy tổ chức từ Membership. (3) Policy đánh giá quyền và ghi ALLOW/DENY trước khi phản hồi. (4) Chỉ ALLOW mới chuyển tiếp. PUBLISH_PROFILE ghi bản D3 qua kênh đối tác, QR chỉ đọc. Grouping là phân vùng logic.</documentation>
+        <node identifier="d-02-zone-public" elementRef="zone-public" x="20" y="65" w="287" h="470" xsi:type="Element">
+          <node identifier="d-02-ac-webui" elementRef="ac-webui" x="32" y="285" w="126" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-qr" elementRef="ac-qr" x="45" y="445" w="170" h="60" xsi:type="Element" />
         </node>
-        <node identifier="d-02-zone-edge" elementRef="zone-edge" x="260" y="65" w="220" h="470" xsi:type="Element">
-          <node identifier="d-02-ac-gateway" elementRef="ac-gateway" x="50" y="220" w="150" h="60" xsi:type="Element" />
+        <node identifier="d-02-zone-edge" elementRef="zone-edge" x="324" y="65" w="156" h="470" xsi:type="Element">
+          <node identifier="d-02-ac-gateway" elementRef="ac-gateway" x="340" y="285" w="124" h="60" xsi:type="Element" />
         </node>
         <node identifier="d-02-zone-app" elementRef="zone-app" x="500" y="65" w="660" h="470" xsi:type="Element">
-          <node identifier="d-02-ac-authz" elementRef="ac-authz" x="180" y="40" w="170" h="60" xsi:type="Element" />
-          <node identifier="d-02-ac-audit" elementRef="ac-audit" x="480" y="40" w="160" h="60" xsi:type="Element" />
-          <node identifier="d-02-ac-trace" elementRef="ac-trace" x="180" y="220" w="170" h="60" xsi:type="Element" />
-          <node identifier="d-02-ac-identity" elementRef="ac-identity" x="20" y="340" w="190" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-authz" elementRef="ac-authz" x="680" y="105" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-audit" elementRef="ac-audit" x="980" y="105" w="160" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-trace" elementRef="ac-trace" x="680" y="285" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-ac-identity" elementRef="ac-identity" x="598" y="390" w="190" h="60" xsi:type="Element" />
         </node>
         <node identifier="d-02-zone-data" elementRef="zone-data" x="1180" y="65" w="240" h="470" xsi:type="Element">
-          <node identifier="d-02-AuditRecord" elementRef="AuditRecord" x="35" y="40" w="170" h="60" xsi:type="Element" />
-          <node identifier="d-02-SharingGrant" elementRef="SharingGrant" x="35" y="125" w="170" h="60" xsi:type="Element" />
-          <node identifier="d-02-TraceEvent" elementRef="TraceEvent" x="35" y="220" w="170" h="60" xsi:type="Element" />
-          <node identifier="d-02-PublicTraceProfile" elementRef="PublicTraceProfile" x="35" y="380" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-AuditRecord" elementRef="AuditRecord" x="1215" y="105" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-SharingGrant" elementRef="SharingGrant" x="1215" y="190" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-TraceEvent" elementRef="TraceEvent" x="1215" y="285" w="170" h="60" xsi:type="Element" />
+          <node identifier="d-02-PublicTraceProfile" elementRef="PublicTraceProfile" x="1215" y="445" w="170" h="60" xsi:type="Element" />
         </node>
         <connection identifier="d-02-r-flow-ac-webui-ac-gateway" source="d-02-ac-webui" target="d-02-ac-gateway" relationshipRef="r-flow-ac-webui-ac-gateway" xsi:type="Relationship" />
-        <connection identifier="d-02-r-serv-ac-identity-ac-gateway" source="d-02-ac-identity" target="d-02-ac-gateway" relationshipRef="r-serv-ac-identity-ac-gateway" xsi:type="Relationship" />
+        <connection identifier="d-02-r-serv-ac-identity-ac-gateway" source="d-02-ac-identity" target="d-02-ac-gateway" relationshipRef="r-serv-ac-identity-ac-gateway" xsi:type="Relationship">
+          <bendpoint x="402" y="420" />
+        </connection>
         <connection identifier="d-02-r-serv-ac-authz-ac-gateway" source="d-02-ac-authz" target="d-02-ac-gateway" relationshipRef="r-serv-ac-authz-ac-gateway" xsi:type="Relationship" />
         <connection identifier="d-02-r-flow-ac-gateway-ac-trace" source="d-02-ac-gateway" target="d-02-ac-trace" relationshipRef="r-flow-ac-gateway-ac-trace" xsi:type="Relationship" />
         <connection identifier="d-02-r-flow-ac-authz-ac-audit" source="d-02-ac-authz" target="d-02-ac-audit" relationshipRef="r-flow-ac-authz-ac-audit" xsi:type="Relationship" />
@@ -277,6 +310,10 @@
         </connection>
         <connection identifier="d-02-r-acce-ac-trace-TraceEvent" source="d-02-ac-trace" target="d-02-TraceEvent" relationshipRef="r-acce-ac-trace-TraceEvent" xsi:type="Relationship" />
         <connection identifier="d-02-r-acce-ac-qr-PublicTraceProfile" source="d-02-ac-qr" target="d-02-PublicTraceProfile" relationshipRef="r-acce-ac-qr-PublicTraceProfile" xsi:type="Relationship" />
+        <connection identifier="d-02-r-acce-ac-trace-PublicTraceProfile" source="d-02-ac-trace" target="d-02-PublicTraceProfile" relationshipRef="r-acce-ac-trace-PublicTraceProfile" xsi:type="Relationship">
+          <bendpoint x="834" y="384" />
+          <bendpoint x="1265" y="384" />
+        </connection>
       </view>
     </diagrams>
   </views>

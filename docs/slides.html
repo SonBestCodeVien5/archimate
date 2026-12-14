@@ -81,7 +81,7 @@ dialog button{position:fixed;right:1vw;top:1vw;font-size:16px;background:var(--i
 <aside><p><b>Farm A</b> gửi yêu cầu chia sẻ.</p>
 <p><b>Platform</b> kiểm tra thẩm quyền và phạm vi trước khi kích hoạt quyền.</p>
 <p><b>Processor B</b> ghi sự kiện chế biến rồi bàn giao lô.</p>
-<p><b>Retail E</b> duyệt hồ sơ và công bố QR nếu đủ dữ liệu. Nếu thiếu, nhà bán lẻ yêu cầu bổ sung.</p></aside></div>
+<p><b>Retail E</b> yêu cầu bổ sung khi hồ sơ thiếu. Khi đủ dữ liệu, hệ thống kiểm tra GR-PUB-001 trước khi công bố.</p></aside></div>
 </section>
 <section>
 <header>B-03 · Ngoại lệ <span>GR-001 · Processor B</span></header>
@@ -96,13 +96,13 @@ dialog button{position:fixed;right:1vw;top:1vw;font-size:16px;background:var(--i
 <header>C-01 · Dữ liệu <span>LOT-2026-001</span></header>
 <h2>Đính chính mà vẫn giữ được lịch sử</h2>
 <figure><img src="../models/archimate/C-01 Logical Data View.png" alt="C-01 · Dữ liệu logic"></figure>
-<p>Người có thẩm quyền tạo <b>CorrectionEvent</b> tham chiếu <b>TraceEvent</b> gốc. Mỗi lần đính chính đều có thể đối chiếu với bản ghi ban đầu.</p>
+<p>Người có thẩm quyền tạo <b>CorrectionEvent</b> tham chiếu <b>TraceEvent</b> gốc. Sự kiện mới nối vào cùng chuỗi băm của lô.</p>
 </section>
 <section>
 <header>C-04 · Ứng dụng <span>Quyết định và kiểm toán</span></header>
 <h2>Khi nào được thêm sự kiện?</h2>
 <figure><img src="../models/archimate/C-04 Authorize, Append Event &amp; Audit.png" alt="C-04 · Kiểm tra quyền trước khi ghi"></figure>
-<p>Chỉ <b>ALLOW</b> mới đi tiếp đến Append Event. Cả hai quyết định <b>ALLOW</b> và <b>DENY</b> đều được ghi vào AuditRecord kèm lý do.</p>
+<p>Hệ thống lưu <b>ALLOW</b> hoặc <b>DENY</b> kèm lý do trước khi chuyển tiếp. Chỉ <b>ALLOW</b> mới tới Append Trace Event.</p>
 </section>
 <section>
 <header>D-02 · Công nghệ <span><a href="../models/archimate/D-01 Technology Infrastructure &amp; Deployment.png" target="_blank" rel="noopener">Xem hạ tầng D-01 ↗</a></span></header>
@@ -113,7 +113,7 @@ dialog button{position:fixed;right:1vw;top:1vw;font-size:16px;background:var(--i
 <section>
 <header>E-01 · Lộ trình chuyển đổi <span>Đối chiếu Bảng 10</span></header>
 <h2>Từ hồ sơ rời rạc đến truy xuất công khai</h2>
-<figure><img src="../models/archimate/E-01.png" alt="E-01 · Năm trạng thái từ P0 đến P4"></figure>
+<figure><img src="../models/archimate/E-01 Implementation &amp; Migration.png" alt="E-01 · Năm trạng thái từ P0 đến P4"></figure>
 <p><b>P1</b> chuẩn hóa định danh và lô. <b>P2</b> kiểm soát chia sẻ. <b>P3</b> kiểm chứng lịch sử. <b>P4</b> công bố QR và kiểm tra khả năng vận hành.</p>
 </section>
 <section>
@@ -126,16 +126,16 @@ dialog button{position:fixed;right:1vw;top:1vw;font-size:16px;background:var(--i
 <section class="cover">
 <header>Kết luận · Nhóm 08 <span><a href="../prototype/results.txt" target="_blank" rel="noopener">Nhật ký kiểm thử ↗</a></span></header>
 <h1>Processor B không được sửa thu hoạch của Farm A.</h1>
-<div class="demo"><p><b>9/13 ca đã chạy, cả 9 đều đạt</b>T-04 ghi nhận DENY và giữ nguyên bản gốc. T-12 xác nhận Farm A có thể đính chính bằng một sự kiện mới.</p>
+<div class="demo"><p><b>13/13 ca trong Phụ lục D đạt</b>T-04 ghi nhận DENY và giữ nguyên bản gốc. T-12 xác nhận Farm A có thể đính chính bằng một sự kiện mới.</p>
 <p><b>Ai được công bố QR?</b>T-09c từ chối quản trị viên nền tảng. T-09d cho phép Retail E công bố hồ sơ đã duyệt.</p></div>
-<p>Prototype mô phỏng trên trình duyệt. Bốn ca còn lại cần kiểm tra ngữ cảnh phiên, tính toàn vẹn dữ liệu và xử lý yêu cầu trùng.</p>
+<p>Đã thử sai ngữ cảnh, thay đổi dữ liệu và gửi lặp. Phiên và quyền được mô phỏng trên trình duyệt.</p>
 </section>
 <section>
 <header>Hỏi đáp · Nhóm 08 <span>C-03 · 5 phút</span></header>
 <h2>Vì sao quản trị viên không được duyệt hồ sơ?</h2>
 <div class="row"><aside>
 <p><b>Platform Administrator</b> quản lý tài khoản và cấu hình hệ thống.</p>
-<p><b>Retail Receiver</b> kiểm tra hồ sơ bàn giao và quyết định công bố QR.</p>
+<p><b>Retail Receiver</b> dùng GR-PUB-001 để công bố hồ sơ đã duyệt. Thu hồi grant này sẽ chặn lần công bố tiếp theo.</p>
 <p><b>Người tiêu dùng</b> chỉ đọc các trường công khai đã duyệt.</p>
 </aside><figure><img src="../models/archimate/C-03 Application Usage.png" alt="C-03 · Dịch vụ hỗ trợ chia sẻ, ghi sự kiện, duyệt công bố và tra cứu"></figure></div>
 </section>

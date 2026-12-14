@@ -1,125 +1,528 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_B02" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.0.0">
-<bpmn:collaboration id="Collab_B02">
-<bpmn:participant id="P_Farm" name="Farm A" processRef="Proc_P_Farm" />
-<bpmn:participant id="P_Platform" name="Platform" processRef="Proc_P_Platform" />
-<bpmn:participant id="P_Proc" name="Processor B" processRef="Proc_P_Proc" />
-<bpmn:participant id="P_Retail" name="Retail E" processRef="Proc_P_Retail" />
-<bpmn:messageFlow id="M_F_Submit_PL_Start" name="Sharing Request" sourceRef="F_Submit" targetRef="PL_Start" />
-<bpmn:messageFlow id="M_PL_Notify_F_Result" name="Grant activated" sourceRef="PL_Notify" targetRef="F_Result" />
-<bpmn:messageFlow id="M_PL_Reject_F_Result" name="Rejection" sourceRef="PL_Reject" targetRef="F_Result" />
-<bpmn:messageFlow id="M_PL_Notify_PR_Start" name="Grant activated" sourceRef="PL_Notify" targetRef="PR_Start" />
-<bpmn:messageFlow id="M_PR_Send_R_Start" name="Batch handover" sourceRef="PR_Send" targetRef="R_Start" />
-</bpmn:collaboration>
-<bpmn:process id="Proc_P_Farm" isExecutable="false">
-<bpmn:startEvent id="F_Start" name="Batch harvested"><bpmn:outgoing>F_F_Start_F_Create</bpmn:outgoing></bpmn:startEvent>
-<bpmn:task id="F_Create" name="Create Batch"><bpmn:incoming>F_F_Start_F_Create</bpmn:incoming><bpmn:outgoing>F_F_Create_F_Submit</bpmn:outgoing></bpmn:task>
-<bpmn:sendTask id="F_Submit" name="Submit Sharing Request"><bpmn:incoming>F_F_Create_F_Submit</bpmn:incoming><bpmn:outgoing>F_F_Submit_F_Result</bpmn:outgoing></bpmn:sendTask>
-<bpmn:intermediateCatchEvent id="F_Result" name="Grant Result Received"><bpmn:incoming>F_F_Submit_F_Result</bpmn:incoming><bpmn:outgoing>F_F_Result_F_End</bpmn:outgoing><bpmn:messageEventDefinition id="MED_F_Result" /></bpmn:intermediateCatchEvent>
-<bpmn:endEvent id="F_End" name=""><bpmn:incoming>F_F_Result_F_End</bpmn:incoming></bpmn:endEvent>
-<bpmn:sequenceFlow id="F_F_Start_F_Create" sourceRef="F_Start" targetRef="F_Create" />
-<bpmn:sequenceFlow id="F_F_Create_F_Submit" sourceRef="F_Create" targetRef="F_Submit" />
-<bpmn:sequenceFlow id="F_F_Submit_F_Result" sourceRef="F_Submit" targetRef="F_Result" />
-<bpmn:sequenceFlow id="F_F_Result_F_End" sourceRef="F_Result" targetRef="F_End" />
-</bpmn:process>
-<bpmn:process id="Proc_P_Platform" isExecutable="false">
-<bpmn:startEvent id="PL_Start" name="Sharing Request Received"><bpmn:outgoing>F_PL_Start_PL_Check</bpmn:outgoing><bpmn:messageEventDefinition id="MED_PL_Start" /></bpmn:startEvent>
-<bpmn:task id="PL_Check" name="Check Grantor Authority and Scope"><bpmn:incoming>F_PL_Start_PL_Check</bpmn:incoming><bpmn:outgoing>F_PL_Check_PL_Gw</bpmn:outgoing></bpmn:task>
-<bpmn:exclusiveGateway id="PL_Gw" name="Request valid?"><bpmn:incoming>F_PL_Check_PL_Gw</bpmn:incoming><bpmn:outgoing>F_PL_Gw_PL_Activate</bpmn:outgoing><bpmn:outgoing>F_PL_Gw_PL_Reject</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:task id="PL_Activate" name="Activate SharingGrant"><bpmn:incoming>F_PL_Gw_PL_Activate</bpmn:incoming><bpmn:outgoing>F_PL_Activate_PL_Notify</bpmn:outgoing></bpmn:task>
-<bpmn:sendTask id="PL_Notify" name="Notify Grantor and Grantee"><bpmn:incoming>F_PL_Activate_PL_Notify</bpmn:incoming><bpmn:outgoing>F_PL_Notify_PL_End</bpmn:outgoing></bpmn:sendTask>
-<bpmn:endEvent id="PL_End" name="Grant active"><bpmn:incoming>F_PL_Notify_PL_End</bpmn:incoming></bpmn:endEvent>
-<bpmn:sendTask id="PL_Reject" name="Reject Request"><bpmn:incoming>F_PL_Gw_PL_Reject</bpmn:incoming><bpmn:outgoing>F_PL_Reject_PL_EndR</bpmn:outgoing></bpmn:sendTask>
-<bpmn:endEvent id="PL_EndR" name="Request rejected"><bpmn:incoming>F_PL_Reject_PL_EndR</bpmn:incoming></bpmn:endEvent>
-<bpmn:sequenceFlow id="F_PL_Start_PL_Check" sourceRef="PL_Start" targetRef="PL_Check" />
-<bpmn:sequenceFlow id="F_PL_Check_PL_Gw" sourceRef="PL_Check" targetRef="PL_Gw" />
-<bpmn:sequenceFlow id="F_PL_Gw_PL_Activate" name="Yes" sourceRef="PL_Gw" targetRef="PL_Activate" />
-<bpmn:sequenceFlow id="F_PL_Activate_PL_Notify" sourceRef="PL_Activate" targetRef="PL_Notify" />
-<bpmn:sequenceFlow id="F_PL_Notify_PL_End" sourceRef="PL_Notify" targetRef="PL_End" />
-<bpmn:sequenceFlow id="F_PL_Gw_PL_Reject" name="No" sourceRef="PL_Gw" targetRef="PL_Reject" />
-<bpmn:sequenceFlow id="F_PL_Reject_PL_EndR" sourceRef="PL_Reject" targetRef="PL_EndR" />
-</bpmn:process>
-<bpmn:process id="Proc_P_Proc" isExecutable="false">
-<bpmn:startEvent id="PR_Start" name="Grant Activated"><bpmn:outgoing>F_PR_Start_PR_Read</bpmn:outgoing><bpmn:messageEventDefinition id="MED_PR_Start" /></bpmn:startEvent>
-<bpmn:task id="PR_Read" name="Read Shared Batch Data"><bpmn:incoming>F_PR_Start_PR_Read</bpmn:incoming><bpmn:outgoing>F_PR_Read_PR_Record</bpmn:outgoing></bpmn:task>
-<bpmn:task id="PR_Record" name="Record Processing Event"><bpmn:incoming>F_PR_Read_PR_Record</bpmn:incoming><bpmn:outgoing>F_PR_Record_PR_Send</bpmn:outgoing></bpmn:task>
-<bpmn:sendTask id="PR_Send" name="Hand Over Batch"><bpmn:incoming>F_PR_Record_PR_Send</bpmn:incoming><bpmn:outgoing>F_PR_Send_PR_End</bpmn:outgoing></bpmn:sendTask>
-<bpmn:endEvent id="PR_End" name=""><bpmn:incoming>F_PR_Send_PR_End</bpmn:incoming></bpmn:endEvent>
-<bpmn:sequenceFlow id="F_PR_Start_PR_Read" sourceRef="PR_Start" targetRef="PR_Read" />
-<bpmn:sequenceFlow id="F_PR_Read_PR_Record" sourceRef="PR_Read" targetRef="PR_Record" />
-<bpmn:sequenceFlow id="F_PR_Record_PR_Send" sourceRef="PR_Record" targetRef="PR_Send" />
-<bpmn:sequenceFlow id="F_PR_Send_PR_End" sourceRef="PR_Send" targetRef="PR_End" />
-</bpmn:process>
-<bpmn:process id="Proc_P_Retail" isExecutable="false">
-<bpmn:startEvent id="R_Start" name="Batch Received"><bpmn:outgoing>F_R_Start_R_Review</bpmn:outgoing><bpmn:messageEventDefinition id="MED_R_Start" /></bpmn:startEvent>
-<bpmn:task id="R_Review" name="Review Traceability Data"><bpmn:incoming>F_R_Start_R_Review</bpmn:incoming><bpmn:outgoing>F_R_Review_R_Gw</bpmn:outgoing></bpmn:task>
-<bpmn:exclusiveGateway id="R_Gw" name="Data sufficient?"><bpmn:incoming>F_R_Review_R_Gw</bpmn:incoming><bpmn:outgoing>F_R_Gw_R_Publish</bpmn:outgoing><bpmn:outgoing>F_R_Gw_R_Ask</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:task id="R_Publish" name="Publish PublicTraceProfile and QR"><bpmn:incoming>F_R_Gw_R_Publish</bpmn:incoming><bpmn:outgoing>F_R_Publish_R_End</bpmn:outgoing></bpmn:task>
-<bpmn:endEvent id="R_End" name="QR published"><bpmn:incoming>F_R_Publish_R_End</bpmn:incoming></bpmn:endEvent>
-<bpmn:sendTask id="R_Ask" name="Request Additional Data"><bpmn:incoming>F_R_Gw_R_Ask</bpmn:incoming><bpmn:outgoing>F_R_Ask_R_EndAsk</bpmn:outgoing></bpmn:sendTask>
-<bpmn:endEvent id="R_EndAsk" name=""><bpmn:incoming>F_R_Ask_R_EndAsk</bpmn:incoming></bpmn:endEvent>
-<bpmn:sequenceFlow id="F_R_Start_R_Review" sourceRef="R_Start" targetRef="R_Review" />
-<bpmn:sequenceFlow id="F_R_Review_R_Gw" sourceRef="R_Review" targetRef="R_Gw" />
-<bpmn:sequenceFlow id="F_R_Gw_R_Publish" name="Yes" sourceRef="R_Gw" targetRef="R_Publish" />
-<bpmn:sequenceFlow id="F_R_Publish_R_End" sourceRef="R_Publish" targetRef="R_End" />
-<bpmn:sequenceFlow id="F_R_Gw_R_Ask" name="No" sourceRef="R_Gw" targetRef="R_Ask" />
-<bpmn:sequenceFlow id="F_R_Ask_R_EndAsk" sourceRef="R_Ask" targetRef="R_EndAsk" />
-</bpmn:process>
-<bpmndi:BPMNDiagram id="Diag_B02"><bpmndi:BPMNPlane id="Plane_B02" bpmnElement="Collab_B02">
-<bpmndi:BPMNShape id="P_Farm_di" bpmnElement="P_Farm" isHorizontal="true"><dc:Bounds x="0" y="0" width="1260" height="150" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="P_Platform_di" bpmnElement="P_Platform" isHorizontal="true"><dc:Bounds x="0" y="190" width="1260" height="230" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="P_Proc_di" bpmnElement="P_Proc" isHorizontal="true"><dc:Bounds x="0" y="460" width="1260" height="150" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="P_Retail_di" bpmnElement="P_Retail" isHorizontal="true"><dc:Bounds x="0" y="650" width="1260" height="250" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="F_Start_di" bpmnElement="F_Start"><dc:Bounds x="92" y="57" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="60.0" y="98" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="F_Create_di" bpmnElement="F_Create"><dc:Bounds x="160" y="35" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="F_Submit_di" bpmnElement="F_Submit"><dc:Bounds x="310" y="35" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="F_Result_di" bpmnElement="F_Result"><dc:Bounds x="702" y="57" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="670.0" y="20" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="F_End_di" bpmnElement="F_End"><dc:Bounds x="802" y="57" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="770.0" y="98" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_Start_di" bpmnElement="PL_Start"><dc:Bounds x="92" y="252" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="60.0" y="293" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_Check_di" bpmnElement="PL_Check"><dc:Bounds x="310" y="230" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_Gw_di" bpmnElement="PL_Gw" isMarkerVisible="true"><dc:Bounds x="465" y="245" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="440.0" y="213" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_Activate_di" bpmnElement="PL_Activate"><dc:Bounds x="570" y="230" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_Notify_di" bpmnElement="PL_Notify"><dc:Bounds x="850" y="230" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_End_di" bpmnElement="PL_End"><dc:Bounds x="1022" y="252" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="990.0" y="293" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_Reject_di" bpmnElement="PL_Reject"><dc:Bounds x="570" y="330" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PL_EndR_di" bpmnElement="PL_EndR"><dc:Bounds x="742" y="352" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="710.0" y="393" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PR_Start_di" bpmnElement="PR_Start"><dc:Bounds x="92" y="517" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="60.0" y="558" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PR_Read_di" bpmnElement="PR_Read"><dc:Bounds x="810" y="495" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PR_Record_di" bpmnElement="PR_Record"><dc:Bounds x="940" y="495" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PR_Send_di" bpmnElement="PR_Send"><dc:Bounds x="1060" y="495" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="PR_End_di" bpmnElement="PR_End"><dc:Bounds x="1192" y="517" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1160.0" y="558" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_Start_di" bpmnElement="R_Start"><dc:Bounds x="92" y="732" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="60.0" y="773" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_Review_di" bpmnElement="R_Review"><dc:Bounds x="810" y="710" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_Gw_di" bpmnElement="R_Gw" isMarkerVisible="true"><dc:Bounds x="945" y="725" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="920.0" y="693" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_Publish_di" bpmnElement="R_Publish"><dc:Bounds x="1030" y="710" width="120" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_End_di" bpmnElement="R_End"><dc:Bounds x="1172" y="732" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1140.0" y="773" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_Ask_di" bpmnElement="R_Ask"><dc:Bounds x="1030" y="805" width="100" height="80" /></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="R_EndAsk_di" bpmnElement="R_EndAsk"><dc:Bounds x="1172" y="827" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1140.0" y="868" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-<bpmndi:BPMNEdge id="F_F_Start_F_Create_di" bpmnElement="F_F_Start_F_Create"><di:waypoint x="128" y="75" /><di:waypoint x="160" y="75" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_F_Create_F_Submit_di" bpmnElement="F_F_Create_F_Submit"><di:waypoint x="260" y="75" /><di:waypoint x="310" y="75" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_F_Submit_F_Result_di" bpmnElement="F_F_Submit_F_Result"><di:waypoint x="410" y="75" /><di:waypoint x="702" y="75" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_F_Result_F_End_di" bpmnElement="F_F_Result_F_End"><di:waypoint x="738" y="75" /><di:waypoint x="802" y="75" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Start_PL_Check_di" bpmnElement="F_PL_Start_PL_Check"><di:waypoint x="128" y="270" /><di:waypoint x="310" y="270" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Check_PL_Gw_di" bpmnElement="F_PL_Check_PL_Gw"><di:waypoint x="410" y="270" /><di:waypoint x="465" y="270" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Gw_PL_Activate_di" bpmnElement="F_PL_Gw_PL_Activate"><di:waypoint x="515" y="270" /><di:waypoint x="570" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="528" y="249" width="31" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Activate_PL_Notify_di" bpmnElement="F_PL_Activate_PL_Notify"><di:waypoint x="670" y="270" /><di:waypoint x="850" y="270" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Notify_PL_End_di" bpmnElement="F_PL_Notify_PL_End"><di:waypoint x="950" y="270" /><di:waypoint x="1022" y="270" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Gw_PL_Reject_di" bpmnElement="F_PL_Gw_PL_Reject"><di:waypoint x="490" y="295" /><di:waypoint x="490" y="370" /><di:waypoint x="570" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="494" y="314" width="24" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PL_Reject_PL_EndR_di" bpmnElement="F_PL_Reject_PL_EndR"><di:waypoint x="670" y="370" /><di:waypoint x="742" y="370" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PR_Start_PR_Read_di" bpmnElement="F_PR_Start_PR_Read"><di:waypoint x="128" y="535" /><di:waypoint x="810" y="535" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PR_Read_PR_Record_di" bpmnElement="F_PR_Read_PR_Record"><di:waypoint x="910" y="535" /><di:waypoint x="940" y="535" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PR_Record_PR_Send_di" bpmnElement="F_PR_Record_PR_Send"><di:waypoint x="1040" y="535" /><di:waypoint x="1060" y="535" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_PR_Send_PR_End_di" bpmnElement="F_PR_Send_PR_End"><di:waypoint x="1160" y="535" /><di:waypoint x="1192" y="535" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_R_Start_R_Review_di" bpmnElement="F_R_Start_R_Review"><di:waypoint x="128" y="750" /><di:waypoint x="810" y="750" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_R_Review_R_Gw_di" bpmnElement="F_R_Review_R_Gw"><di:waypoint x="910" y="750" /><di:waypoint x="945" y="750" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_R_Gw_R_Publish_di" bpmnElement="F_R_Gw_R_Publish"><di:waypoint x="995" y="750" /><di:waypoint x="1030" y="750" /><bpmndi:BPMNLabel><dc:Bounds x="995" y="729" width="31" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_R_Publish_R_End_di" bpmnElement="F_R_Publish_R_End"><di:waypoint x="1150" y="750" /><di:waypoint x="1172" y="750" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_R_Gw_R_Ask_di" bpmnElement="F_R_Gw_R_Ask"><di:waypoint x="970" y="775" /><di:waypoint x="970" y="845" /><di:waypoint x="1030" y="845" /><bpmndi:BPMNLabel><dc:Bounds x="974" y="792" width="24" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="F_R_Ask_R_EndAsk_di" bpmnElement="F_R_Ask_R_EndAsk"><di:waypoint x="1130" y="845" /><di:waypoint x="1172" y="845" /></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="M_F_Submit_PL_Start_di" bpmnElement="M_F_Submit_PL_Start"><di:waypoint x="360" y="115" /><di:waypoint x="360" y="173" /><di:waypoint x="110" y="173" /><di:waypoint x="110" y="252" /><bpmndi:BPMNLabel><dc:Bounds x="210" y="154" width="115" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="M_PL_Notify_F_Result_di" bpmnElement="M_PL_Notify_F_Result"><di:waypoint x="900" y="230" /><di:waypoint x="900" y="173" /><di:waypoint x="761" y="173" /><di:waypoint x="761" y="107" /><di:waypoint x="731" y="89" /><bpmndi:BPMNLabel><dc:Bounds x="765" y="154" width="115" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="M_PL_Reject_F_Result_di" bpmnElement="M_PL_Reject_F_Result"><di:waypoint x="670" y="349" /><di:waypoint x="681" y="349" /><di:waypoint x="681" y="107" /><di:waypoint x="709" y="89" /><bpmndi:BPMNLabel><dc:Bounds x="691" y="206" width="73" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="M_PL_Notify_PR_Start_di" bpmnElement="M_PL_Notify_PR_Start"><di:waypoint x="900" y="310" /><di:waypoint x="900" y="440" /><di:waypoint x="110" y="440" /><di:waypoint x="110" y="517" /><bpmndi:BPMNLabel><dc:Bounds x="509" y="422" width="115" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="M_PR_Send_R_Start_di" bpmnElement="M_PR_Send_R_Start"><di:waypoint x="1110" y="575" /><di:waypoint x="1110" y="630" /><di:waypoint x="110" y="630" /><di:waypoint x="110" y="732" /><bpmndi:BPMNLabel><dc:Bounds x="614" y="612" width="108" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_B02" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collab_B02">
+    <bpmn:participant id="P_Farm" name="Farm A" processRef="Proc_P_Farm" />
+    <bpmn:participant id="P_Platform" name="Platform" processRef="Proc_P_Platform" />
+    <bpmn:participant id="P_Proc" name="Processor B" processRef="Proc_P_Proc" />
+    <bpmn:participant id="P_Retail" name="Retail E" processRef="Proc_P_Retail" />
+    <bpmn:messageFlow id="M_F_Submit_PL_Start" name="Sharing Request" sourceRef="F_Submit" targetRef="PL_Start" />
+    <bpmn:messageFlow id="M_PL_Notify_F_Result" name="Grant activated" sourceRef="PL_Notify" targetRef="F_Result" />
+    <bpmn:messageFlow id="M_PL_Reject_F_Result" name="Rejection" sourceRef="PL_Reject" targetRef="F_Result" />
+    <bpmn:messageFlow id="M_PL_Notify_PR_Start" name="Grant activated" sourceRef="PL_Notify" targetRef="PR_Start" />
+    <bpmn:messageFlow id="M_PR_Send_R_Start" name="Batch handover" sourceRef="PR_Send" targetRef="R_Start" />
+    <bpmn:messageFlow id="M_R_Ask_PR_AdditionalStart" name="Request additional batch data" sourceRef="R_Ask" targetRef="PR_AdditionalStart" />
+    <bpmn:messageFlow id="M_PR_SendAdditional_R_WaitAdditional" name="Additional batch data" sourceRef="PR_SendAdditional" targetRef="R_WaitAdditional" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_P_Farm" isExecutable="false">
+    <bpmn:startEvent id="F_Start" name="Harvest complete">
+      <bpmn:outgoing>F_F_Start_F_Create</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="F_Create" name="Record Harvest Event and Create Batch">
+      <bpmn:incoming>F_F_Start_F_Create</bpmn:incoming>
+      <bpmn:outgoing>F_F_Create_F_Submit</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="F_Submit" name="Submit Sharing Request">
+      <bpmn:incoming>F_F_Create_F_Submit</bpmn:incoming>
+      <bpmn:outgoing>F_F_Submit_F_Result</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="F_Result" name="Grant result received">
+      <bpmn:incoming>F_F_Submit_F_Result</bpmn:incoming>
+      <bpmn:outgoing>F_F_Result_F_End</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_F_Result" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="F_End" name="">
+      <bpmn:incoming>F_F_Result_F_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_F_Start_F_Create" sourceRef="F_Start" targetRef="F_Create" />
+    <bpmn:sequenceFlow id="F_F_Create_F_Submit" sourceRef="F_Create" targetRef="F_Submit" />
+    <bpmn:sequenceFlow id="F_F_Submit_F_Result" sourceRef="F_Submit" targetRef="F_Result" />
+    <bpmn:sequenceFlow id="F_F_Result_F_End" sourceRef="F_Result" targetRef="F_End" />
+  </bpmn:process>
+  <bpmn:process id="Proc_P_Platform" isExecutable="false">
+    <bpmn:startEvent id="PL_Start" name="Sharing Request Received">
+      <bpmn:outgoing>F_PL_Start_PL_Check</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_PL_Start" />
+    </bpmn:startEvent>
+    <bpmn:task id="PL_Check" name="Check Grantor Authority and Scope">
+      <bpmn:incoming>F_PL_Start_PL_Check</bpmn:incoming>
+      <bpmn:outgoing>F_PL_Check_PL_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="PL_Gw" name="Request valid?">
+      <bpmn:incoming>F_PL_Check_PL_Gw</bpmn:incoming>
+      <bpmn:outgoing>F_PL_Gw_PL_Activate</bpmn:outgoing>
+      <bpmn:outgoing>F_PL_Gw_PL_Reject</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="PL_Activate" name="Activate SharingGrant">
+      <bpmn:incoming>F_PL_Gw_PL_Activate</bpmn:incoming>
+      <bpmn:outgoing>F_PL_Activate_PL_Notify</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="PL_Notify" name="Notify Grantor and Grantee">
+      <bpmn:incoming>F_PL_Activate_PL_Notify</bpmn:incoming>
+      <bpmn:outgoing>F_PL_Notify_PL_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PL_End" name="Grant active">
+      <bpmn:incoming>F_PL_Notify_PL_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="PL_Reject" name="Reject Request">
+      <bpmn:incoming>F_PL_Gw_PL_Reject</bpmn:incoming>
+      <bpmn:outgoing>F_PL_Reject_PL_EndR</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PL_EndR" name="Request rejected">
+      <bpmn:incoming>F_PL_Reject_PL_EndR</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_PL_Start_PL_Check" sourceRef="PL_Start" targetRef="PL_Check" />
+    <bpmn:sequenceFlow id="F_PL_Check_PL_Gw" sourceRef="PL_Check" targetRef="PL_Gw" />
+    <bpmn:sequenceFlow id="F_PL_Gw_PL_Activate" name="Yes" sourceRef="PL_Gw" targetRef="PL_Activate" />
+    <bpmn:sequenceFlow id="F_PL_Activate_PL_Notify" sourceRef="PL_Activate" targetRef="PL_Notify" />
+    <bpmn:sequenceFlow id="F_PL_Notify_PL_End" sourceRef="PL_Notify" targetRef="PL_End" />
+    <bpmn:sequenceFlow id="F_PL_Gw_PL_Reject" name="No" sourceRef="PL_Gw" targetRef="PL_Reject" />
+    <bpmn:sequenceFlow id="F_PL_Reject_PL_EndR" sourceRef="PL_Reject" targetRef="PL_EndR" />
+  </bpmn:process>
+  <bpmn:process id="Proc_P_Proc" isExecutable="false">
+    <bpmn:startEvent id="PR_Start" name="Grant Activated">
+      <bpmn:outgoing>F_PR_Start_PR_Read</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_PR_Start" />
+    </bpmn:startEvent>
+    <bpmn:task id="PR_Read" name="Read Shared Batch Data">
+      <bpmn:incoming>F_PR_Start_PR_Read</bpmn:incoming>
+      <bpmn:outgoing>F_PR_Read_PR_Record</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="PR_Record" name="Record Processing Event">
+      <bpmn:incoming>F_PR_Read_PR_Record</bpmn:incoming>
+      <bpmn:outgoing>F_PR_Record_PR_Send</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="PR_Send" name="Hand Over Batch">
+      <bpmn:incoming>F_PR_Record_PR_Send</bpmn:incoming>
+      <bpmn:outgoing>F_PR_Send_PR_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PR_End" name="">
+      <bpmn:incoming>F_PR_Send_PR_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_PR_Start_PR_Read" sourceRef="PR_Start" targetRef="PR_Read" />
+    <bpmn:sequenceFlow id="F_PR_Read_PR_Record" sourceRef="PR_Read" targetRef="PR_Record" />
+    <bpmn:sequenceFlow id="F_PR_Record_PR_Send" sourceRef="PR_Record" targetRef="PR_Send" />
+    <bpmn:sequenceFlow id="F_PR_Send_PR_End" sourceRef="PR_Send" targetRef="PR_End" />
+    <bpmn:startEvent id="PR_AdditionalStart" name="Additional data requested">
+      <bpmn:outgoing>F_PR_AdditionalStart_PR_Provide</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_PR_AdditionalStart" />
+    </bpmn:startEvent>
+    <bpmn:task id="PR_ProvideAdditional" name="Prepare requested batch evidence">
+      <bpmn:incoming>F_PR_AdditionalStart_PR_Provide</bpmn:incoming>
+      <bpmn:outgoing>F_PR_Provide_PR_SendAdditional</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sendTask id="PR_SendAdditional" name="Send additional batch data">
+      <bpmn:incoming>F_PR_Provide_PR_SendAdditional</bpmn:incoming>
+      <bpmn:outgoing>F_PR_SendAdditional_PR_End</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="PR_EndAdditional" name="Additional data sent">
+      <bpmn:incoming>F_PR_SendAdditional_PR_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_PR_AdditionalStart_PR_Provide" sourceRef="PR_AdditionalStart" targetRef="PR_ProvideAdditional" />
+    <bpmn:sequenceFlow id="F_PR_Provide_PR_SendAdditional" sourceRef="PR_ProvideAdditional" targetRef="PR_SendAdditional" />
+    <bpmn:sequenceFlow id="F_PR_SendAdditional_PR_End" sourceRef="PR_SendAdditional" targetRef="PR_EndAdditional" />
+  </bpmn:process>
+  <bpmn:process id="Proc_P_Retail" isExecutable="false">
+    <bpmn:startEvent id="R_Start" name="Batch Received">
+      <bpmn:outgoing>F_R_Start_R_Review</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_R_Start" />
+    </bpmn:startEvent>
+    <bpmn:task id="R_Review" name="Review Traceability Data">
+      <bpmn:incoming>F_R_Start_R_Review</bpmn:incoming>
+      <bpmn:incoming>F_R_WaitAdditional_R_Review</bpmn:incoming>
+      <bpmn:outgoing>F_R_Review_R_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="R_Gw" name="Data complete?">
+      <bpmn:incoming>F_R_Review_R_Gw</bpmn:incoming>
+      <bpmn:outgoing>F_R_Gw_R_Ask</bpmn:outgoing>
+      <bpmn:outgoing>F_R_Gw_R_PubCheck</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="R_Publish" name="Publish PublicTraceProfile and QR">
+      <bpmn:incoming>F_R_PubGw_R_Publish</bpmn:incoming>
+      <bpmn:outgoing>F_R_Publish_R_End</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="R_End" name="QR published">
+      <bpmn:incoming>F_R_Publish_R_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="R_Ask" name="Request Additional Data">
+      <bpmn:incoming>F_R_Gw_R_Ask</bpmn:incoming>
+      <bpmn:outgoing>F_R_Ask_R_WaitAdditional</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="F_R_Start_R_Review" sourceRef="R_Start" targetRef="R_Review" />
+    <bpmn:sequenceFlow id="F_R_Review_R_Gw" sourceRef="R_Review" targetRef="R_Gw" />
+    <bpmn:sequenceFlow id="F_R_Publish_R_End" sourceRef="R_Publish" targetRef="R_End" />
+    <bpmn:sequenceFlow id="F_R_Gw_R_Ask" name="No" sourceRef="R_Gw" targetRef="R_Ask" />
+    <bpmn:task id="R_PubCheck" name="Check PUBLISH_PROFILE for this batch">
+      <bpmn:incoming>F_R_Gw_R_PubCheck</bpmn:incoming>
+      <bpmn:outgoing>F_R_PubCheck_R_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="R_PubGw" name="Authorized?">
+      <bpmn:incoming>F_R_PubCheck_R_Gw</bpmn:incoming>
+      <bpmn:outgoing>F_R_PubGw_R_Publish</bpmn:outgoing>
+      <bpmn:outgoing>F_R_PubGw_R_Denied</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="R_EndDenied" name="Publication denied">
+      <bpmn:incoming>F_R_PubGw_R_Denied</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_R_Gw_R_PubCheck" sourceRef="R_Gw" targetRef="R_PubCheck" name="Yes" />
+    <bpmn:sequenceFlow id="F_R_PubCheck_R_Gw" sourceRef="R_PubCheck" targetRef="R_PubGw" />
+    <bpmn:sequenceFlow id="F_R_PubGw_R_Publish" sourceRef="R_PubGw" targetRef="R_Publish" name="Yes" />
+    <bpmn:sequenceFlow id="F_R_PubGw_R_Denied" sourceRef="R_PubGw" targetRef="R_EndDenied" name="No" />
+    <bpmn:intermediateCatchEvent id="R_WaitAdditional" name="Additional batch data received">
+      <bpmn:incoming>F_R_Ask_R_WaitAdditional</bpmn:incoming>
+      <bpmn:outgoing>F_R_WaitAdditional_R_Review</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_R_WaitAdditional" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="F_R_Ask_R_WaitAdditional" sourceRef="R_Ask" targetRef="R_WaitAdditional" />
+    <bpmn:sequenceFlow id="F_R_WaitAdditional_R_Review" sourceRef="R_WaitAdditional" targetRef="R_Review" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diag_B02">
+    <bpmndi:BPMNPlane id="Plane_B02" bpmnElement="Collab_B02">
+      <bpmndi:BPMNShape id="P_Farm_di" bpmnElement="P_Farm" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="1290" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Platform_di" bpmnElement="P_Platform" isHorizontal="true">
+        <dc:Bounds x="0" y="190" width="1290" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Proc_di" bpmnElement="P_Proc" isHorizontal="true">
+        <dc:Bounds x="0" y="500" width="1290" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Retail_di" bpmnElement="P_Retail" isHorizontal="true">
+        <dc:Bounds x="0" y="750" width="1290" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Start_di" bpmnElement="F_Start">
+        <dc:Bounds x="77" y="52" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="51" y="95" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Create_di" bpmnElement="F_Create">
+        <dc:Bounds x="160" y="30" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Submit_di" bpmnElement="F_Submit">
+        <dc:Bounds x="403" y="30" width="134" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_Result_di" bpmnElement="F_Result">
+        <dc:Bounds x="777" y="52" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="751" y="13" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_End_di" bpmnElement="F_End">
+        <dc:Bounds x="1112" y="52" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_Start_di" bpmnElement="PL_Start">
+        <dc:Bounds x="77" y="332" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="51" y="377" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_Check_di" bpmnElement="PL_Check">
+        <dc:Bounds x="203" y="310" width="144" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_Gw_di" bpmnElement="PL_Gw" isMarkerVisible="true">
+        <dc:Bounds x="445" y="325" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="426" y="388" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_Activate_di" bpmnElement="PL_Activate">
+        <dc:Bounds x="593" y="310" width="144" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_Notify_di" bpmnElement="PL_Notify">
+        <dc:Bounds x="877" y="310" width="146" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_End_di" bpmnElement="PL_End">
+        <dc:Bounds x="1112" y="332" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1086" y="377" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_Reject_di" bpmnElement="PL_Reject">
+        <dc:Bounds x="593" y="215" width="144" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PL_EndR_di" bpmnElement="PL_EndR">
+        <dc:Bounds x="817" y="232" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="791" y="275" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_Start_di" bpmnElement="PR_Start">
+        <dc:Bounds x="77" y="572" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="51" y="616" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_Read_di" bpmnElement="PR_Read">
+        <dc:Bounds x="161" y="550" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_Record_di" bpmnElement="PR_Record">
+        <dc:Bounds x="307" y="550" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_Send_di" bpmnElement="PR_Send">
+        <dc:Bounds x="463" y="550" width="102" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_End_di" bpmnElement="PR_End">
+        <dc:Bounds x="595" y="572" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Start_di" bpmnElement="R_Start">
+        <dc:Bounds x="77" y="948" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="51" y="992" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Review_di" bpmnElement="R_Review">
+        <dc:Bounds x="213" y="926" width="144" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Gw_di" bpmnElement="R_Gw" isMarkerVisible="true">
+        <dc:Bounds x="489" y="941" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="470" y="1004" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Publish_di" bpmnElement="R_Publish">
+        <dc:Bounds x="977" y="926" width="146" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_End_di" bpmnElement="R_End">
+        <dc:Bounds x="1182" y="948" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1156" y="992" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_Ask_di" bpmnElement="R_Ask">
+        <dc:Bounds x="648" y="779" width="144" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_F_Start_F_Create_di" bpmnElement="F_F_Start_F_Create">
+        <di:waypoint x="113" y="70" />
+        <di:waypoint x="160" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F_Create_F_Submit_di" bpmnElement="F_F_Create_F_Submit">
+        <di:waypoint x="310" y="70" />
+        <di:waypoint x="403" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F_Submit_F_Result_di" bpmnElement="F_F_Submit_F_Result">
+        <di:waypoint x="537" y="70" />
+        <di:waypoint x="777" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_F_Result_F_End_di" bpmnElement="F_F_Result_F_End">
+        <di:waypoint x="813" y="70" />
+        <di:waypoint x="1112" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Start_PL_Check_di" bpmnElement="F_PL_Start_PL_Check">
+        <di:waypoint x="113" y="350" />
+        <di:waypoint x="203" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Check_PL_Gw_di" bpmnElement="F_PL_Check_PL_Gw">
+        <di:waypoint x="347" y="350" />
+        <di:waypoint x="445" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Gw_PL_Activate_di" bpmnElement="F_PL_Gw_PL_Activate">
+        <di:waypoint x="495" y="350" />
+        <di:waypoint x="593" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="515" y="326" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Activate_PL_Notify_di" bpmnElement="F_PL_Activate_PL_Notify">
+        <di:waypoint x="737" y="350" />
+        <di:waypoint x="877" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Notify_PL_End_di" bpmnElement="F_PL_Notify_PL_End">
+        <di:waypoint x="1023" y="350" />
+        <di:waypoint x="1112" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Gw_PL_Reject_di" bpmnElement="F_PL_Gw_PL_Reject">
+        <di:waypoint x="470" y="325" />
+        <di:waypoint x="470" y="250" />
+        <di:waypoint x="593" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="477" y="260" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PL_Reject_PL_EndR_di" bpmnElement="F_PL_Reject_PL_EndR">
+        <di:waypoint x="737" y="250" />
+        <di:waypoint x="817" y="250" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_Start_PR_Read_di" bpmnElement="F_PR_Start_PR_Read">
+        <di:waypoint x="113" y="590" />
+        <di:waypoint x="161" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_Read_PR_Record_di" bpmnElement="F_PR_Read_PR_Record">
+        <di:waypoint x="271" y="590" />
+        <di:waypoint x="307" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_Record_PR_Send_di" bpmnElement="F_PR_Record_PR_Send">
+        <di:waypoint x="427" y="590" />
+        <di:waypoint x="463" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_Send_PR_End_di" bpmnElement="F_PR_Send_PR_End">
+        <di:waypoint x="565" y="590" />
+        <di:waypoint x="595" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_Start_R_Review_di" bpmnElement="F_R_Start_R_Review">
+        <di:waypoint x="113" y="966" />
+        <di:waypoint x="213" y="966" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_Review_R_Gw_di" bpmnElement="F_R_Review_R_Gw">
+        <di:waypoint x="357" y="966" />
+        <di:waypoint x="489" y="966" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_Publish_R_End_di" bpmnElement="F_R_Publish_R_End">
+        <di:waypoint x="1123" y="966" />
+        <di:waypoint x="1182" y="966" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_Gw_R_Ask_di" bpmnElement="F_R_Gw_R_Ask">
+        <di:waypoint x="514" y="941" />
+        <di:waypoint x="514" y="817" />
+        <di:waypoint x="648" y="817" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="523" y="829" width="42" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_F_Submit_PL_Start_di" bpmnElement="M_F_Submit_PL_Start">
+        <di:waypoint x="470" y="110" />
+        <di:waypoint x="470" y="166" />
+        <di:waypoint x="95" y="166" />
+        <di:waypoint x="95" y="332" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="230" y="145" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_PL_Notify_F_Result_di" bpmnElement="M_PL_Notify_F_Result">
+        <di:waypoint x="950" y="310" />
+        <di:waypoint x="950" y="166" />
+        <di:waypoint x="808" y="166" />
+        <di:waypoint x="808" y="83" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="837" y="145" width="86" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_PL_Reject_F_Result_di" bpmnElement="M_PL_Reject_F_Result">
+        <di:waypoint x="665" y="215" />
+        <di:waypoint x="665" y="166" />
+        <di:waypoint x="782" y="166" />
+        <di:waypoint x="782" y="83" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="678" y="145" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_PL_Notify_PR_Start_di" bpmnElement="M_PL_Notify_PR_Start">
+        <di:waypoint x="950" y="390" />
+        <di:waypoint x="950" y="470" />
+        <di:waypoint x="95" y="470" />
+        <di:waypoint x="95" y="572" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="491" y="446" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_PR_Send_R_Start_di" bpmnElement="M_PR_Send_R_Start">
+        <di:waypoint x="514" y="630" />
+        <di:waypoint x="514" y="715" />
+        <di:waypoint x="95" y="715" />
+        <di:waypoint x="95" y="948" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="241" y="690" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="R_PubCheck_di_di" bpmnElement="R_PubCheck">
+        <dc:Bounds x="641" y="926" width="158" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_PubGw_di_di" bpmnElement="R_PubGw">
+        <dc:Bounds x="865" y="941" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="846" y="901" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_WaitAdditional_di_di" bpmnElement="R_WaitAdditional">
+        <dc:Bounds x="1032" y="799" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="795" width="88" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_EndDenied_di_di" bpmnElement="R_EndDenied">
+        <dc:Bounds x="872" y="1050" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="927" y="1054" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_AdditionalStart_di_di" bpmnElement="PR_AdditionalStart">
+        <dc:Bounds x="702" y="572" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="676" y="529" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_ProvideAdditional_di_di" bpmnElement="PR_ProvideAdditional">
+        <dc:Bounds x="806" y="550" width="138" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_SendAdditional_di_di" bpmnElement="PR_SendAdditional">
+        <dc:Bounds x="984" y="550" width="132" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="PR_EndAdditional_di_di" bpmnElement="PR_EndAdditional">
+        <dc:Bounds x="1182" y="572" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1156" y="616" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="M_R_Ask_PR_AdditionalStart_di_di" bpmnElement="M_R_Ask_PR_AdditionalStart">
+        <di:waypoint x="720" y="779" />
+        <di:waypoint x="720" y="608" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="735" y="697" width="88" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="M_PR_SendAdditional_R_WaitAdditional_di_di" bpmnElement="M_PR_SendAdditional_R_WaitAdditional">
+        <di:waypoint x="1050" y="630" />
+        <di:waypoint x="1050" y="799" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1066" y="700" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_Gw_R_PubCheck_di_di" bpmnElement="F_R_Gw_R_PubCheck">
+        <di:waypoint x="539" y="966" />
+        <di:waypoint x="641" y="966" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="565" y="942" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_PubCheck_R_Gw_di_di" bpmnElement="F_R_PubCheck_R_Gw">
+        <di:waypoint x="799" y="966" />
+        <di:waypoint x="865" y="966" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_PubGw_R_Publish_di_di" bpmnElement="F_R_PubGw_R_Publish">
+        <di:waypoint x="915" y="966" />
+        <di:waypoint x="977" y="966" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="926" y="942" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_Ask_R_WaitAdditional_di_di" bpmnElement="F_R_Ask_R_WaitAdditional">
+        <di:waypoint x="792" y="817" />
+        <di:waypoint x="1032" y="817" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_WaitAdditional_R_Review_di_di" bpmnElement="F_R_WaitAdditional_R_Review">
+        <di:waypoint x="1050" y="835" />
+        <di:waypoint x="1050" y="880" />
+        <di:waypoint x="285" y="880" />
+        <di:waypoint x="285" y="926" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_R_PubGw_R_Denied_di_di" bpmnElement="F_R_PubGw_R_Denied">
+        <di:waypoint x="890" y="991" />
+        <di:waypoint x="890" y="1050" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="895" y="1012" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_AdditionalStart_PR_Provide_di" bpmnElement="F_PR_AdditionalStart_PR_Provide">
+        <di:waypoint x="738" y="590" />
+        <di:waypoint x="806" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_Provide_PR_SendAdditional_di" bpmnElement="F_PR_Provide_PR_SendAdditional">
+        <di:waypoint x="944" y="590" />
+        <di:waypoint x="984" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_PR_SendAdditional_PR_End_di" bpmnElement="F_PR_SendAdditional_PR_End">
+        <di:waypoint x="1116" y="590" />
+        <di:waypoint x="1182" y="590" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
 </bpmn:definitions>

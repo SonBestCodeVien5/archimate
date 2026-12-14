@@ -1,5 +1,7 @@
 # Review tổng thể sơ đồ A-01 → E-01
 
+> Đây là nhận xét tại commit `84c1cea`. Xem [kết quả xử lý R-01 đến R-25](doi-chieu-review.md) để biết nội dung hiện hành.
+
 - **Ngày review:** 14/12/2026
 - **Phiên bản được review:** nhánh `main`, commit `84c1cea`
 - **Phạm vi:**
